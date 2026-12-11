@@ -578,7 +578,7 @@ class Component extends DCLogic {
       matchText: answered < 5 ? `${matches} of ${answered} matched` : matches >= 4 ? `${matches}/5, we'd work well together!` : matches >= 2 ? `${matches}/5, opposites make good teams` : `${matches}/5, let's talk anyway`,
       resetGame: () => this.setState({ picks: {} }),
       bh: (h => ({ enter: () => this.setState({ bhOn: true }), leave: () => this.setState({ bhOn: false }), bg: h ? '#F0F1F3' : '#F4F5F7', bc: h ? 'rgba(37,42,53,.3)' : 'rgba(37,42,53,.22)', btn: '#252A35', btnBg: h ? '#252A35' : 'transparent', btnFg: h ? '#FFFFFF' : '#252A35', t1: h ? 'translate(-4px,-3px) rotate(-1.5deg)' : 'none', t2: h ? 'translate(2px,-5px) rotate(-5deg)' : 'rotate(-3deg)', t3: h ? 'translate(10px,-6px) rotate(9deg)' : 'rotate(6deg)' }))(s.bhOn),
-      mailto: 'mailto:' + (this.props.email || '[your email]'), linkedin: this.props.linkedin || '#', behance: beh,
+      mailto: 'mailto:lededevairyna@gmail.com', linkedin: 'https://www.linkedin.com/in/iryna-liebiedieva-40a609170/', behance: beh,
     };
   }
 }
