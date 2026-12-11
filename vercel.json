@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/portfolio.dc.html" },
+    { "source": "/croappcase", "destination": "/croappcase.dc.html" },
+    { "source": "/abtestscase", "destination": "/abtestscase.dc.html" },
+    { "source": "/croredesigncase", "destination": "/croredesigncase.dc.html" }
+  ]
+}

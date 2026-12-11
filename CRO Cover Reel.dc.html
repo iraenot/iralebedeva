@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:rgb(31,41,37)}a:hover{color:rgb(40,118,93)}</style>
+</helmet>
+<div ref="{{ wrapRef }}" style="position:relative;width:100%;aspect-ratio:1440/1080;overflow:hidden;background-color:#EEF1E8;background-image:url(assets/paper-noise-fine.png),url(assets/covers/grad-croapp-v2.png);background-size:128px 128px,cover;background-position:0 0,center;user-select:none">
+  <div style="position:absolute;left:0;top:0;width:1440px;height:1080px;transform-origin:0 0;transform:scale({{ scale }});filter:{{ gray }};transition:filter .5s;font-family:'Satoshi',system-ui,sans-serif;font-weight:500;color:rgb(31,41,37);overflow:hidden">
+
+    <div data-screen-label="01 Projects" style="position:absolute;inset:0;opacity:{{ s1Op }}">
+      <div style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:{{ s1Tf }};border-radius:14px;overflow:hidden;background:rgb(243,245,247);box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)">
+        <div style="position:absolute;inset:0;display:flex;overflow:hidden">
+        <aside style="flex:none;width:{{ p_sideW }};height:870px;box-sizing:border-box;padding:24px 20px;background:rgb(31,41,37);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:width .45s cubic-bezier(.65,0,.35,1)">
+      <div style="display:flex;flex-direction:column;gap:40px">
+        <div style="height:38px;display:flex;align-items:center;gap:16px;padding-left:{{ p_logoPad }};transition:padding .45s cubic-bezier(.65,0,.35,1)">
+          <svg viewBox="0 0 38 38" style="flex:none;width:38px;height:38px"><path d="M34.494 30C36.702 26.896 38 23.099 38 19 38 8.507 29.493 0 19 0v8c6.075 0 11 4.925 11 11 0 3.862-1.99 7.258-5 9.221V30h9.494z" fill="rgb(205,240,113)"></path><path d="M3.506 8C1.298 11.104 0 14.901 0 19c0 10.493 8.507 19 19 19v-8C12.925 30 8 25.075 8 19c0-3.862 1.99-7.258 5-9.221V8H3.506z" fill="#fff"></path></svg>
+          <span style="font-size:16px;line-height:24px;color:#fff;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">CRO Workspace</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;background:rgb(205,240,113);display:flex;align-items:center;gap:16px;color:rgb(31,41,37)">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">Projects</span>
+          </div>
+          <div data-t="nav1" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ p_nav1.bg }};color:{{ p_nav1.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">Analytics</span>
+          </div>
+          <div data-t="nav2" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ p_nav2.bg }};color:{{ p_nav2.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2"></path></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">Users</span>
+          </div>
+          <div data-t="nav3" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ p_nav3.bg }};color:{{ p_nav3.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">Settings</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div data-t="toggle" style="height:32px;box-sizing:border-box;padding-left:{{ p_togPad }};border-radius:8px;display:flex;align-items:center;gap:12px;transition:padding .45s cubic-bezier(.65,0,.35,1),color .2s;color:{{ p_togFg }}">
+          <svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px;transition:transform .45s;transform:{{ p_togRot }}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><path d="M12.5 2.5v15M6.8 7.7L9 10l-2.2 2.3"></path></svg>
+          <span style="font-size:14px;line-height:21px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s">Collapse sidebar</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.1)"></div>
+        <div style="height:48px;display:flex;align-items:center;gap:16px">
+          <div style="flex:none;width:48px;height:48px;border-radius:50%;background:rgb(63,76,66);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgb(205,240,113)">IL</div>
+          <div style="display:flex;flex-direction:column;gap:2px;white-space:nowrap;opacity:{{ p_labOp }};transition:opacity .3s"><span style="font-size:16px;line-height:24px;color:#fff">CRO Manager</span><span style="font-size:14px;line-height:21px;color:rgb(144,156,147)">My account</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main style="position:relative;flex:1;min-width:0;height:870px;box-sizing:border-box;padding:32px 40px;display:flex;flex-direction:column;gap:30px;overflow:hidden">
+      <div style="height:48px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:40px;line-height:48px">Projects</span>
+        <div style="display:flex;gap:16px;align-items:center">
+          <div data-t="new" style="height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ p_newBg }}"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.6" stroke-linecap="round"></path></svg>New Project</div>
+          <div data-t="qa" style="height:48px;box-sizing:border-box;padding:10px 16px;border-radius:8px;display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ p_qaBg }}">Quick access<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M10.5 1.5v13M7 6L5 8l2 2"></path></svg></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="height:31px;display:flex;align-items:center;gap:12px"><span style="font-size:26px;line-height:31px">Favorite projects</span><span style="width:28px;height:28px;border-radius:4px;background:rgba(31,41,37,.05);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgb(115,115,115)">{{ p_favCount }}</span></div>
+        <div style="display:flex;gap:16px">
+          <sc-for list="{{ p_cards }}" as="c" hint-placeholder-count="4"><div style="min-width:0;overflow:hidden;border-radius:16px;transition:flex .55s cubic-bezier(.65,0,.35,1) .15s,margin .55s cubic-bezier(.65,0,.35,1) .15s,opacity .25s;flex:{{ c.flex }};margin-left:{{ c.ml }};opacity:{{ c.op }}"><div data-t="{{ c.key }}" style="min-width:0;height:261px;box-sizing:border-box;padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:16px;background:{{ c.bg }};box-shadow:{{ c.sh }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="height:28px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px;line-height:28px;color:rgb(45,45,45);white-space:nowrap">{{ c.name }}</span><svg data-t="{{ c.starKey }}" viewBox="0 0 24 24" style="flex:none;width:16px;height:16px;overflow:visible;transition:transform .15s;transform:{{ c.starTf }}"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ c.starFill }}" stroke="{{ c.starStroke }}" stroke-width="1.2" stroke-linejoin="round" style="transition:fill .2s,stroke .2s"></path></svg></div>
+              <span style="align-self:flex-start;height:24px;box-sizing:border-box;padding:2px 10px;border-radius:21px;background:rgb(229,239,234);font-size:14px;line-height:20px;color:rgb(40,118,93)">Active</span>
+            </div>
+            <div style="display:flex;gap:24px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:20px;color:rgb(107,112,110)">Win rate</span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em;color:rgb(45,45,45)">{{ c.rate }}</span><div style="height:4px;border-radius:4px;background:rgb(232,235,236);overflow:hidden"><div style="height:100%;border-radius:4px;background:rgb(31,41,37);width:{{ c.rate }}"></div></div></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:20px;color:rgb(107,112,110)">Experiments</span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em;color:rgb(45,45,45)">{{ c.exp }}</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:1px;background:rgb(229,229,229)"></div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap"><svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"></path></svg>{{ c.date }}</div>
+            </div>
+          </div></div></sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <span style="font-size:26px;line-height:31px">Project directory</span>
+        <div style="height:49px;display:flex;justify-content:space-between;align-items:stretch;gap:16px">
+          <div style="width:268px;box-sizing:border-box;padding:4px;border-radius:8px;background:rgb(232,235,236);display:flex">
+            <div style="width:130px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;display:flex;justify-content:space-between;font-size:14px;line-height:21px"><span>My projects</span><span style="color:rgb(115,115,115)">6</span></div>
+            <div style="width:130px;box-sizing:border-box;padding:10px 16px;display:flex;justify-content:space-between;font-size:14px;line-height:21px"><span style="opacity:.8">All projects</span><span style="color:rgb(115,115,115)">23</span></div>
+          </div>
+          <div style="display:flex;gap:16px">
+            <div style="width:280px;height:44px;align-self:center;box-sizing:border-box;padding:0 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;color:rgb(107,112,110);white-space:nowrap"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>Search projects...</div>
+            <div style="width:160px;height:44px;align-self:center;box-sizing:border-box;padding:0 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:20px;white-space:nowrap">All statuses<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div>
+          </div>
+        </div>
+        <div style="border-radius:12px;box-shadow:inset 0 0 0 1px rgb(229,229,229);overflow:hidden;background:#fff">
+          <div style="height:49px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center;font-size:14px;line-height:20px;color:rgb(107,112,110);white-space:nowrap">
+            <div style="flex:1;min-width:0;padding:14px 24px;display:flex;align-items:center;gap:4px">Project<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5V2.5M5.5 5L8 2.5 10.5 5"></path></svg></div>
+            <div style="width:200px;box-sizing:border-box;padding:14px 24px">Status</div>
+            <div style="width:160px;box-sizing:border-box;padding:14px 24px;display:flex;align-items:center;gap:6px">Win rate<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+            <div style="width:160px;box-sizing:border-box;padding:14px 24px;display:flex;align-items:center;gap:6px">Experiments<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+            <div style="flex:1;min-width:0;padding:14px 24px;display:flex;align-items:center;gap:6px">Timeline<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+          </div>
+          <sc-for list="{{ p_rows }}" as="r" hint-placeholder-count="5"><div data-t="{{ r.key }}" style="height:57px;box-sizing:border-box;border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center;white-space:nowrap;transition:background .2s;background:{{ r.bg }}">
+            <div style="flex:1;min-width:0;padding:16px 24px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px"><svg data-t="{{ r.starKey }}" viewBox="0 0 24 24" style="flex:none;width:16px;height:16px;overflow:visible;transition:transform .15s;transform:{{ r.starTf }}"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ r.starFill }}" stroke="{{ r.starStroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg>{{ r.name }}</div>
+            <div style="width:200px;box-sizing:border-box;padding:16px 24px;display:flex"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:{{ r.sBg }};color:{{ r.sFg }}">{{ r.status }}</span></div>
+            <div style="width:160px;box-sizing:border-box;padding:16px 24px;opacity:.8;font-size:14px;line-height:20px;letter-spacing:-.02em">{{ r.rate }}</div>
+            <div style="width:160px;box-sizing:border-box;padding:16px 24px;opacity:.8;font-size:14px;line-height:20px;letter-spacing:-.02em">{{ r.exp }}</div>
+            <div style="flex:1;min-width:0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ r.date }}<svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div>
+          </div></sc-for>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.08);pointer-events:none;transition:opacity .35s;opacity:{{ p_dimOp }}"></div>
+    </main>
+
+    <div style="position:absolute;right:0;top:0;width:430px;height:870px;box-sizing:border-box;padding:24px 20px;background:#fff;border-left:1px solid rgb(229,229,229);box-shadow:-14px 0 26.4px rgba(8,10,48,.04);display:flex;flex-direction:column;gap:24px;overflow:hidden;transition:transform .5s cubic-bezier(.65,0,.35,1);transform:{{ p_panelTf }}">
+      <div style="height:32px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px;line-height:32px">Quick access</span><div data-t="close" style="width:32px;height:32px;margin-right:-4px;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:background .2s;background:{{ p_closeBg }}"><svg viewBox="0 0 12 12" style="width:12px;height:12px"><path d="M0 0l12 12M12 0L0 12" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;height:52px;box-sizing:border-box;padding:4px;border-radius:8px;background:rgb(243,245,247);display:flex">
+          <div style="position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:8px;background:#fff;transition:transform .35s cubic-bezier(.65,0,.35,1);transform:{{ p_tabTf }}"></div>
+          <div data-t="tabP" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;transition:opacity .2s;opacity:{{ p_tabPOp }}">Projects</div>
+          <div data-t="tabR" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;transition:opacity .2s;opacity:{{ p_tabROp }}">Recently viewed</div>
+        </div>
+        <div style="height:46px;box-sizing:border-box;padding:10px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;color:rgb(107,112,110)"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>{{ p_searchPh }}</div>
+      </div>
+      <div style="position:relative;flex:1;min-height:0;display:flex;gap:8px">
+        <div style="position:relative;flex:1;min-width:0">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;transition:opacity .3s;opacity:{{ p_listPOp }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;justify-content:space-between;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">My projects</span><span style="font-size:12px;line-height:18px;color:rgb(115,115,115)">6</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ p_qMine }}" as="q" hint-placeholder-count="6"><div data-t="{{ q.key }}" style="height:56px;box-sizing:border-box;padding:16px;border-radius:6px;display:flex;align-items:center;gap:12px;transition:background .2s;background:{{ q.bg }}"><svg viewBox="0 0 24 24" style="flex:none;width:16px;height:16px"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ q.starFill }}" stroke="{{ q.starStroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg><span style="flex:1;min-width:0;font-size:16px;line-height:24px;white-space:nowrap">{{ q.name }}</span><div style="width:124px;display:flex;justify-content:space-between;align-items:center"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:{{ q.sBg }};color:{{ q.sFg }}">{{ q.status }}</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div></div></sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;justify-content:space-between;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">Other projects</span><span style="font-size:12px;line-height:18px;color:rgb(115,115,115)">17</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ p_qOther }}" as="q" hint-placeholder-count="5"><div style="height:56px;box-sizing:border-box;padding:16px;display:flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" style="flex:none;width:16px;height:16px"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="none" stroke="rgb(144,156,147)" stroke-width="1.2" stroke-linejoin="round"></path></svg><span style="flex:1;min-width:0;font-size:16px;line-height:24px;white-space:nowrap">{{ q }}</span><div style="width:124px;display:flex;justify-content:space-between;align-items:center"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:rgb(229,239,234);color:rgb(40,118,93)">Active</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div></div></sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;transition:opacity .3s;opacity:{{ p_listROp }}">
+            <sc-for list="{{ p_recent }}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">{{ g.label }}</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ g.items }}" as="e" hint-placeholder-count="2"><div data-t="{{ e.key }}" style="box-sizing:border-box;padding:12px 16px;border-radius:6px;display:flex;align-items:center;gap:16px;transition:background .2s;background:{{ e.bg }}">
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                    <div style="height:20px;display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:3px;background:{{ e.c }}"></span><span style="display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:rgb(107,112,110);white-space:nowrap">{{ e.id }}<span style="width:3px;height:3px;border-radius:50%;background:rgb(107,112,110)"></span>{{ e.proj }}</span></div>
+                    <span style="font-size:16px;line-height:24px;text-wrap:pretty">{{ e.title }}</span>
+                  </div>
+                  <svg viewBox="0 0 5 10" style="flex:none;width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg>
+                </div></sc-for>
+              </div>
+            </div></sc-for>
+          </div>
+        </div>
+        <div style="flex:none;width:5px;height:264px;border-radius:100px;background:rgb(232,235,236)"></div>
+      </div>
+    </div>
+        </div>
+        <div style="position:absolute;left:88px;top:0;height:2px;background:rgb(40,118,93);width:{{ lbW }};opacity:{{ lbOp }}"></div>
+        <div style="position:absolute;left:0;top:0;z-index:20;pointer-events:none;transform-origin:0 0;transform:{{ c1Tf }};opacity:{{ c1Op }}"><svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transform:{{ c1Pr }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg></div>
+      </div>
+    </div>
+
+    <div data-screen-label="03 Traffic chart" style="position:absolute;inset:0;opacity:{{ s3Op }}">
+      <div style="position:absolute;left:0;top:0;width:1160px;height:500px;transform-origin:0 0;transform:{{ s3Tf }};border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)">
+        <div style="position:absolute;left:28px;right:28px;top:28px;height:57px;display:flex;justify-content:space-between;align-items:center">
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Traffic over time</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Daily website traffic compared to the previous period</span></div>
+          <div style="display:flex;align-items:center;gap:24px">
+            <span style="display:flex;align-items:center;gap:12px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><span style="width:20px;height:20px;border-radius:2px;background:rgb(40,118,93);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 10 8" style="width:10px;height:8px" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4l3 3 5-6"></path></svg></span>Compare periods</span>
+            <div style="width:122px;height:43px;box-sizing:border-box;padding:10px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px">Sessions<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:28px;top:127px;width:1104px;height:260px">
+          <sc-for list="{{ yTicks }}" as="y" hint-placeholder-count="6"><div style="position:absolute;left:0;right:0;top:{{ y.top }};height:0;display:flex;align-items:center;gap:16px"><span style="width:48px;text-align:right;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ y.l }}</span><span style="flex:1;border-top:1px dashed rgb(229,229,229)"></span></div></sc-for>
+          <svg viewBox="0 0 1040 260" style="position:absolute;left:64px;top:0;width:1040px;height:260px;overflow:visible;clip-path:{{ lineClip }}">
+            <defs><linearGradient id="reelFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(36,116,92)" stop-opacity=".18"></stop><stop offset="1" stop-color="rgb(36,116,92)" stop-opacity="0"></stop></linearGradient></defs>
+            <path d="{{ areaD }}" fill="url(#reelFill)"></path>
+            <path d="{{ prevD }}" fill="none" stroke="rgb(146,152,150)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"></path>
+            <path d="{{ curD }}" fill="none" stroke="rgb(40,118,93)" stroke-width="2" stroke-linejoin="round"></path>
+          </svg>
+          <div style="position:absolute;left:64px;top:0;width:1040px;height:260px;opacity:{{ hovOp }}">
+            <div style="position:absolute;left:0;top:-14px;height:274px;border-left:1px dashed rgb(146,152,150);transition:transform .18s ease-out;transform:{{ xhTf }}"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid rgb(146,152,150);transition:transform .18s ease-out;transform:{{ prevTf }}"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid rgb(40,118,93);transition:transform .18s ease-out;transform:{{ curTfM }}"></div>
+            <div style="position:absolute;left:0;top:0;width:186px;box-sizing:border-box;padding:12px 14px;border-radius:8px;background:rgb(31,41,37);box-shadow:0 8px 20px rgba(31,41,37,.18);color:#fff;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px;white-space:nowrap;transition:transform .22s ease-out;transform:{{ tipTf }}">
+              <span style="font-size:14px;line-height:20px;font-weight:700">{{ tipDate }}</span>
+              <span>Sessions: {{ tipCur }}</span>
+              <span style="color:rgba(255,255,255,.75)">Previous period: {{ tipPrev }}</span>
+              <span style="color:rgba(255,255,255,.75)">Change: <span style="color:{{ tipChgC }}">{{ tipChg }}</span></span>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;left:92px;width:1040px;top:401px;display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:rgb(107,112,110)"><span>01 Nov</span><span>05 Nov</span><span>10 Nov</span><span>15 Nov</span><span>20 Nov</span><span>25 Nov</span><span>30 Nov</span></div>
+        <div style="position:absolute;left:0;right:0;top:446px;display:flex;justify-content:center;gap:16px;font-size:12px;line-height:18px;color:rgb(107,112,110)"><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;border-top:2px solid rgb(40,118,93)"></span>01 Nov — 30 Nov 2026</span><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;border-top:2px dashed rgb(146,152,150)"></span>02 Oct — 31 Oct 2026</span></div>
+      </div>
+    </div>
+
+    <div data-screen-label="04 Report scroll" style="position:absolute;inset:0;opacity:{{ s4Op }}">
+      <div style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:{{ s4Tf }};border-radius:14px;overflow:hidden;background:rgb(243,245,247);box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)">
+        <div style="position:absolute;left:0;top:0;width:88px;height:870px;overflow:hidden"><img src="images/cro-report-overview.png" alt="" style="position:absolute;left:0;top:0;width:1440px;height:870px;object-fit:cover;object-position:top left"></div>
+        <div style="position:absolute;top:0;bottom:0;left:88px;right:0;overflow:hidden;display:flex">
+      <main style="position:relative;flex:1;min-width:0;height:870px;overflow:hidden">
+        <div ref="{{ r_pageRef }}" style="box-sizing:border-box;padding:32px 41px 48px 40px;display:flex;flex-direction:column;gap:24px;transform:{{ r_scrollTf }}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px"><span>Projects</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.3"></path></svg><span>Bloom &amp; Co.</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.3"></path></svg><span style="color:rgb(107,112,110)">BC-126</span></div>
+              <span style="font-size:32px;line-height:40px;letter-spacing:-.01em">Improving product page CTA visibility on mobile devices</span>
+              <span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">26 Oct — 19 Nov 2026</span>
+            </div>
+            <div style="display:flex;gap:16px;padding-top:33px">
+              <div style="height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;background:rgb(205,240,113);display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;white-space:nowrap"><svg viewBox="0 0 18 18" style="width:18px;height:18px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.5 8L9 11.5 12.5 8M2.5 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1.5"></path></svg>Export report</div>
+              <div style="height:48px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;white-space:nowrap">Quick access<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M10.5 1.5v13M7 6L5 8l2 2"></path></svg></div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:24px;padding:24px;border-radius:16px;background:#fff">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px"><span style="font-size:16px;line-height:24px">Hypothesis</span><span style="font-size:14px;line-height:21px;color:rgb(64,70,67)">If we make the primary CTA more prominent on mobile product pages, then the add-to-cart rate will increase because users will be able to find and access the next step more easily.</span></div>
+            <div style="width:1px;background:rgb(229,229,229)"></div>
+            <div style="flex:none;width:300px;display:flex;flex-direction:column;gap:10px"><span style="font-size:16px;line-height:24px">Experiment outcome</span><span style="display:flex;align-items:center;gap:12px;font-size:18px;line-height:26px;color:rgb(40,118,93)"><span style="width:38px;height:38px;border-radius:50%;background:rgb(229,239,234);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 20 20" style="width:18px;height:18px" fill="none" stroke="rgb(40,118,93)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8v5a4 4 0 0 1-8 0zM6 5H3.5a2.5 2.5 0 0 0 2.6 3M14 5h2.5a2.5 2.5 0 0 1-2.6 3M10 12v3M7 17h6"></path></svg></span>Variant won</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Based on the primary metric</span></div>
+          </div>
+
+          <div data-sec="0" style="display:flex;gap:4px;border-bottom:1px solid rgb(229,229,229);font-size:14px;line-height:21px">
+            <span style="width:96px;box-sizing:border-box;padding:12px 16px;border-bottom:2px solid rgb(31,41,37);margin-bottom:-1px">Overview</span>
+            <span style="width:156px;box-sizing:border-box;padding:12px 16px;color:rgb(64,70,67)">Secondary metrics</span>
+            <span style="width:142px;box-sizing:border-box;padding:12px 16px;color:rgb(64,70,67)">Sitewide metrics</span>
+            <span style="width:118px;box-sizing:border-box;padding:12px 16px;color:rgb(64,70,67)">Scroll depth</span>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="display:flex;align-items:center;gap:14px;font-size:24px;line-height:32px;white-space:nowrap">Primary metric:<span style="flex:none;display:flex;align-items:center;gap:10px;white-space:nowrap;color:rgb(107,112,110)">Add-to-cart rate<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.4"></path></svg></span></span>
+            <div data-t="add1" style="height:42px;box-sizing:border-box;padding:10px 16px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;transition:background .2s;background:{{ r_add1Bg }}"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add chart</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+            <sc-for list="{{ r_kpis }}" as="k" hint-placeholder-count="4">
+              <div style="position:relative;height:156px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;display:flex;flex-direction:column;justify-content:space-between">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:14px;line-height:20px;color:rgb(64,70,67)">{{ k.label }}</span><span style="position:relative;display:block;height:40px"><span style="position:absolute;left:0;top:8px;width:124px;height:26px;border-radius:6px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ k.skOp }}"></span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em;color:{{ k.col }};transition:opacity .3s;opacity:{{ k.vOp }}">{{ k.value }}</span></span></div>
+                  <span style="position:absolute;right:20px;top:0;bottom:0;margin:auto 0;width:48px;height:48px;border-radius:8px;background:rgb(243,245,247);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="display:block;width:24px;height:24px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{{ k.icon }}"></path></svg></span>
+                </div>
+                <span style="font-size:12px;line-height:18px;color:rgb(107,112,110);transition:opacity .4s;opacity:{{ k.vOp }}">{{ k.sub }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="padding:20px 24px;font-size:16px;line-height:24px;border-bottom:1px solid rgb(229,229,229)">Variation comparison</div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;height:44px;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:14px;color:rgb(107,112,110)"><span>Metric</span><span style="display:flex;align-items:center;justify-content:center;gap:8px;color:rgb(31,41,37)"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span><span style="display:flex;align-items:center;justify-content:center;gap:8px;color:rgb(31,41,37)"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span></div>
+            <sc-for list="{{ r_vrows }}" as="v" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:2fr 1fr 1fr;height:46px;align-items:center;padding:0 24px;border-bottom:{{ v.bb }};font-size:14px"><span style="position:relative;color:rgb(64,70,67)"><span style="position:absolute;left:0;top:50%;margin-top:-7px;width:130px;height:14px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ v.sk }}"></span><span style="transition:opacity .4s {{ v.d }};opacity:{{ v.op }}">{{ v.m }}</span></span><span style="position:relative;text-align:center"><span style="position:absolute;left:50%;margin-left:-30px;top:50%;margin-top:-7px;width:60px;height:14px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ v.sk }}"></span><span style="transition:opacity .4s {{ v.d }};opacity:{{ v.op }}">{{ v.c }}</span></span><span style="position:relative;text-align:center;color:{{ v.vc }}"><span style="position:absolute;left:50%;margin-left:-30px;top:50%;margin-top:-7px;width:60px;height:14px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ v.sk }}"></span><span style="transition:opacity .4s {{ v.d }};opacity:{{ v.op }}">{{ v.v }}</span></span></div>
+            </sc-for>
+          </div>
+
+          <div data-sec="ch" style="height:{{ r_chartsH }};margin-top:{{ r_chartsMt }};overflow:hidden;transition:height .7s cubic-bezier(.65,0,.35,1),margin .7s cubic-bezier(.65,0,.35,1)">
+            <div style="height:420px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div style="position:relative;box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;transition:opacity .5s .2s,transform .6s cubic-bezier(.2,.8,.2,1) .2s;opacity:{{ r_c1Op }};transform:{{ r_c1Tf }}">
+                <svg viewBox="0 0 12 12" style="position:absolute;right:26px;top:28px;width:11px;height:11px"><path d="M1 1l10 10M11 1L1 11" stroke="rgb(107,112,110)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+                <span style="font-size:16px;line-height:24px">Conversion rate</span>
+                <span style="margin-top:4px;font-size:14px;line-height:21px;color:rgb(107,112,110)">Add-to-cart rate by variation</span>
+                <div style="position:relative;flex:1;margin-top:28px;margin-left:44px;margin-bottom:28px">
+                  <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between">
+                    <sc-for list="{{ r_yTicks }}" as="y" hint-placeholder-count="5"><div style="position:relative;height:0;border-top:1px dashed {{ y.bd }}"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">{{ y.l }}</span></div></sc-for>
+                  </div>
+                  <div style="position:absolute;left:0;right:0;bottom:0;top:0;display:flex;justify-content:center;align-items:flex-end;gap:40px">
+                    <div style="position:relative;width:134px;height:{{ r_bC }};border-radius:6px 6px 0 0;background:rgb(138,141,139);transition:height .9s cubic-bezier(.2,.8,.2,1) .5s;display:flex;justify-content:center"><span style="padding-top:12px;font-size:13px;color:#fff">7.18%</span><span style="position:absolute;top:calc(100% + 10px);font-size:13px;color:rgb(64,70,67)">Control</span></div>
+                    <div style="position:relative;width:134px;height:{{ r_bV }};border-radius:6px 6px 0 0;background:rgb(40,118,93);transition:height .9s cubic-bezier(.2,.8,.2,1) .6s;display:flex;justify-content:center"><span style="padding-top:12px;font-size:13px;color:#fff">8.42%</span><span style="position:absolute;top:calc(100% + 10px);font-size:13px;color:rgb(64,70,67)">Variant</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="position:relative">
+                <div data-t="ph" style="position:absolute;inset:0;border-radius:16px;border:1.5px dashed {{ r_phBd }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:14px;color:rgb(64,70,67);transition:opacity .4s,background .2s,border-color .2s;opacity:{{ r_phOp }};background:{{ r_phBg }}"><span style="width:44px;height:44px;border-radius:50%;background:rgb(225,230,228);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 10 10" style="width:12px;height:12px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.4" stroke-linecap="round"></path></svg></span>Add chart</div>
+                <div style="position:absolute;inset:0;box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);opacity:{{ r_c2Op }};transform:{{ r_c2Tf }}">
+                  <svg viewBox="0 0 12 12" style="position:absolute;right:26px;top:28px;width:11px;height:11px"><path d="M1 1l10 10M11 1L1 11" stroke="rgb(107,112,110)" stroke-width="1.4" stroke-linecap="round"></path></svg>
+                  <span style="font-size:16px;line-height:24px">Probability to be best</span>
+                  <span style="margin-top:4px;font-size:14px;line-height:21px;color:rgb(107,112,110)">Estimated probability by variation</span>
+                  <div style="position:relative;flex:1;margin:28px 28px 36px 20px;border-left:1px solid rgb(212,212,212)">
+                    <div style="position:absolute;inset:0;display:flex;justify-content:space-between">
+                      <sc-for list="{{ r_xTicks }}" as="x" hint-placeholder-count="5"><div style="position:relative;width:0;border-left:1px dashed {{ x.bd }}"><span style="position:absolute;top:calc(100% + 10px);left:-14px;font-size:12px;line-height:18px;color:rgb(107,112,110)">{{ x.l }}</span></div></sc-for>
+                    </div>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:28px">
+                      <div style="display:flex;flex-direction:column;gap:10px"><span style="padding-left:12px;font-size:13px;color:rgb(64,70,67)">Control</span><div style="display:flex;align-items:center;gap:10px"><span style="width:4px;height:30px;border-radius:0 3px 3px 0;background:rgb(138,141,139)"></span><span style="font-size:13px">0.01%</span></div></div>
+                      <div style="display:flex;flex-direction:column;gap:10px"><span style="padding-left:12px;font-size:13px;color:rgb(64,70,67)">Variant</span><div style="height:30px;width:{{ r_pV }};border-radius:0 6px 6px 0;background:rgb(40,118,93);display:flex;justify-content:flex-end;align-items:center;transition:width 1s cubic-bezier(.2,.8,.2,1) .4s;overflow:hidden"><span style="padding-right:12px;font-size:13px;color:#fff;white-space:nowrap">99.99%</span></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px">
+            <span data-sec="bd" style="font-size:26px;line-height:32px">Breakdown by dimension</span>
+            <div style="display:flex;gap:16px">
+              <div style="width:170px;height:42px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:14px">Operating system<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></div>
+              <div style="height:42px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:10px;font-size:14px"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add chart</div>
+            </div>
+          </div>
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.3fr 1.2fr repeat(5,1fr);height:48px;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110)"><span>Operating system</span><span>Variation</span><span>Total users</span><span>Conversions</span><span>Conversion rate</span><span>Relative uplift</span><span>Probability to be best</span></div>
+            <sc-for list="{{ r_brows }}" as="b" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:1.3fr 1.2fr repeat(5,1fr);height:46px;align-items:center;padding:0 24px;border-bottom:{{ b.bb }};font-size:14px"><span>{{ b.os }}</span><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:{{ b.sw }}"></span>{{ b.var }}</span><span>{{ b.u }}</span><span>{{ b.c }}</span><span>{{ b.r }}</span><span style="color:{{ b.upc }}">{{ b.up }}</span><span>{{ b.p }}</span></div>
+            </sc-for>
+          </div>
+          <span data-sec="1" style="margin-top:24px;font-size:26px;line-height:32px">Secondary metrics</span>
+          
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgb(229,229,229)"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px">Primary CTA click rate<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="display:flex;align-items:center;gap:16px"><span style="width:150px;height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:14px">No breakdown<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:10px;font-size:14px"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add chart</span><svg viewBox="0 0 20 20" style="width:18px;height:18px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.5 8.5v5M11.5 8.5v5"></path></svg></span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110);grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span>Variation</span><span style="text-align:center">Total users</span><span style="text-align:center">Conversions</span><span style="text-align:center">Conversion rate</span><span style="text-align:center">Relative uplift</span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;border-bottom:1px solid rgb(240,240,240);font-size:14px;grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span><span style="text-align:center">12,480</span><span style="text-align:center">1,847</span><span style="text-align:center">14.80%</span><span style="text-align:center;color:rgb(31,41,37)">—</span></div><div style="display:grid;align-items:center;padding:0 24px;border-bottom:none;font-size:14px;grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span><span style="text-align:center">12,520</span><span style="text-align:center">2,136</span><span style="text-align:center">17.06%</span><span style="text-align:center;color:rgb(40,118,93)">+15.28%</span></div>
+          </div>
+          
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgb(229,229,229)"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px">Checkout initiation rate<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="display:flex;align-items:center;gap:16px"><span style="width:150px;height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:14px">No breakdown<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:10px;font-size:14px"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add chart</span><svg viewBox="0 0 20 20" style="width:18px;height:18px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.5 8.5v5M11.5 8.5v5"></path></svg></span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110);grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span>Variation</span><span style="text-align:center">Total users</span><span style="text-align:center">Conversions</span><span style="text-align:center">Conversion rate</span><span style="text-align:center">Relative uplift</span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;border-bottom:1px solid rgb(240,240,240);font-size:14px;grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span><span style="text-align:center">12,480</span><span style="text-align:center">612</span><span style="text-align:center">4.90%</span><span style="text-align:center;color:rgb(31,41,37)">—</span></div><div style="display:grid;align-items:center;padding:0 24px;border-bottom:none;font-size:14px;grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span><span style="text-align:center">12,520</span><span style="text-align:center">748</span><span style="text-align:center">5.97%</span><span style="text-align:center;color:rgb(40,118,93)">+21.83%</span></div>
+          </div>
+          <div style="height:{{ r_m3H }};margin-top:{{ r_m3Mt }};overflow:hidden;transition:height .6s cubic-bezier(.65,0,.35,1),margin .6s cubic-bezier(.65,0,.35,1)"><div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden;transition:opacity .4s .2s;opacity:{{ r_m3Op }}">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid rgb(229,229,229)"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px">Product view rate<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="display:flex;align-items:center;gap:16px"><span style="width:150px;height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:14px">No breakdown<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4"></path></svg></span><span style="height:40px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:10px;font-size:14px"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add chart</span><svg viewBox="0 0 20 20" style="width:18px;height:18px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.5 8.5v5M11.5 8.5v5"></path></svg></span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110);grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span>Variation</span><span style="text-align:center">Total users</span><span style="text-align:center">Conversions</span><span style="text-align:center">Conversion rate</span><span style="text-align:center">Relative uplift</span></div>
+            <sc-for list="{{ r_m3Rows }}" as="r" hint-placeholder-count="2"><div style="display:grid;align-items:center;padding:0 24px;border-bottom:{{ r.bb }};font-size:14px;grid-template-columns:1.6fr repeat(4,1fr);height:46px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:{{ r.sw }}"></span>{{ r.v }}</span><span style="position:relative;text-align:center"><span style="position:absolute;left:50%;top:50%;width:56px;height:14px;margin:-7px 0 0 -28px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ r.sk }}"></span><span style="transition:opacity .3s;opacity:{{ r.on }}">{{ r.u }}</span></span><span style="position:relative;text-align:center"><span style="position:absolute;left:50%;top:50%;width:44px;height:14px;margin:-7px 0 0 -22px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ r.sk }}"></span><span style="transition:opacity .3s;opacity:{{ r.on }}">{{ r.e }}</span></span><span style="position:relative;text-align:center"><span style="position:absolute;left:50%;top:50%;width:50px;height:14px;margin:-7px 0 0 -25px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ r.sk }}"></span><span style="transition:opacity .3s;opacity:{{ r.on }}">{{ r.r }}</span></span><span style="position:relative;text-align:center"><span style="position:absolute;left:50%;top:50%;width:50px;height:14px;margin:-7px 0 0 -25px;border-radius:4px;background:linear-gradient(90deg,rgb(234,237,239) 0%,rgb(247,248,249) 45%,rgb(234,237,239) 90%);background-size:300% 100%;animation:skel 1.4s ease-in-out infinite;transition:opacity .3s;opacity:{{ r.sk }}"></span><span style="transition:opacity .3s;opacity:{{ r.on }};color:{{ r.cc }}">{{ r.c }}</span></span></div></sc-for>
+          </div></div>
+          <div data-t="addm" style="height:46px;border-radius:12px;border:1.5px dashed {{ r_addmBd }};background:{{ r_addmBg }};transition:background .2s,border-color .2s;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:rgb(64,70,67)"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round"></path></svg>Add metric</div>
+          <span data-sec="2" style="margin-top:24px;font-size:26px;line-height:32px">Sitewide metrics</span>
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="display:grid;align-items:center;padding:0 24px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110);grid-template-columns:1.2fr repeat(7,1fr);height:48px;text-align:center"><span style="text-align:left">Variation</span><span>Total users</span><span>Sessions</span><span>Avg. session duration</span><span>Bounce rate</span><span>Views per session</span><span>Views per user</span><span>Sessions per user</span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;border-bottom:1px solid rgb(240,240,240);font-size:14px;grid-template-columns:1.2fr repeat(7,1fr);height:48px;text-align:center"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span><span>12,480</span><span>15,600</span><span>02m 34s</span><span>42.50%</span><span>3.20</span><span>4.00</span><span>1.25</span></div>
+            <div style="display:grid;align-items:center;padding:0 24px;border-bottom:1px solid rgb(240,240,240);font-size:14px;grid-template-columns:1.2fr repeat(7,1fr);height:48px;text-align:center;border-bottom:none"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span><span>12,520</span><span>15,900</span><span>02m 48s</span><span>39.80%</span><span>3.40</span><span>4.32</span><span>1.27</span></div>
+          </div>
+          <span data-sec="3" style="margin-top:24px;font-size:26px;line-height:32px">Scroll depth</span>
+          <div style="box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:4px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;line-height:24px">Scroll depth distribution</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Percentage of users reaching each scroll threshold</span></span><span style="display:flex;gap:20px;font-size:14px"><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span><span style="display:flex;align-items:center;gap:8px"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span></span></div>
+            <div style="position:relative;height:260px;margin:30px 0 48px 44px">
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between"><div style="position:relative;height:0;border-top:1px dashed rgb(232,232,232)"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">100%</span></div><div style="position:relative;height:0;border-top:1px dashed rgb(232,232,232)"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">75%</span></div><div style="position:relative;height:0;border-top:1px dashed rgb(232,232,232)"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">50%</span></div><div style="position:relative;height:0;border-top:1px dashed rgb(232,232,232)"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">25%</span></div><div style="position:relative;height:0;border-top:1px dashed rgb(212,212,212)"><span style="position:absolute;right:calc(100% + 12px);top:-9px;font-size:12px;line-height:18px;color:rgb(107,112,110)">0%</span></div></div>
+              <svg viewBox="0 0 1190 260" style="position:absolute;left:0;top:0;width:1190px;height:260px;overflow:visible">
+                <polyline points="{{ r_sdC }}" fill="none" stroke="rgb(138,141,139)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"></polyline>
+                <polyline points="{{ r_sdV }}" fill="none" stroke="rgb(40,118,93)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></polyline>
+                <sc-for list="{{ r_sdDotList }}" as="d" hint-placeholder-count="14"><circle cx="{{ d.x }}" cy="{{ d.y }}" r="{{ d.r }}" fill="#fff" stroke="{{ d.c }}" stroke-width="2" style="transition:r .25s cubic-bezier(.3,1.6,.5,1)"></circle></sc-for>
+              </svg>
+              <div style="position:absolute;left:0;right:0;top:calc(100% + 14px);height:18px"><span style="position:absolute;left:-2px;font-size:12px;line-height:18px;color:rgb(107,112,110)">0%</span><span style="position:absolute;left:110px;font-size:12px;line-height:18px;color:rgb(107,112,110)">10%</span><span style="position:absolute;left:278px;font-size:12px;line-height:18px;color:rgb(107,112,110)">25%</span><span style="position:absolute;left:557px;font-size:12px;line-height:18px;color:rgb(107,112,110)">50%</span><span style="position:absolute;left:781px;font-size:12px;line-height:18px;color:rgb(107,112,110)">70%</span><span style="position:absolute;left:1005px;font-size:12px;line-height:18px;color:rgb(107,112,110)">90%</span><span style="position:absolute;left:1117px;font-size:12px;line-height:18px;color:rgb(107,112,110)">100%</span></div>
+              <span style="position:absolute;left:0;right:0;top:calc(100% + 38px);text-align:center;font-size:13px;color:rgb(107,112,110)">Scroll depth thresholds</span>
+            </div>
+          </div>
+          <div style="border-radius:12px;background:#fff;border:1px solid rgb(229,229,229);overflow:hidden">
+            <div style="padding:18px 24px;font-size:16px;line-height:24px;border-bottom:1px solid rgb(229,229,229)">Scroll depth breakdown</div>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);font-size:13px;color:rgb(107,112,110);text-align:center">
+              <span style="grid-row:span 2;display:flex;align-items:center;padding:0 24px;border-right:1px solid rgb(229,229,229)">Page scroll</span>
+              <span style="grid-column:span 2;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;color:rgb(31,41,37);border-bottom:1px solid rgb(229,229,229);border-right:1px solid rgb(229,229,229)"><span style="width:9px;height:9px;border-radius:2px;background:rgb(138,141,139)"></span>Control</span>
+              <span style="grid-column:span 2;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;color:rgb(31,41,37);border-bottom:1px solid rgb(229,229,229)"><span style="width:9px;height:9px;border-radius:2px;background:rgb(40,118,93)"></span>Variant</span>
+              <span style="height:40px;display:flex;align-items:center;justify-content:center">Users</span><span style="height:40px;display:flex;align-items:center;justify-content:center;border-right:1px solid rgb(229,229,229)">% of users</span><span style="height:40px;display:flex;align-items:center;justify-content:center">Users</span><span style="height:40px;display:flex;align-items:center;justify-content:center">% of users</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">0%</span><span>12,480</span><span>100%</span><span>12,520</span><span>100%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">10%</span><span>11,482</span><span>92%</span><span>11,769</span><span>94%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">25%</span><span>9,610</span><span>77%</span><span>10,141</span><span>81%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">50%</span><span>6,864</span><span>55%</span><span>7,512</span><span>60%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">70%</span><span>4,493</span><span>36%</span><span>5,008</span><span>40%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;border-bottom:1px solid rgb(240,240,240)"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">90%</span><span>2,746</span><span>22%</span><span>3,130</span><span>25%</span></div><div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;height:44px;align-items:center;font-size:14px;text-align:center;"><span style="text-align:left;padding:0 24px;color:rgb(64,70,67)">100%</span><span>1,872</span><span>15%</span><span>2,128</span><span>17%</span></div>
+          </div>
+        </div>
+        <div style="position:absolute;left:0;right:0;top:0;padding:40px 41px 0 40px;background:rgb(243,245,247);transition:opacity .25s,transform .3s;opacity:{{ r_stOp }};transform:{{ r_stTf }}">
+          <div style="position:relative;display:flex;gap:4px;border-bottom:1px solid rgb(229,229,229);font-size:14px;line-height:21px">
+            <sc-for list="{{ r_stTabs }}" as="tb" hint-placeholder-count="4"><span style="width:{{ tb.w }};box-sizing:border-box;padding:12px 16px;white-space:nowrap;transition:color .3s;color:{{ tb.c }}">{{ tb.l }}</span></sc-for>
+            <span style="position:absolute;bottom:-1px;height:2px;background:rgb(31,41,37);transition:left .5s cubic-bezier(.65,0,.35,1),width .5s cubic-bezier(.65,0,.35,1);left:{{ r_ulL }};width:{{ r_ulW }}"></span>
+          </div>
+        </div>
+      </main>
+        </div>
+        <div style="position:absolute;left:{{ menuL }};top:{{ menuT }};z-index:5;width:260px;box-sizing:border-box;padding:8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(229,229,229),0 12px 28px rgba(31,41,37,.12);display:flex;flex-direction:column;transform-origin:top right;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);opacity:{{ menuOp }};transform:{{ menuTf }}">
+          <span style="padding:8px 12px 10px;font-size:12px;line-height:18px;color:rgb(107,112,110)">{{ menuTitle }}</span>
+          <sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><div style="height:40px;box-sizing:border-box;padding:0 12px;border-radius:6px;display:flex;align-items:center;justify-content:space-between;font-size:14px;background:{{ m.bg }}"><span>{{ m.label }}</span><span style="font-size:13px;color:rgb(40,118,93)">{{ m.mark }}</span></div></sc-for>
+        </div>
+        <div style="position:absolute;left:0;top:0;z-index:20;pointer-events:none;transform-origin:0 0;transform:{{ c4Tf }};opacity:{{ c4Op }}"><svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transform:{{ c4Pr }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg></div>
+      </div>
+    </div>
+
+    <div data-screen-label="05 Experiment metrics" style="position:absolute;inset:0;opacity:{{ s5Op }}">
+      <div style="position:absolute;left:0;top:0;width:628px;height:332px;transform-origin:0 0;transform:{{ s5Tf }}">
+        <div style="position:absolute;left:0;top:0;width:306px;height:158px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)"><span style="display:block;font-size:14px;line-height:20px;color:rgb(64,70,67)">Win rate</span><span style="display:block;margin-top:10px;font-size:32px;line-height:40px;letter-spacing:-.02em">{{ m1 }}</span><span style="position:absolute;left:20px;bottom:18px;font-size:12.5px;line-height:18px;color:rgb(107,112,110)">81 of 126 completed</span><svg viewBox="0 0 104 104" style="position:absolute;left:182px;top:28px;width:104px;height:104px;transform:rotate(-90deg)"><circle cx="52" cy="52" r="45" fill="none" stroke="rgb(236,239,241)" stroke-width="9"></circle><circle cx="52" cy="52" r="45" fill="none" stroke="rgb(40,118,93)" stroke-width="9" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="{{ donutOff }}"></circle></svg></div>
+        <div style="position:absolute;left:322px;top:0;width:306px;height:158px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)"><span style="display:block;font-size:14px;line-height:20px;color:rgb(64,70,67)">Experiment outcomes</span><span style="display:flex;align-items:baseline;gap:8px;margin-top:10px;font-size:32px;line-height:40px;letter-spacing:-.02em">{{ m2 }}<span style="font-size:13px;letter-spacing:0;color:rgb(107,112,110)">completed</span></span><div style="position:absolute;left:20px;top:106px;height:7px;display:flex;gap:4px;width:{{ obW }}"><span style="flex:81;border-radius:2px;background:rgb(40,118,93)"></span><span style="flex:27;border-radius:2px;background:rgb(48,59,64)"></span><span style="flex:18;border-radius:2px;background:rgb(150,130,200)"></span></div><span style="position:absolute;left:20px;bottom:18px;display:flex;gap:16px;font-size:12.5px;line-height:18px;color:rgb(107,112,110)"><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:rgb(40,118,93)"></span>81 won</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:rgb(48,59,64)"></span>27 lost</span><span style="display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:rgb(150,130,200)"></span>18 inconclusive</span></span></div>
+        <div style="position:absolute;left:0;top:174px;width:306px;height:158px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)"><span style="display:block;font-size:14px;line-height:20px;color:rgb(64,70,67)">Avg. winning uplift</span><span style="display:block;margin-top:10px;font-size:32px;line-height:40px;letter-spacing:-.02em">{{ m3 }}</span><span style="position:absolute;left:20px;bottom:18px;font-size:12.5px;line-height:18px;color:rgb(107,112,110)">Last 6 months</span><svg viewBox="0 0 126 96" style="position:absolute;left:162px;top:40px;width:126px;height:96px;overflow:visible;clip-path:{{ upClip }}"><defs><linearGradient id="reelUp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(40,118,93)" stop-opacity=".22"></stop><stop offset="1" stop-color="rgb(40,118,93)" stop-opacity="0"></stop></linearGradient></defs><path d="M0 58L35 34L55 41L80 17L105 25L126 0V96H0Z" fill="url(#reelUp)"></path><path d="M0 58L35 34L55 41L80 17L105 25L126 0" fill="none" stroke="rgb(40,118,93)" stroke-width="2" stroke-linejoin="round"></path></svg></div>
+        <div style="position:absolute;left:322px;top:174px;width:306px;height:158px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 0 0 1px rgba(37,42,53,.05),0 20px 60px -24px rgba(31,41,37,.1)"><span style="display:block;font-size:14px;line-height:20px;color:rgb(64,70,67)">Experiment velocity</span><span style="display:block;margin-top:10px;font-size:32px;line-height:40px;letter-spacing:-.02em">{{ m4 }}</span><span style="position:absolute;left:20px;bottom:18px;font-size:12.5px;line-height:18px;color:rgb(107,112,110)">Tests per month</span><div style="position:absolute;left:162px;top:44px;width:126px;height:80px;display:flex;align-items:flex-end;gap:6px"><sc-for list="{{ vbars }}" as="b" hint-placeholder-count="6"><span style="flex:1;border-radius:3px;background:{{ b.c }};height:{{ b.h }}"></span></sc-for></div></div>
+      </div>
+    </div>
+
+    <div data-screen-label="06 Export" style="position:absolute;inset:0;opacity:{{ s6Op }}">
+      <div style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:{{ s6Tf }};border-radius:14px;overflow:hidden">
+        <div style="position:absolute;left:1066px;top:65px;width:159px;height:48px;border-radius:8px;background:rgba(31,41,37,.07);opacity:{{ expHov }}"></div>
+        <div style="position:absolute;left:20px;top:102px;width:48px;height:48px;border-radius:8px;background:rgba(31,41,37,.14);opacity:{{ navHov }}"></div>
+        <div style="position:absolute;left:88px;top:0;height:2px;background:rgb(40,118,93);width:{{ lb6W }};opacity:{{ lb6Op }}"></div>
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.2);opacity:{{ dimOp }}"></div>
+        <div style="position:absolute;left:524px;top:250px;width:480px;box-sizing:border-box;padding:28px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:24px;box-shadow:0 24px 50px -20px rgba(31,41,37,.3);opacity:{{ modalOp }};transform:{{ modalTf }}">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Export report</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap">Choose the date range to include in your report.</span></div>
+            <svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px;margin-top:6px"><path d="M4 4l8 8M12 4l-8 8" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          </div>
+          <div style="height:1px;background:rgb(229,229,229)"></div>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <span style="font-size:16px;line-height:24px">Date range</span>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;margin-top:1px;box-sizing:border-box;border-radius:100px;box-shadow:inset 0 0 0 1.5px rgb(40,118,93);display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:50%;background:rgb(40,118,93)"></span></span><span style="display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:21px"><span>Full experiment period</span><span style="color:rgb(107,112,110)">26 Oct — 19 Nov 2026</span></span></div>
+            <div style="display:flex;gap:12px;align-items:flex-start"><span style="flex:none;width:18px;height:18px;margin-top:1px;box-sizing:border-box;border-radius:100px;box-shadow:inset 0 0 0 1.5px rgb(212,212,212)"></span><span style="font-size:14px;line-height:21px">Custom date range</span></div>
+          </div>
+          <div style="height:1px;background:rgb(229,229,229)"></div>
+          <div style="display:flex;justify-content:flex-end;gap:12px">
+            <div style="height:44px;box-sizing:border-box;padding:0 18px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;font-size:15px">Cancel</div>
+            <div style="position:relative;width:176px;height:44px;border-radius:8px;overflow:hidden;background:{{ btnBg }};font-size:15px;transform:{{ btnTf }}">
+              <span style="position:absolute;left:0;top:0;bottom:0;width:{{ btnFill }};background:rgb(205,240,113)"></span>
+              <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ lblA }}"><svg viewBox="0 0 18 18" style="width:18px;height:18px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.5 8L9 11.5 12.5 8M2.5 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1.5"></path></svg>Export</span>
+              <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:{{ lblB }}">Exporting… {{ btnPct }}</span>
+              <span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;opacity:{{ lblC }}"><svg viewBox="0 0 12 10" style="width:13px;height:11px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5.2l3.4 3.3L11 1.5"></path></svg>Report ready</span>
+            </div>
+          </div>
+        </div>
+        <div style="position:absolute;left:0;top:0;z-index:20;pointer-events:none;transform-origin:0 0;transform:{{ c6Tf }};opacity:{{ c6Op }}"><svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transform:{{ c6Pr }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:720}}">
+
+const L = 28.0;
+const R0 = 6.9, R6 = 22.9, D3 = 12.4, HOLD = 1.4, T7 = 99;
+const SOURCES = [['Organic search','44,234',42],['Direct','27,383',26],['Paid search','17,904',17],['Social','10,532',10],['Referral','5,267',5]];
+const C6K = [[0,1100,700],[.2,1100,700],[.8,1146,89],[1.0,1146,89],[2.1,888,592],[3.6,888,592],[4.5,44,126],[5.1,44,126]];
+const CARDS = [['Bloom & Co.','64%','128','08 Mar 2022 — Present'],['Evergreen','42%','98','12 Jan 2021 — Present'],['Northstar','58%','76','20 Sep 2023 — Present'],['Visionwork','51%','112','10 Feb 2022 — Present']];
+const ROWS = [['Bloom & Co.',1,'Active','64%','128','08 Mar 2022 — Present'],['Evergreen',1,'Active','42%','98','12 Jan 2021 — Present'],['Forma Studio',0,'Paused','36%','24','15 Jun 2024 — Present'],['Northstar',1,'Active','58%','76','20 Sep 2023 — Present'],['Visionwork',1,'Active','51%','112','10 Feb 2022 — Present']];
+const MINE = [['Bloom & Co.',1,'Active'],['Evergreen',1,'Active'],['Northstar',1,'Active'],['Visionwork',1,'Active'],['Forma Studio',0,'Paused'],['The Good Collective',0,'Completed']];
+const OTHER = ['Atlas Studio','Brightline','Meridian','Oak & Stone','Orbit'];
+const LG = 'rgb(84,185,138)', DG = 'rgb(40,118,93)', DK = 'rgb(48,59,64)';
+const RECENT = [['Today',[['BC-128','Bloom & Co.','Homepage hero messaging optimization',LG],['EVG-098','Evergreen','Adding customer reviews above the fold',DG],['NS-076','Northstar','Reducing friction in the checkout process by simplifying form fields',LG]]],['Yesterday',[['VW-112','Visionwork','Simplified mobile navigation structure',DK],['BC-127','Bloom & Co.','Adding sticky collection page filtering',LG]]],['Last 7 days',[['FS-024','Forma Studio','Improving product page primary CTA visibility',DG]]]];
+const pill = s => s === 'Active' ? ['rgb(229,239,234)', 'rgb(40,118,93)'] : ['rgb(240,240,240)', 'rgb(107,112,110)'];
+const star = f => f ? ['rgb(31,41,37)', 'rgb(31,41,37)'] : ['none', 'rgb(144,156,147)'];
+const MENU_C = ['Conversion rate', 'Relative uplift', 'Probability to be best', 'Total users'];
+const MENU_M = ['Lead submission rate', 'Product view rate', 'Form start rate', 'Form completion rate', 'Revenue per user'];
+const PT = (K, t) => { if (t <= K[0][0]) return [K[0][1], K[0][2]]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const p = io(pr(t, K[i - 1][0], K[i][0])); return [lp(K[i - 1][1], K[i][1], p), lp(K[i - 1][2], K[i][2], p)]; } const z = K[K.length - 1]; return [z[1], z[2]]; };
+const inW = (t, W) => W.some(([a, b]) => t >= a && t < b);
+const C1K = [[0,920,650],[0.9,920,650],[2.3,240,280],[4.9,240,280]];
+const C1CLK = [4.45];
+const KEYS = (K, t) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t <= K[i][0]) { const p = io(pr(t, K[i - 1][0], K[i][0])); return lp(K[i - 1][1], K[i][1], p); } return K[K.length - 1][1]; };
+const VROWS = [['Total users', '12,480', '12,520'], ['Conversions', '896', '1,054'], ['Conversion rate', '7.18%', '8.42%'], ['Relative uplift', '—', '+17.26%'], ['Probability to be best', '0.01%', '99.99%']];
+const BROWS = [['iOS', 'Control', '7,200', '540', '7.50%', '—', '0.05%'], ['', 'Variant', '7,240', '652', '9.01%', '+20.07%', '99.95%'], ['Android', 'Control', '5,280', '356', '6.74%', '—', '4.15%'], ['', 'Variant', '5,280', '402', '7.61%', '+12.92%', '95.85%']];
+const SD_X = [0, 10, 25, 50, 70, 90, 100], SD_C = [100, 92, 77, 55, 36, 22, 15], SD_V = [100, 94, 81, 60, 40, 25, 17];
+const sdx = i => Math.round(SD_X[i] / 100 * 1190 * .94 + 10), sdy = v => Math.round(260 - v / 100 * 260);
+const TABS = [['Overview', 96], ['Secondary metrics', 156], ['Sitewide metrics', 142], ['Scroll depth', 118]];
+const RICON = ['M4 5h16l-6 7.5V19l-4-2v-4.5z', 'M3 16l6-6 4 4 7-7M15 7h5v5', 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2', 'M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2'];
+const RKPI = [['Conversion rate', '8.42%', 'vs. 7.18% Control', 'rgb(31,41,37)'], ['Relative uplift', '+17.26%', 'Compared to Control', 'rgb(40,118,93)'], ['Probability to be best', '99.99%', 'Variant probability', 'rgb(31,41,37)'], ['Total users', '25,000', 'Across both variations', 'rgb(31,41,37)']];
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const io = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const eo = x => 1 - Math.pow(1 - x, 3);
+const lp = (a, b, p) => a + (b - a) * p;
+const vis = (t, a, b, f = .4) => Math.min(pr(t, a, a + f), 1 - pr(t, b - f, b));
+const cam = (fx, fy, k) => 'translate(720px,540px) scale(' + k.toFixed(4) + ') translate(' + (-fx).toFixed(1) + 'px,' + (-fy).toFixed(1) + 'px)';
+const pop = (t, a, d = .6, y = 30) => { const p = eo(pr(t, a, a + d)); return { op: p, tf: 'translateY(' + ((1 - p) * y).toFixed(1) + 'px) scale(' + (.96 + .04 * p).toFixed(4) + ')' }; };
+const CUR = [114.786,96.705,108.801,66.465,54.369,126.882,132.93,84.609,60.417,72.513,42.273,48.321,114.786,120.897,66.465,48.321,24.129,42.273,18.081,96.705,108.801,42.273,24.129,36.225,5.985,18.081,90.657,96.705,0,12.096].map(y => Math.round((287.028 - y) / 0.061));
+const PREV = [2950,3560,2670,3005,3665,2310,1705,2980,3895,3295,3750,4265,2885,2190,3270,3775,3535,3270,4325,3150,2610,4085,4665,3750,3965,4255,2860,2285,4325,4625];
+const PW = 1040, PH = 260, px = i => i * PW / 29, py = v => PH - v * PH / 5000;
+const line = a => a.map((v, i) => (i ? 'L' : 'M') + px(i).toFixed(1) + ' ' + py(v).toFixed(1)).join(' ');
+const CUR_D = line(CUR), PREV_D = line(PREV), AREA_D = CUR_D + ' L' + PW + ' ' + PH + ' L0 ' + PH + ' Z';
+const tipY = i => Math.max(-20, Math.min(150, Math.min(py(CUR[i]), py(PREV[i])) - 50));
+const HI = 23, FOC3 = [92 + px(HI) + 109, 127 + tipY(HI) + 50];
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const KPIS = [['Conversion rate', 'vs. 7.18% Control', 'rgb(31,41,37)', 'M4 5h16l-6 7.5V19l-4-2v-4.5z', k => (8.42 * k).toFixed(2) + '%'], ['Relative uplift', 'Compared to Control', 'rgb(40,118,93)', 'M3 16l6-6 4 4 7-7M15 7h5v5', k => '+' + (17.26 * k).toFixed(2) + '%'], ['Probability to be best', 'Variant probability', 'rgb(31,41,37)', 'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18M12 7.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9M12 11a1 1 0 1 0 0 2 1 1 0 1 0 0-2', k => (99.99 * k).toFixed(2) + '%'], ['Total users', 'Across both variations', 'rgb(31,41,37)', 'M9 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 1 0 0-7M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2', k => fmt(25000 * k)]];
+const VB = [38, 58, 50, 30, 63, 76];
+
+class Component extends DCLogic {
+  state = { scale: 1, t: 0 };
+  el = 0;
+  M = { add1: [1250, 360], ph: [990, 1000], addm: [720, 2050], ch: 640, bd: 1080, '1': 1560, '2': 2160, '3': 2470 };
+  pageRef = el => { this.page = el; if (el) setTimeout(() => this.measure(), 250); };
+  measure() {
+    const p = this.page; if (!p) return; const main = p.parentElement;
+    const off = el => { let x = 0, y = 0; while (el && el !== main) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; };
+    const q = sel => p.querySelector(sel), M = Object.assign({}, this.M);
+    ['add1', 'ph', 'addm'].forEach(k => { const e = q('[data-t="' + k + '"]'); if (e) { const [x, y] = off(e); M[k] = [88 + x + e.offsetWidth / 2, y + e.offsetHeight / 2]; } });
+    ['ch', 'bd', '1', '2', '3'].forEach(k => { const e = q('[data-sec="' + k + '"]'); if (e) M[k] = off(e)[1]; });
+    this.M = M;
+  }
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 1440 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; }, { threshold: .2 });
+    this.wrap && this.io.observe(this.wrap);
+    window.__croReel = { seek: s => { this.el = s; this.setState({ t: s % L }); }, pause: v => { this.paused = v; } };
+    let last = null;
+    const tick = now => {
+      if (!this.alive) return;
+      if (this.vis && !this.paused && this.props.active !== false) { if (last != null) this.el += Math.min(.1, (now - last) / 1000); last = now; this.setState({ t: this.el % L }); } else last = null;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  componentDidUpdate() {
+    const p = this.page, ph = p && p.querySelector('[data-t="ph"]');
+    if (!ph || !ph.offsetHeight) return;
+    const main = p.parentElement; let el = ph, y = 0, x = 0;
+    while (el && el !== main) { y += el.offsetTop; x += el.offsetLeft; el = el.offsetParent; }
+    this.phC = [88 + x + ph.offsetWidth / 2, y + ph.offsetHeight / 2];
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  renderVals() {
+    const t = this.state.t, M = this.M, rR = t - R0, r = rR < 5.5 ? rR : Math.max(5.5, rR - HOLD), t1 = t >= L - .4 ? 0 : t, r6 = t - R6, r7 = t - T7;
+    const side = false, qa = false, tabR = false;
+    const hov = { toggle: false, qa: false, qp0: false, qr0: false, close: false, card0: inW(t1, [[2.25, 4.9]]) };
+    const navS = { bg: 'transparent', fg: 'rgb(144,156,147)' };
+    const [c1x, c1y] = PT(C1K, t1), z1 = io(pr(t1, 1.4, 4.7)), k1 = lp(.8, 1.3, z1);
+    let qi = 0;
+    const nb = null;
+    const e = [0, 1, 2, 3].map(i => eo(pr(t, 5.1 + i * .35, 6.2 + i * .35)));
+    const t3 = t - D3, lineP = io(pr(t3, 7.2, 8.3));
+    const idx = Math.round(lp(3, HI, io(pr(t3, 8.45, 9.3))));
+    const c = CUR[idx], p0 = PREV[idx], x = px(idx), chg = (c - p0) / p0 * 100;
+    const z3 = io(pr(t3, 9.2, 10.8));
+    const c1 = r >= 2.3, c2 = r >= 5.4, m3 = r >= 9.7, mk = eo(pr(r, 10.2, 11.1));
+    const dC = c1 ? 444 : 0;
+    const S1 = M['1'] + 444 - 106, S2 = M['2'] + 444 + 236 - 106, S3 = M['3'] + 444 + 236 - 106, SB = M.bd + 444 - 106;
+    const SC = Math.max(560, M.ph[1] + 24 + 210 - 800), PC = this.phC || [1085, 590 + SC];
+    const scroll = KEYS([[2.4, 0], [3.4, SC], [6.0, SC], [6.8, SB], [7.1, SB], [7.9, S1]], t >= R6 ? 0 : r);
+    const tab = r >= 7.6 && r < 12.2 ? 1 : 0;
+    const phY = M.ph[1] + 24 - SC, addmY = M.addm[1] + 444 - S1;
+    const mA = { l: M.add1[0] + 60 - 260, top: M.add1[1] + 28, kind: 'c' }, mP = { l: M.ph[0] - 130, top: phY - 90, kind: 'c' }, mM = { l: M.addm[0] - 130, top: addmY - 266, kind: 'm' };
+    const menuAt = r >= 1.4 && r < 2.25 ? mA : r >= 4.5 && r < 5.35 ? mP : r >= 8.8 && r < 9.65 ? mM : null;
+    const mItem = (m, i) => [m.l + 90, m.top + 8 + 36 + i * 40 + 20];
+    const C4K = [[0, 1100, 760], [.5, 1100, 760], [1.2, M.add1[0], M.add1[1]], [1.7, M.add1[0], M.add1[1]], [2.1, ...mItem(mA, 0)], [3.6, ...mItem(mA, 0)], [4.3, M.ph[0], phY], [4.8, M.ph[0], phY], [5.2, ...mItem(mP, 2)], [8.0, ...mItem(mP, 2)], [8.6, M.addm[0], addmY], [9.1, M.addm[0], addmY], [9.5, ...mItem(mM, 1)], [11.3, ...mItem(mM, 1)], [11.6, ...mItem(mM, 1)], [12.8, 1146, 89]];
+    const [c4x, c4y] = PT(C4K, r);
+    const h4 = r >= 1.15 && r < 1.4 ? 'add1' : r >= 4.25 && r < 4.5 ? 'ph' : r >= 8.55 && r < 8.8 ? 'addm' : null;
+    const hm = !menuAt ? -1 : menuAt === mA ? (r >= 2.05 ? 0 : -1) : menuAt === mP ? (r >= 5.15 ? 2 : -1) : (r >= 9.45 ? 1 : -1);
+    const [f4x, f4y, k4] = (K => { const r = rR; if (r <= K[0][0]) return K[0].slice(1); for (let i = 1; i < K.length; i++) if (r <= K[i][0]) { const p = io(pr(r, K[i - 1][0], K[i][0])); return K[i].slice(1).map((v, j) => lp(K[i - 1][j + 1], v, p)); } return K[K.length - 1].slice(1); })([[0, 720, 435, .8], [3.3, 720, 435, .8], [4.7, PC[0], PC[1] - SC + 6, 2.27], [6.9, PC[0], PC[1] - SC + 6, 2.3], [8.2, 720, 435, .82], [12.8, 720, 435, .84], [14.2, 720, 435, .8]]);
+    const sdp = pr(r7, .5, 1.8), q = sdp * (SD_X.length - 1);
+    const drift = lp(1, -1, pr(r7, 0, 5.2)), pD = eo(pr(r7, 0, .6)), pV = eo(pr(r7, 1.3, 2.0)), pS = eo(pr(r7, 1.7, 2.4));
+    const dF = io(pr(r7, 1.7, 2.8)) * 647.2, seg = (st, ln) => cl(dF - st, 0, ln).toFixed(1) + ' 647.2';
+    const sdLine = arr => { const pts = []; for (let i = 0; i < SD_X.length; i++) { if (i <= q) pts.push([sdx(i), sdy(arr[i])]); else { const f = q - (i - 1); if (f > 0) pts.push([sdx(i - 1) + (sdx(i) - sdx(i - 1)) * f, sdy(arr[i - 1]) + (sdy(arr[i]) - sdy(arr[i - 1])) * f]); break; } } return pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '); };
+    const shut = pr(r6, 3.6, 3.85), z6 = io(pr(r6, 1.2, 2.0)) * (1 - io(pr(r6, 3.6, 4.3))), mp = eo(pr(r6, 1.0, 1.4)) * (1 - shut), fill = pr(r6, 2.4, 3.1), ready = r6 >= 3.1, exporting = r6 >= 2.4 && !ready;
+    const k6 = lp(.8, 1.36, z6), [c6x, c6y] = PT(C6K, r6);
+    const press = (T, C) => C.some(cc => T >= cc && T < cc + .14) ? 'scale(.82)' : 'none';
+    return {
+      wrapRef: this.wrapRef, scale: this.state.scale, gray: this.props.active === true ? 'grayscale(0)' : 'grayscale(1)',
+      s1Op: t >= L - .4 ? 1 : 1 - pr(t, 4.6, 4.9), s1Tf: cam(lp(720, 281, z1), lp(435, 295, z1), k1),
+      p_sideW: side ? '230px' : '88px', p_labOp: side ? 1 : 0, p_logoPad: side ? '0px' : '5px', p_togPad: side ? '0px' : '14px', p_togRot: side ? 'rotate(180deg)' : 'none', p_togFg: hov.toggle ? '#fff' : 'rgb(144,156,147)',
+      p_nav1: navS, p_nav2: navS, p_nav3: navS,
+      p_newBg: 'rgb(205,240,113)', p_qaBg: hov.qa ? 'rgb(213,220,217)' : 'rgb(225,230,228)', p_favCount: 4,
+      p_cards: CARDS.map(([name, rate, exp, date], i) => { const on = i === 0 && hov.card0; return { key: 'card' + i, starKey: 'star' + i, flex: '1 1 0px', ml: '0px', op: 1, starFill: 'rgb(31,41,37)', starStroke: 'rgb(31,41,37)', starTf: 'none', name, rate, exp, date, bg: on ? 'rgb(252,253,251)' : '#fff', sh: on ? 'inset 0 0 0 1px rgb(191,197,200)' : 'inset 0 0 0 1px transparent' }; }),
+      p_rows: ROWS.map(([name, fav, status, rate, exp, date], i) => { const [sBg, sFg] = pill(status), [starFill, starStroke] = star(fav); return { key: 'row' + i, starKey: 'rstar' + i, starTf: 'none', name, status, rate, exp, date, sBg, sFg, starFill, starStroke, bg: '#fff' }; }),
+      p_dimOp: qa ? 1 : 0, p_panelTf: qa ? 'none' : 'translateX(calc(100% + 30px))', p_closeBg: hov.close ? 'rgb(243,245,247)' : 'transparent',
+      p_tabTf: tabR ? 'translateX(100%)' : 'none', p_tabPOp: tabR ? .8 : 1, p_tabROp: tabR ? 1 : .8, p_searchPh: tabR ? 'Search experiments...' : 'Search projects...', p_listPOp: tabR ? 0 : 1, p_listROp: tabR ? 1 : 0,
+      p_qMine: MINE.map(([name, fav, status], i) => { const [sBg, sFg] = pill(status), [starFill, starStroke] = star(fav); return { key: 'qp' + i, name, status, sBg, sFg, starFill, starStroke, bg: i === 0 && hov.qp0 ? 'rgb(248,249,250)' : 'transparent' }; }),
+      p_qOther: OTHER,
+      p_recent: RECENT.map(([label, items]) => ({ label, items: items.map(([id, proj, title, cc]) => { const key = 'qr' + (qi++); return { key, id, proj, title, c: cc, bg: key === 'qr0' && hov.qr0 ? 'rgb(248,249,250)' : 'transparent' }; }) })),
+      c1Tf: 'translate(' + c1x.toFixed(1) + 'px,' + c1y.toFixed(1) + 'px) scale(' + (1 / k1).toFixed(4) + ')', c1Op: pr(t1, .5, .8) * (1 - pr(t1, 4.6, 4.9)), c1Pr: press(t1, C1CLK),
+      lbW: 'calc((100% - 88px) * ' + (nb != null ? pr(t1, nb, nb + .3) : 0).toFixed(3) + ')', lbOp: nb != null ? 1 : 0,
+      s5Op: vis(t, 4.6, 7.2, .35), s5Tf: cam(314, 166, lp(1.36, 1.46, pr(t, 4.6, 7.2))),
+      m1: Math.round(64 * e[0]) + '%', donutOff: (282.7 * (1 - .64 * e[0])).toFixed(1),
+      m2: Math.round(126 * e[1]), obW: 'calc((100% - 40px) * ' + e[1].toFixed(3) + ')',
+      m3: '+' + (8.4 * e[2]).toFixed(1) + '%', upClip: 'inset(-4px ' + ((1 - e[2]) * 100).toFixed(1) + '% -4px -4px)',
+      m4: (3.2 * e[3]).toFixed(1), vbars: VB.map((h, i) => ({ h: (h * eo(pr(t, 6.25 + i * .06, 7.0 + i * .06))).toFixed(1) + 'px', c: i === 5 ? 'rgb(40,118,93)' : 'rgb(232,235,236)' })),
+      s3Op: vis(t3, 6.9, 10.8), s3Tf: cam(lp(580, FOC3[0], z3), lp(250, FOC3[1], z3), lp(.95, 1.0, pr(t3, 6.9, 9.2)) + .75 * z3),
+      yTicks: ['5,000', '4,000', '3,000', '2,000', '1,000', '0'].map((l, i) => ({ l, top: (i * 52) + 'px' })),
+      lineClip: 'inset(-30px ' + ((1 - lineP) * 100).toFixed(2) + '% -30px -30px)', curD: CUR_D, prevD: PREV_D, areaD: AREA_D, hovOp: pr(t3, 8.3, 8.5),
+      xhTf: 'translateX(' + x.toFixed(1) + 'px)', curTfM: 'translate(' + x.toFixed(1) + 'px,' + py(c).toFixed(1) + 'px)', prevTf: 'translate(' + x.toFixed(1) + 'px,' + py(p0).toFixed(1) + 'px)',
+      tipTf: 'translate(' + (x + 16).toFixed(1) + 'px,' + tipY(idx).toFixed(1) + 'px)', tipDate: String(idx + 1).padStart(2, '0') + ' Nov 2026', tipCur: fmt(c), tipPrev: fmt(p0),
+      tipChg: (chg >= 0 ? '+' : '−') + Math.abs(chg).toFixed(1) + '%', tipChgC: chg >= 0 ? 'rgb(205,240,113)' : 'rgb(255,176,166)',
+      s4Op: t < R6 ? Math.min(pr(t, R0, R0 + .35), 1 - pr(t3, 6.9, 7.25)) : Math.min(pr(r6, 0, .35), 1 - pr(r6, 4.85, 5.1)), s4Tf: t < R6 ? cam(f4x, f4y, k4) : cam(lp(720, 764, z6), 435, k6),
+      r_pageRef: this.pageRef, r_scrollTf: 'translateY(' + (-scroll).toFixed(1) + 'px)', r_add1Bg: h4 === 'add1' ? 'rgb(206,214,211)' : 'rgb(225,230,228)',
+      r_kpis: RKPI.map(([label, value, sub, col], i) => ({ label, value, sub, col, icon: RICON[i], skOp: 0, vOp: 1 })),
+      r_vrows: VROWS.map(([m0, c0, v0], i) => ({ bb: i < VROWS.length - 1 ? '1px solid rgb(240,240,240)' : 'none', m: m0, c: c0, v: v0, op: 1, sk: 0, d: '0s', vc: v0[0] === '+' ? 'rgb(40,118,93)' : 'rgb(31,41,37)' })),
+      r_chartsH: c1 ? '420px' : '0px', r_chartsMt: c1 ? '0px' : '-24px', r_c1Op: c1 ? 1 : 0, r_c1Tf: c1 ? 'none' : 'translateY(16px)',
+      r_c2Op: c2 ? 1 : 0, r_c2Tf: c2 ? 'none' : 'translateY(16px)', r_phOp: c1 && !c2 ? 1 : 0, r_phBd: h4 === 'ph' ? 'rgb(184,191,187)' : 'rgb(212,212,212)', r_phBg: h4 === 'ph' ? 'rgba(31,41,37,.03)' : 'transparent',
+      r_yTicks: ['10%', '7.5%', '5%', '2.5%', '0%'].map((l, i) => ({ l, bd: i === 4 ? 'rgb(212,212,212)' : 'rgb(229,229,229)' })),
+      r_xTicks: ['0%', '25%', '50%', '75%', '100%'].map((l, i) => ({ l, bd: i === 0 ? 'transparent' : 'rgb(229,229,229)' })),
+      r_bC: c1 ? '72%' : '0%', r_bV: c1 ? '84%' : '0%', r_pV: c2 && rR >= 5.75 ? '99%' : '0%',
+      r_brows: BROWS.map(([os, v0, u, c0, r0, up, p], i) => ({ bb: i < 3 ? '1px solid rgb(240,240,240)' : 'none', os, var: v0, u, c: c0, r: r0, up, p, sw: v0 === 'Variant' ? 'rgb(40,118,93)' : 'rgb(138,141,139)', upc: up[0] === '+' ? 'rgb(40,118,93)' : 'rgb(31,41,37)' })),
+      r_m3H: m3 ? '212px' : '0px', r_m3Mt: m3 ? '0px' : '-24px', r_m3Op: m3 ? 1 : 0,
+      r_m3Rows: [['Control', '12,480', fmt(8112 * mk), (65 * mk).toFixed(2) + '%', '—', 'rgb(138,141,139)', '1px solid rgb(240,240,240)'], ['Variant', '12,520', fmt(8514 * mk), (68 * mk).toFixed(2) + '%', '+' + (4.62 * mk).toFixed(2) + '%', 'rgb(40,118,93)', 'none']].map(([v, u, e0, rr, cc, sw, bb]) => ({ v, u, e: e0, r: rr, c: cc, sw, bb, cc: cc[0] === '+' ? 'rgb(40,118,93)' : 'rgb(31,41,37)', sk: mk > 0 ? 0 : 1, on: mk > 0 ? 1 : 0 })),
+      r_addmBd: h4 === 'addm' ? 'rgb(184,191,187)' : 'rgb(212,212,212)', r_addmBg: h4 === 'addm' ? 'rgba(31,41,37,.03)' : 'transparent',
+      r_sdC: '', r_sdV: '',
+      r_sdDotList: [],
+      r_stOp: scroll > 300 ? 1 : 0, r_stTf: scroll > 300 ? 'none' : 'translateY(-8px)',
+      r_stTabs: TABS.map(([l, w], i) => ({ l, w: w + 'px', c: i === tab ? 'rgb(31,41,37)' : 'rgb(64,70,67)' })),
+      r_ulL: TABS.slice(0, tab).reduce((a0, x0) => a0 + x0[1] + 4, 0) + 'px', r_ulW: TABS[tab][1] + 'px',
+      menuL: (menuAt ? menuAt.l : 900) + 'px', menuT: (menuAt ? menuAt.top : 300) + 'px', menuOp: menuAt ? 1 : 0, menuTf: menuAt ? 'none' : 'translateY(-6px) scale(.97)',
+      menuTitle: menuAt && menuAt.kind === 'm' ? 'Choose a metric' : 'Choose a chart',
+      menu: (menuAt && menuAt.kind === 'm' ? MENU_M : MENU_C).map((label, i) => ({ label, bg: hm === i ? 'rgb(243,245,247)' : 'transparent', mark: menuAt && menuAt.kind === 'c' && ((i === 0 && c1) || (i === 2 && c2)) ? 'Added' : '' })),
+      c4Tf: 'translate(' + c4x.toFixed(1) + 'px,' + c4y.toFixed(1) + 'px) scale(' + (1 / k4).toFixed(4) + ')', c4Op: t < R6 ? Math.min(pr(r, .3, .55), 1 - pr(t3, 6.9, 7.1)) : 0, c4Pr: press(r, [1.35, 2.25, 4.45, 5.35, 8.75, 9.65]),
+      s6Op: Math.min(pr(r6, 0, .35), 1 - pr(r6, 4.85, 5.1)), s6Tf: cam(lp(720, 764, z6), 435, k6),
+      expHov: r6 >= .75 && r6 < .95 ? 1 : 0, navHov: r6 >= 4.35 && r6 < 4.75 ? 1 : 0, lb6W: 'calc((100% - 88px) * ' + pr(r6, 4.65, 4.95).toFixed(3) + ')', lb6Op: r6 >= 4.65 ? 1 : 0,
+      c6Tf: 'translate(' + c6x.toFixed(1) + 'px,' + c6y.toFixed(1) + 'px) scale(' + (1 / k6).toFixed(4) + ')', c6Op: r6 >= 0 ? 1 - pr(r6, 4.8, 5.1) : 0, c6Pr: press(r6, [.9, 2.3, 4.6]),
+      s7Op: vis(r7, 0, 5.2), s7Tf: cam(720, 540, lp(1, 1.05, pr(r7, 2.6, 5.2))),
+      dpOp: pD, dpTf: 'translateY(' + ((1 - pD) * 40 + drift * 12).toFixed(1) + 'px) scale(.8)',
+      dvOp: pV, dvTf: 'translateY(' + ((1 - pV) * 90 + drift * 26).toFixed(1) + 'px) rotate(' + ((1 - pV) * -4).toFixed(2) + 'deg) scale(.8)',
+      srOp: pS, srTf: 'translateY(' + ((1 - pS) * 90 + drift * 36).toFixed(1) + 'px) rotate(' + ((1 - pS) * 4).toFixed(2) + 'deg) scale(.8)',
+      dg1: seg(3, 452.2), dg2: seg(462.2, 149.3), dg3: seg(618.5, 25.4), dvTot: fmt(105320 * eo(pr(r7, 1.7, 2.8))),
+      sources: SOURCES.map(([name, n, p], i) => ({ name, n, p: p + '%', w: (p * eo(pr(r7, 2.0 + i * .1, 2.9 + i * .1))).toFixed(1) + '%' })),
+      sdTicks: ['100%', '75%', '50%', '25%', '0%'].map((l, i) => ({ l, top: (i * 25) + '%', bd: i === 4 ? 'rgb(212,212,212)' : 'rgb(232,232,232)' })),
+      sdXL: [['0%', -2], ['10%', 110], ['25%', 278], ['50%', 557], ['70%', 781], ['90%', 1005], ['100%', 1117]].map(([l, x0]) => ({ l, left: x0 + 'px' })),
+      sdC: sdp > 0 ? sdLine(SD_C) : '', sdV: sdp > 0 ? sdLine(SD_V) : '',
+      sdDots: [...SD_C.map((v, i) => ({ x: sdx(i), y: sdy(v), c: 'rgb(138,141,139)', r: sdp > 0 && i <= q + .001 ? 5 : 0 })), ...SD_V.map((v, i) => ({ x: sdx(i), y: sdy(v), c: 'rgb(40,118,93)', r: sdp > 0 && i <= q + .001 ? 5 : 0 }))],
+      dimOp: pr(r6, .95, 1.25) * (1 - shut), modalOp: mp, modalTf: 'translateY(' + ((1 - mp) * 16).toFixed(1) + 'px) scale(' + (.97 + .03 * mp).toFixed(4) + ')',
+      btnTf: r6 > 2.3 && r6 < 2.44 ? 'scale(.95)' : 'none', btnBg: exporting ? 'rgb(232,240,206)' : 'rgb(205,240,113)',
+      btnFill: exporting ? (fill * 100).toFixed(1) + '%' : '0%', btnPct: Math.round(fill * 100) + '%',
+      lblA: !exporting && !ready ? 1 : 0, lblB: exporting ? 1 : 0, lblC: ready ? 1 : 0,
+    };
+  }
+}
+</script>
+</body>
+</html>

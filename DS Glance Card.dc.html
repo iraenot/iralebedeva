@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></helmet>
+<div style="border-radius:12px;border:1px solid rgba(37,42,53,.12);background:#FFFFFF;box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);overflow:hidden">
+  <div style="display:flex;align-items:center;gap:14px;padding:14px 18px;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:#6B7180;border-bottom:1px solid rgba(37,42,53,.1)"><span aria-hidden="true" style="display:flex;gap:5px"><span style="width:7px;height:7px;background:rgba(37,42,53,.2)"></span><span style="width:7px;height:7px;background:rgba(37,42,53,.2)"></span><span style="width:7px;height:7px;background:{{ ac }}"></span></span>{{ title }}</div>
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+    <div style="display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:baseline;padding:13px 18px;border-top:{{ r.bt }};font-family:'Funnel Sans',system-ui,sans-serif;font-size:15px;line-height:1.45;color:#252A35"><span style="font-size:14px;color:#858B98">{{ r.label }}</span><span>{{ r.value }}</span></div>
+  </sc-for>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;420px&quot;,&quot;height&quot;:&quot;300px&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;case-at-a-glance.txt&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;rows&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;{label: string, value: string}[]&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;],&quot;default&quot;:&quot;lavender&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const AC = { lavender: '#687DC1', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+const DEF = [['Goal', 'Improve user journeys & conversions'], ['Scope', 'Website UX optimization'], ['Method', 'Hypothesis-driven design · A/B testing'], ['Role', 'UX/UI Designer'], ['Status', 'Validated through A/B testing']];
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, rows = typeof p.rows === 'string' ? p.rows.split('|').map(r => { const i = r.indexOf('='); return { label: r.slice(0, i).trim(), value: r.slice(i + 1).trim() }; }) : (p.rows ?? DEF.map(([label, value]) => ({ label, value })));
+    return { title: p.title ?? 'case-at-a-glance.txt', ac: AC[p.accent] || AC.lavender, rows: rows.map((r, i) => ({ ...r, bt: i ? '1px solid rgba(37,42,53,.08)' : 'none' })) };
+  }
+}
+</script>
+</body>
+</html>

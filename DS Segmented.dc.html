@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div role="group" style="display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:rgba(37,42,53,.07)"><sc-for list="{{ opts }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="all:unset;cursor:pointer;padding:7px 16px;border-radius:7px;font-family:'Funnel Sans',system-ui,sans-serif;font-size:14px;line-height:1.2;transition:background .2s,color .2s;background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sc-for></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;260px&quot;,&quot;height&quot;:&quot;50px&quot;},&quot;options&quot;:{&quot;editor&quot;:null,&quot;default&quot;:[&quot;Control&quot;,&quot;Variation&quot;],&quot;tsType&quot;:&quot;string[]&quot;},&quot;value&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;onChange&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;(v: string) =&gt; void&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;],&quot;default&quot;:&quot;lavender&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const AC = { lavender: '#687DC1', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+class Component extends DCLogic {
+  state = { v: null };
+  renderVals() {
+    const p = this.props, o = p.options ?? ['Control', 'Variation'], opts = Array.isArray(o) ? o : String(o).split('|').map(s => s.trim());
+    const ci = p.index ?? (p.value != null ? opts.indexOf(p.value) : this.state.v ?? opts.length - 1), ac = AC[p.accent] || AC.lavender;
+    return { opts: opts.map((label, i) => { const on = i === ci; return { label, on: on ? 'true' : 'false', bg: on ? (i === 0 ? '#FFFFFF' : '#252A35') : 'transparent', fg: on ? (i === 0 ? '#252A35' : '#FFFFFF') : '#6B7180', pick: () => { this.setState({ v: i }); p.onChange && p.onChange(label, i); } }; }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:flex;flex-direction:column">
+  <div style="display:flex;align-items:center;gap:10px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="{{ mark }}"></path></svg>{{ eyebrow }}</div>
+  <h2 style="margin:22px 0 clamp(20px,2.5vw,28px);max-width:860px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(48px,3.8vw,52px);line-height:1;letter-spacing:-.035em;text-wrap:balance;color:#252A35">{{ title }}</h2>
+  <sc-if value="{{ hasLead }}" hint-placeholder-val="{{ true }}"><p style="margin:0;max-width:720px;font-family:'Funnel Sans',system-ui,sans-serif;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">{{ lead }}</p></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;900px&quot;,&quot;height&quot;:&quot;220px&quot;},&quot;eyebrow&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The challenge&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;One website, two distinct user journeys&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;lead&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;The client's website serves two primary audiences with different motivations, information needs, and conversion goals.&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;],&quot;default&quot;:&quot;lavender&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const AC = { lavender: '#687DC1', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return { eyebrow: p.eyebrow ?? 'The challenge', title: p.title ?? 'One website, two distinct user journeys', lead: p.lead ?? '', hasLead: !!p.lead, mark: ['lime','blue','olive'].includes(p.accent) ? '#252A35' : AC[p.accent] && p.accent !== 'lavender' ? AC[p.accent] : '#8FA3E0' };
+  }
+}
+</script>
+</body>
+</html>

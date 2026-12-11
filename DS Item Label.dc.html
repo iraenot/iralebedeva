@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<span style="display:flex;align-items:center;gap:10px;padding-bottom:{{ pb }};border-bottom:{{ bb }};font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35"><sc-if value="{{ isLime }}" hint-placeholder-val="{{ false }}"><span style="padding:3px 7px;border-radius:4px;background:{{ chipBg }};color:{{ chipFg }};line-height:1.2">{{ num }}</span>{{ label }}</sc-if><sc-if value="{{ notLime }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width:6px;height:6px;flex:none;background:{{ ac }}"></span><span style="color:{{ act }}">{{ num }}</span><sc-if value="{{ hasLabel }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="color:#A3A8B3">/</span>{{ label }}</sc-if></sc-if></span>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;520px&quot;,&quot;height&quot;:&quot;44px&quot;},&quot;num&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;EXP-001&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Navigation optimization&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;divider&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;],&quot;default&quot;:&quot;lavender&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const AC = { lavender: '#687DC1', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, div = p.divider ?? true;
+    return { isLime: ['lime','blue','olive'].includes(this.props.accent), notLime: !['lime','blue','olive'].includes(this.props.accent), chipBg: ({ lime: '#CDF071', blue: '#1A76A6', olive: '#6B6F4B' })[this.props.accent], chipFg: this.props.accent === 'lime' ? '#252A35' : '#FFFFFF', act: this.props.accent === 'lime' ? '#252A35' : (AC[this.props.accent] || AC.lavender), num: p.num ?? 'EXP-001', label: p.label ?? '', hasLabel: !!p.label, ac: AC[p.accent] || AC.lavender, pb: div ? '14px' : '0', bb: div ? '1px solid rgba(37,42,53,.12)' : 'none' };
+  }
+}
+</script>
+</body>
+</html>

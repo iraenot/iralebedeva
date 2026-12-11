@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="display:grid;grid-template-columns:3px minmax(0,1fr);column-gap:clamp(18px,2.4vw,26px);row-gap:14px;max-width:990px">
+  <span aria-hidden="true" style="grid-row:1 / span 2;background:{{ bar }};border-radius:2px"></span>
+  <span style="padding-top:2px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">{{ label }}</span>
+  <p style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(22px,2vw,26px);line-height:1.35;letter-spacing:-.02em;color:#252A35;text-wrap:pretty"><sc-for list="{{ segs }}" as="s" hint-placeholder-count="1"><span onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" style="transition:color .2s;cursor:{{ s.cur }};color:{{ s.c }};border-bottom:{{ s.bb }};background:{{ s.hbg }};padding-bottom:{{ s.pb }}">{{ s.t }}</span></sc-for></p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;820px&quot;,&quot;height&quot;:&quot;240px&quot;},&quot;label&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;How might we&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;aside&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;text&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;How might we help [[CRO managers]] move from experiment results to [[actionable recommendations]] with less manual effort, [[without compromising analytical depth]]?&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;,&quot;lime&quot;],&quot;default&quot;:&quot;lime&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const AC = { lavender: '#687DC1', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+const BAR = { lavender: '#8FA3E0', blue: '#1A76A6', olive: '#6B6F4B', lime: '#CDF071' };
+const HL = { lime: '#E9F8BC', blue: '#D6E8F3', olive: '#E2E4CF' };
+class Component extends DCLogic {
+  state = { hov: null };
+  renderVals() {
+    const p = this.props, ac = AC[p.accent] || AC.lavender, bar = BAR[p.accent] || BAR.lavender;
+    const text = p.text ?? 'How might we help [[CRO managers]] move from experiment results to [[actionable recommendations]] with less manual effort, [[without compromising analytical depth]]?';
+    const segs = text.split(/(\[\[[\s\S]*?\]\])/).filter(Boolean).map((t, i) => { const hl = t.startsWith('[['); return { t: hl ? t.slice(2, -2) : t, c: hl && this.state.hov === i ? (HL[this.props.accent] ? '#252A35' : ac) : 'inherit', bb: hl && !HL[this.props.accent] ? '2px dashed ' + ac : 'none', hbg: hl && HL[this.props.accent] ? 'linear-gradient(transparent 12%,' + HL[this.props.accent] + ' 12%,' + HL[this.props.accent] + ' 92%,transparent 92%)' : 'none', pb: hl ? '1px' : '0', cur: hl ? 'default' : 'auto', enter: hl ? () => this.setState({ hov: i }) : undefined, leave: hl ? () => this.setState({ hov: null }) : undefined }; });
+    return { ac, bar, label: p.label ?? 'How might we', aside: p.aside ?? '', segs };
+  }
+}
+</script>
+</body>
+</html>

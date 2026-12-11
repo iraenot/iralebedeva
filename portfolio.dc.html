@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&amp;family=Funnel+Sans:wght@300..800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+html{overflow-x:clip}
+body{margin:0;overflow-x:clip;color:#252A35;font-family:'Funnel Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-color:#FAFAFB;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px}
+a{color:#252A35;text-decoration:none}
+a:hover{color:#252A35}
+::selection{background:#A0B6EF}
+</style>
+</helmet>
+
+
+<section id="top" data-screen-label="Intro" ref="{{ topRef }}" style="position:relative;max-width:1320px;margin:0 auto;box-sizing:border-box;min-height:min(76vh,700px);padding:clamp(20px,2.4vw,32px) clamp(16px,4vw,48px) 0;display:flex;flex-direction:column">
+  <canvas ref="{{ pixRef }}" aria-hidden="true" style="position:absolute;top:0;left:50%;width:100vw;height:calc(100% + 200px);transform:translateX(-50%);z-index:-1;pointer-events:none;display:block"></canvas>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap"><a href="#top" style="font-size:15px;font-weight:400;letter-spacing:0;color:#4A505E">Iryna Liebieideva</a><nav style="display:flex;flex-wrap:wrap;gap:6px clamp(14px,2.2vw,28px);font-size:15px">
+      <a href="#work" style="color:#252A35" style-hover="color:oklch(0.47 0.13 270)">Work</a>
+      <a href="#about" style="color:#252A35" style-hover="color:oklch(0.47 0.13 270)">About</a>
+      <a href="#contact" style="color:#252A35" style-hover="color:oklch(0.47 0.13 270)">Contact</a>
+      <a href="assets/Iryna-Liebieideva-CV.pdf" download="Iryna-Liebieideva-CV.pdf" style="color:#252A35" style-hover="color:oklch(0.47 0.13 270)">CV ↗</a>
+    </nav></div>
+  <div style="flex:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px clamp(32px,4vw,64px);padding:clamp(56px,8vw,122px) 0 clamp(130px,11vw,160px)">
+  <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(21px,2.6vw,31px)">
+    <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7180">UX/UI Design Portfolio</span>
+    <h1 style="margin:0;max-width:920px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(44px,5vw,72px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance">I design digital experiences shaped by user behavior, data and <span style="color:#687DC1">business goals.</span></h1>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:24px;margin-top:clamp(4px,1vw,10px)">
+      <p style="margin:0;max-width:600px;font-size:18px;line-height:1.6;color:#6B7180;text-wrap:pretty">With a background in conversion optimization, I combine research, experimentation, and design to solve real-world problems.</p>
+      <a href="#work" style="display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;background:#252A35;color:#F2F3F5;font-size:16px;font-weight:500;transition:background-color .25s,color .25s" style-hover="background:#8FA3E0;color:#252A35">Explore my work</a>
+    </div>
+  </div>
+  </div>
+</section>
+<section id="work" data-screen-label="Work" style="scroll-margin-top:24px;max-width:1320px;margin:0 auto;padding:clamp(40px,5vw,72px) clamp(16px,4vw,48px) 0">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98"><span style="color:#252A35;display:flex;align-items:center;gap:10px"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#8FA3E0"></path></svg>Selected work</span></div>
+  <div style="display:flex;flex-direction:column">
+    <sc-if value="{{ pinCases }}" hint-placeholder-val="{{ false }}">
+    <div ref="{{ pinRef }}" style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);padding:clamp(28px,3vw,44px) 0 clamp(40px,5vw,64px);border-bottom:1px solid rgba(37,42,53,.18)">
+      <div style="position:sticky;top:24px;align-self:start;height:min(calc(100vh - 48px),640px)">
+        <div style="position:relative;height:100%">
+          <div onMouseEnter="{{ w1.enter }}" onMouseLeave="{{ w1.leave }}" style="position:absolute;inset:0;display:flex;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);opacity:{{ pin.o0 }};transform:{{ pin.t0 }};pointer-events:{{ pin.p0 }}">
+          <a href="abtestscase.dc.html" style="position:relative;display:block;flex:1;border-radius:12px;overflow:hidden;background-color:#FAFAFB;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;border:1px solid rgba(37,42,53,.1)">
+          <span style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(28,127,184,.24),transparent 70%);transition:opacity .6s;opacity:{{ w1.glow }}"></span>
+          <span style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 70px,rgba(37,42,53,.07) 70px 71px),repeating-linear-gradient(90deg,transparent 0 70px,rgba(37,42,53,.07) 70px 71px);transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:{{ w1.pat }}"></span>
+          <span style="position:absolute;left:5%;top:20%;width:60%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;transform:{{ w1.a }};filter:{{ w1.fx }}"><img src="assets/visionwork/exp004-control-v5.png" alt="" style="display:block;width:100%"><span style="position:absolute;left:8px;top:8px;padding:4px 9px;border-radius:6px;background:#F2F3F5;border:1px solid rgba(37,42,53,.12);font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#4A505E">A · Control</span></span>
+          <span style="position:absolute;left:37%;top:34%;width:58%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;transform:{{ w1.b }};filter:{{ w1.fx }}"><img src="assets/visionwork/exp018-variation-v5.png" alt="" style="display:block;width:100%"><span style="position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;background:#252A35;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#F2F3F5"><span style="color:#A0B6EF">✓</span>B · Winner</span></span>
+          <span style="position:absolute;left:14px;top:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">CRO</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">A/B testing</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">B2B</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">Web design</span></span>
+        </a>
+          </div>
+          <div onMouseEnter="{{ w0.enter }}" onMouseLeave="{{ w0.leave }}" style="position:absolute;inset:0;display:flex;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);opacity:{{ pin.o1 }};transform:{{ pin.t1 }};pointer-events:{{ pin.p1 }}">
+          <a href="croredesigncase.dc.html" style="position:relative;display:block;flex:1;border-radius:12px;overflow:hidden;background-color:#FAFAFB;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;border:1px solid rgba(37,42,53,.1)">
+          <span style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(107,111,75,.26),transparent 70%);transition:opacity .6s;opacity:{{ w0.glow }}"></span>
+          <span style="position:absolute;inset:0;background-image:radial-gradient(rgba(37,42,53,.14) 1.2px,transparent 1.4px);background-size:22px 22px;transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:{{ w0.pat }}"></span>
+          <span style="position:absolute;left:50%;translate:-50% 0;top:8%;bottom:-2px;aspect-ratio:97/100;max-width:86%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;border-radius:8px 8px 0 0;transform:none;filter:{{ w0.fx }}"><span role="img" aria-label="Novapetal homepage" style="position:absolute;inset:0;background-image:url(assets/novapetal/hp-after-2.png);background-size:100% auto;background-repeat:no-repeat;transition:background-position 6s cubic-bezier(.45,0,.3,1);background-position:{{ w0.a }}"></span></span>
+          <span style="position:absolute;left:14px;top:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">E-commerce</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">CRO</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">UX/UI design</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">Shopify</span></span>
+        </a>
+          </div>
+          <div onMouseEnter="{{ w2.enter }}" onMouseLeave="{{ w2.leave }}" style="position:absolute;inset:0;display:flex;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1);opacity:{{ pin.o2 }};transform:{{ pin.t2 }};pointer-events:{{ pin.p2 }}">
+          <a href="croappcase.dc.html" style="position:relative;display:block;flex:1;border-radius:12px;overflow:hidden;background-color:#FAFAFB;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;border:1px solid rgba(37,42,53,.1)">
+          <span style="position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,rgba(40,118,93,.24),transparent 70%);transition:opacity .6s;opacity:{{ w2.glow }}"></span>
+          <span style="position:absolute;inset:0;background-image:repeating-linear-gradient(transparent 0 46px,rgba(37,42,53,.07) 46px 47px);transition:transform 1s cubic-bezier(.2,.7,.2,1);transform:{{ w2.pat }}"></span>
+          <span style="position:absolute;inset:0;container-type:size;overflow:hidden;background:#EEF1E8"><dc-import name="CRO Cover Reel" active="{{ w2On }}" hint-size="100%,100%" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:max(100cqw,calc(100cqh * 1440 / 1080));aspect-ratio:1440/1080"></dc-import></span>
+          <span style="position:absolute;left:14px;top:14px;right:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">Product design</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">B2B</span><span style="padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-size:12.5px;font-weight:500;color:#4A505E">Data analytics</span></span>
+        </a>
+          </div>
+          <span style="position:absolute;right:14px;bottom:14px;z-index:3;padding:5px 11px;border-radius:999px;background:rgba(250,251,252,.94);border:1px solid rgba(37,42,53,.1);font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.08em;color:#4A505E">{{ pin.n }} / 03</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <article id="case-1" data-screen-label="Case 01" data-pin-i="0" onMouseEnter="{{ w1.enter }}" onMouseLeave="{{ w1.leave }}" style="min-height:min(calc(100vh - 48px),640px);box-sizing:border-box;padding:40px 0;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s;opacity:{{ pin.a0 }}">
+          <div style="display:flex;flex-direction:column;gap:20px;padding:clamp(4px,1vw,14px) clamp(4px,1vw,14px) 4px">
+          <h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,2.9vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Driving more leads and job applications through A/B-tested design</h3>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">Improving key conversion journeys for a global workforce solutions provider through data-informed design and A/B experimentation.</p>
+          <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Selected results</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;background:#E9ECF5"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,3.4vw,48px);line-height:.9;letter-spacing:-.04em;color:#687DC1">+197%</span><span style="font-size:13.5px;line-height:1.4;color:#4A505E">Contact Us clicks on mobile</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;background:#E9ECF5"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,3.4vw,48px);line-height:.9;letter-spacing:-.04em;color:#687DC1">+117%</span><span style="font-size:13.5px;line-height:1.4;color:#4A505E">Job Search CTA clicks on desktop</span></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Key design decisions</span><div style="display:flex;flex-direction:column;border-top:1px solid rgba(37,42,53,.16)"><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">01</span><span>Separated the journeys of job seekers and prospective clients.</span></div><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">02</span><span>Reduced friction across navigation and key conversion touchpoints.</span></div></div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:auto;padding-top:6px">
+            <a href="abtestscase.dc.html" style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s" style-hover="background:#252A35;color:#F2F3F5">Read case study</a>
+            
+          </div>
+        </div>
+        </article>
+        <article id="case-2" data-screen-label="Case 02" data-pin-i="1" onMouseEnter="{{ w0.enter }}" onMouseLeave="{{ w0.leave }}" style="min-height:min(calc(100vh - 48px),640px);box-sizing:border-box;padding:40px 0;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s;opacity:{{ pin.a1 }}">
+          <div style="display:flex;flex-direction:column;gap:20px;padding:clamp(4px,1vw,14px) clamp(4px,1vw,14px) 4px">
+          <h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,2.9vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Redesigning a luxury floral storefront for conversion</h3>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">An end-to-end Shopify redesign connecting premium brand positioning with intuitive product discovery and a more confident path to purchase.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:12px;background:#E9ECF5"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">What changed</span><span style="font-size:15px;line-height:1.55;color:#252A35;text-wrap:pretty">A generic shopping experience became a brand-led storefront designed around how customers discover, choose and purchase flowers.</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Key design decisions</span><div style="display:flex;flex-direction:column;border-top:1px solid rgba(37,42,53,.16)"><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">01</span><span>Rebuilt product discovery around shopping intent, not just product categories.</span></div><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">02</span><span>Made product selection more confident through visual size guides and clearer delivery information.</span></div><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">03</span><span>Simplified the path to checkout without compromising the premium brand experience.</span></div></div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:auto;padding-top:6px">
+            <a href="croredesigncase.dc.html" style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s" style-hover="background:#252A35;color:#F2F3F5">Read case study</a>
+          </div>
+        </div>
+        </article>
+        <article id="case-3" data-screen-label="Case 03" data-pin-i="2" onMouseEnter="{{ w2.enter }}" onMouseLeave="{{ w2.leave }}" style="min-height:min(calc(100vh - 48px),640px);box-sizing:border-box;padding:40px 0;display:flex;flex-direction:column;justify-content:center;transition:opacity .5s;opacity:{{ pin.a2 }}">
+          <div style="display:flex;flex-direction:column;gap:20px;padding:clamp(4px,1vw,14px) clamp(4px,1vw,14px) 4px">
+          <h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,2.9vw,40px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Designing an internal tool to automate CRO reporting</h3>
+          <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">An internal analytics and reporting application designed to help CRO teams spend less time preparing reports and more time understanding experiment outcomes.</p>
+          <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">The shift</span><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(37,42,53,.3)"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">From</span><span style="font-size:14px;line-height:1.45;color:#4A505E">Fragmented tools, manual data collection and repetitive reporting.</span></div><span style="align-self:center;font-size:16px;color:oklch(0.47 0.13 270)">→</span><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:#E9ECF5"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#687DC1">To</span><span style="font-size:14px;line-height:1.45;color:#252A35">One centralized workspace for experiment analysis and automated reporting.</span></div></div></div>
+          <div style="display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Key design decisions</span><div style="display:flex;flex-direction:column;border-top:1px solid rgba(37,42,53,.16)"><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">01</span><span>Structured the product around the CRO team's existing experiment workflow.</span></div><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">02</span><span>Brought experiment data, performance metrics and reporting into one workspace.</span></div><div style="display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:10px 0;border-bottom:1px solid rgba(37,42,53,.1);font-size:15px;line-height:1.5;color:#4A505E;text-wrap:pretty"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:oklch(0.47 0.13 270);padding-top:3px">03</span><span>Designed a flexible reporting experience for different analytical needs.</span></div></div></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;margin-top:auto;padding-top:6px">
+            <a href="croappcase.dc.html" style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s" style-hover="background:#252A35;color:#F2F3F5">Read case study</a>
+          </div>
+        </div>
+        </article>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ listCases }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex-direction:column;margin-top:clamp(16px,2vw,28px)">
+    <article id="case-1" data-screen-label="Case 01" onMouseEnter="{{ w1.enter }}" onMouseLeave="{{ w1.leave }}" style="display:flex;flex-wrap:wrap;gap:32px clamp(32px,4vw,64px);align-items:stretch;padding:clamp(16px,2vw,24px) 0 clamp(36px,4vw,56px);">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">CRO</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">A/B testing</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">UX/UI design</span></div>
+        <a href="abtestscase.dc.html" style="color:#252A35;transition:color .25s" style-hover="color:#687DC1"><h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Driving more leads and job applications through A/B-tested design</h3></a>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">Improving key conversion journeys for a global workforce solutions provider through data-informed design and A/B experimentation.</p>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Outcome</span><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:12px;background:#EEEFF1"><div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(34px,3.2vw,44px);line-height:.9;letter-spacing:-.04em;color:#252A35">+197%</span><span style="font-size:13.5px;line-height:1.4;color:#4A505E">Contact Us clicks on mobile</span></div><div style="display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-left:1px solid rgba(37,42,53,.1)"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(34px,3.2vw,44px);line-height:.9;letter-spacing:-.04em;color:#252A35">+117%</span><span style="font-size:13.5px;line-height:1.4;color:#4A505E">Job Search CTA clicks on desktop</span></div></div></div>
+        <a href="abtestscase.dc.html" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s,border-color .25s" style-hover="background:#252A35;border-color:#252A35;color:#FFFFFF">Read case study</a>
+      </div>
+      <div style="flex:1.5 1 520px;min-width:0">
+        <a href="abtestscase.dc.html" style="position:relative;display:block;height:clamp(300px,34vw,500px);border-radius:8px;overflow:hidden;background-color:#EEF0F6;background-image:url(assets/covers/grad-visionwork-v2.png);background-size:cover;background-position:center;background-repeat:no-repeat;background-origin:border-box;border:0"><span aria-hidden="true" style="position:absolute;inset:0;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;opacity:1;pointer-events:none"></span><span aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(37,42,53,.07);pointer-events:none"></span>
+          <span style="position:absolute;left:5%;top:20%;width:60%;bottom:-30%;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;transform:{{ w1.a }};filter:{{ w1.fx }}"><span style="position:absolute;top:-34px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;left:0;background:#FFFFFF;border:1px solid rgba(37,42,53,.14);color:#252A35">A · Control</span><span style="position:absolute;inset:0;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)"><img src="assets/visionwork/exp004-control-v5.png" alt="" style="display:block;width:100%"></span></span>
+          <span style="position:absolute;left:37%;top:34%;width:58%;bottom:-30%;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;transform:{{ w1.b }};filter:{{ w1.fx }}"><span style="position:absolute;top:-34px;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:6px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;right:0;background:#1A76A6;color:#FFFFFF"><span>✓</span>B · Winner</span><span style="position:absolute;inset:0;border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)"><img src="assets/visionwork/exp018-variation-v5.png" alt="" style="display:block;width:100%"></span></span>
+        </a>
+      </div>
+    </article>
+    <article id="case-2" data-screen-label="Case 02" onMouseEnter="{{ w2.enter }}" onMouseLeave="{{ w2.leave }}" style="display:flex;flex-wrap:wrap;gap:32px clamp(32px,4vw,64px);align-items:stretch;padding:clamp(36px,4vw,56px) 0;border-top:1px solid rgba(37,42,53,.15)">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">Product design</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">B2B</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">Analytics</span></div>
+        <a href="croappcase.dc.html" style="color:#252A35;transition:color .25s" style-hover="color:#687DC1"><h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Designing an internal tool to automate CRO reporting</h3></a>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">An internal analytics and reporting application designed to help CRO teams spend less time preparing reports and more time understanding experiment outcomes.</p>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Outcome</span><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;border:1px dashed rgba(37,42,53,.3)"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">From</span><span style="font-size:14px;line-height:1.45;color:#4A505E">Fragmented tools, manual data collection and repetitive reporting.</span></div><span aria-hidden="true" style="flex:none;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" style="display:block"><path d="M0 3h.75v.75h-.75zM1 3h.75v.75h-.75zM2 3h.75v.75h-.75zM3 3h.75v.75h-.75zM4 3h.75v.75h-.75zM5 3h.75v.75h-.75zM6 3h.75v.75h-.75zM3 0h.75v.75h-.75zM4 1h.75v.75h-.75zM5 2h.75v.75h-.75zM5 4h.75v.75h-.75zM4 5h.75v.75h-.75zM3 6h.75v.75h-.75z" fill="#252A35"></path></svg></span><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:12px;background:#EEEFF1"><span style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">To</span><span style="font-size:14px;line-height:1.45;color:#252A35">One centralized workspace for experiment analysis and automated reporting.</span></div></div></div>
+        <a href="croappcase.dc.html" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s,border-color .25s" style-hover="background:#252A35;border-color:#252A35;color:#FFFFFF">Read case study</a>
+      </div>
+      <div style="flex:1.5 1 520px;min-width:0">
+        <a href="croappcase.dc.html" style="position:relative;display:block;height:clamp(300px,34vw,500px);border-radius:8px;overflow:hidden;background-color:#FAFAFB;background-image:conic-gradient(at 1.5px 1.5px,transparent 75%,rgba(37,42,53,.13) 0),url(assets/paper-noise-fine.png);background-size:10px 10px,128px 128px;background-position:4px 4px,0 0;border:1px solid rgba(37,42,53,.07)">
+          <span style="position:absolute;inset:0;container-type:size;overflow:hidden;background:#EEF1E8"><dc-import name="CRO Cover Reel" active="{{ w2On }}" hint-size="100%,100%" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:max(100cqw,calc(100cqh * 1440 / 1080));aspect-ratio:1440/1080"></dc-import></span>
+        </a>
+      </div>
+    </article>
+    <article id="case-3" data-screen-label="Case 03" onMouseEnter="{{ w0.enter }}" onMouseLeave="{{ w0.leave }}" style="display:flex;flex-wrap:wrap;gap:32px clamp(32px,4vw,64px);align-items:stretch;padding:clamp(36px,4vw,56px) 0;border-top:1px solid rgba(37,42,53,.15)">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
+        <div style="display:flex;flex-wrap:wrap;gap:6px"><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">E-commerce</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">Shopify</span><span style="padding:5px 11px;border-radius:999px;background:#EEEFF1;font-family:'Funnel Sans',system-ui,sans-serif;font-size:12.5px;line-height:1.3;color:#4A505E">UX/UI design</span></div>
+        <a href="croredesigncase.dc.html" style="color:#252A35;transition:color .25s" style-hover="color:#687DC1"><h3 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em;text-wrap:balance">Redesigning a luxury floral storefront for conversion</h3></a>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">An end-to-end Shopify redesign connecting premium brand positioning with intuitive product discovery and a more confident path to purchase.</p>
+        <div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Outcome</span><div style="padding:14px 16px;border-radius:12px;background:#EEEFF1;font-size:15px;line-height:1.55;color:#252A35">A generic shopping experience became a brand-led storefront designed around how customers discover, choose and purchase flowers.</div></div>
+        <a href="croredesigncase.dc.html" style="margin-top:auto;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid #252A35;font-size:15px;font-weight:500;color:#252A35;transition:background-color .25s,color .25s,border-color .25s" style-hover="background:#252A35;border-color:#252A35;color:#FFFFFF">Read case study</a>
+      </div>
+      <div style="flex:1.5 1 520px;min-width:0">
+        <a href="croredesigncase.dc.html" style="position:relative;display:block;height:clamp(300px,34vw,500px);border-radius:8px;overflow:hidden;background-color:#EEF0F6;background-image:url(assets/covers/grad-novapetal.png);background-size:cover;background-position:center;background-repeat:no-repeat;background-origin:border-box;border:0"><span aria-hidden="true" style="position:absolute;inset:0;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;opacity:1;pointer-events:none"></span><span aria-hidden="true" style="position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(37,42,53,.07);pointer-events:none"></span>
+          <span style="position:absolute;left:50%;translate:-50% 0;top:8%;bottom:-2px;aspect-ratio:97/100;max-width:86%;border-radius:8px;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;border-radius:8px 8px 0 0;transform:none;filter:{{ w0.fx }}"><span role="img" aria-label="Novapetal homepage" style="position:absolute;inset:0;background-image:url(assets/novapetal/hp-after-2.png);background-size:100% auto;background-repeat:no-repeat;transition:background-position 6s cubic-bezier(.45,0,.3,1);background-position:{{ w0.a }}"></span></span>
+        </a>
+      </div>
+    </article>
+    </div>
+    <a href="{{ behance }}" target="_blank" rel="noopener" onMouseEnter="{{ bh.enter }}" onMouseLeave="{{ bh.leave }}" style="margin-top:clamp(20px,3vw,36px);display:flex;flex-wrap:wrap;align-items:center;gap:24px clamp(24px,3vw,40px);padding:clamp(20px,2.4vw,28px);border-radius:12px;background:{{ bh.bg }};border:1px dashed {{ bh.bc }};color:#252A35;transition:background-color .25s,border-color .25s">
+      <span aria-hidden="true" style="position:relative;flex:none;width:230px;height:130px">
+        <img src="assets/behance/flatiron.jpg" alt="" style="position:absolute;left:44px;top:0;width:170px;height:110px;object-fit:cover;border-radius:8px;border:1px solid rgba(37,42,53,.12);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:{{ bh.t3 }}">
+        <img src="assets/behance/sisters-aroma.jpg" alt="" style="position:absolute;left:22px;top:8px;width:170px;height:110px;object-fit:cover;object-position:left top;border-radius:8px;border:1px solid rgba(37,42,53,.12);transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:{{ bh.t2 }}">
+        <img src="assets/behance/taylrd-v4.jpg" alt="" style="position:absolute;left:0;top:18px;width:170px;height:110px;object-fit:cover;border-radius:8px;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform:{{ bh.t1 }};border:1px solid rgba(37,42,53,.12);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)">
+      </span>
+      <span style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Archive</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(22px,2vw,26px);letter-spacing:-.02em">More work on Behance</span><span style="font-size:15px;color:#6B7180">Earlier projects, concepts and UI explorations.</span></span>
+      <span style="flex:none;display:flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;border:1px solid {{ bh.btn }};background:{{ bh.btnBg }};font-size:15px;font-weight:500;color:{{ bh.btnFg }};transition:background-color .25s,border-color .25s,color .25s">View on Behance <span>↗</span></span>
+    </a>
+    </sc-if>
+    
+  </div>
+</section>
+<section id="about" data-screen-label="About" style="max-width:1320px;margin:0 auto;padding:clamp(110px,11vw,170px) clamp(16px,4vw,48px) 0">
+  <div style="display:flex;flex-wrap:wrap;gap:56px clamp(40px,5vw,72px);align-items:center">
+    <div style="order:1;flex:1 1 560px;min-width:0;display:flex;flex-direction:column">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98"><span style="color:#252A35;display:flex;align-items:center;gap:10px"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#8FA3E0"></path></svg>Author's notes</span></div>
+      <h2 style="margin:22px 0 0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,3.2vw,46px);line-height:1.06;letter-spacing:-.035em">A curious mind with an analytical<br>approach to design.</h2>
+      <p style="margin:16px 0 0;font-size:20px;line-height:1.5;color:#252A35;text-wrap:pretty;max-width:600px">I'm Iryna, a UX/UI designer with 6 years of experience creating and improving digital products across industries.</p>
+      <div style="margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px clamp(24px,3vw,40px)">
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#4A505E;text-wrap:pretty">What keeps me interested in design is how much there is to discover. Every project brings a different set of people, problems, and perspectives. My experience in conversion optimization has taught me to be comfortable questioning my own ideas and letting evidence challenge my intuition.</p>
+        <p style="margin:0;font-size:16px;line-height:1.7;color:#4A505E;text-wrap:pretty">I find satisfaction in making complicated things feel simple. Sometimes that means rethinking an entire experience; sometimes it's about getting one small detail right. I enjoy moving between analytical thinking and creative exploration, never quite settling on one side.</p>
+      </div>
+    </div>
+    <div onPointerMove="{{ idMove }}" onPointerLeave="{{ idLeave }}" style="position:relative;order:2;flex:0 1 475px;min-width:0;max-width:475px;margin:0 0 0 auto;padding:8px 0 24px;perspective:1300px">
+      <canvas ref="{{ idPixRef }}" aria-hidden="true" style="position:absolute;left:-120px;right:-120px;top:-100px;bottom:-100px;width:calc(100% + 240px);height:calc(100% + 200px);z-index:-1;pointer-events:none;display:block"></canvas>
+      <div ref="{{ idRef }}" onClick="{{ idFlip }}" onKeyDown="{{ idKey }}" role="button" tabIndex="0" title="Psst… flip me" aria-label="Designer ID card, click to flip" style="position:relative;width:100%;transform:rotate(-2deg);transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1);cursor:pointer;outline:none">
+        <div style="position:relative;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.5,1);transform:{{ idFlipT }}">
+        <div style="position:relative;transform:translateZ(1px);box-sizing:border-box;padding:23px;border-radius:17px;background:#FFFFFF;border:1px solid rgba(37,42,53,.12);box-shadow:var(--idsh,0 1px 3px rgba(37,42,53,.05),0 20px 36px -22px rgba(37,42,53,.22));transition:box-shadow .5s;display:flex;flex-direction:column;gap:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px dashed rgba(37,42,53,.2)"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7180">Designer ID · No. 0013</span><svg width="22" height="22" viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM4 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1z" fill="#687DC1"></path></svg></div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px">
+            <img src="assets/iryna-photo.jpg" alt="Iryna" style="display:block;width:140px;aspect-ratio:4/5;object-fit:cover;object-position:center 22%;border-radius:6px">
+            <div style="display:flex;flex-direction:column;gap:11px">
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Name</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px">Iryna Liebiedieva</span></span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Role</span><span style="font-size:16px">UX/UI Designer</span></span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Experience</span><span style="font-size:16px">5+ years</span></span>
+              <span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">Superpower</span><span style="font-size:16px">Connecting the dots</span></span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;padding-top:15px;border-top:1px dashed rgba(37,42,53,.2)"><span aria-hidden="true" style="width:194px;height:28px;background:repeating-linear-gradient(90deg,#252A35 0 2px,transparent 2px 4px,#252A35 4px 8px,transparent 8px 10px,#252A35 10px 12px,transparent 12px 16px,#252A35 16px 18px,transparent 18px 20px)"></span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#6B7180">Status: always iterating</span></div>
+          <span aria-hidden="true" style="position:absolute;inset:0;border-radius:17px;overflow:hidden;pointer-events:none"><span data-sheen="1" style="position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.0) 20%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:translateX(-120%) skewX(-12deg)"></span></span>
+        </div>
+        <div style="position:absolute;inset:0;transform:rotateY(180deg) translateZ(1px);box-sizing:border-box;padding:23px;border-radius:17px;background:#FFFFFF;border:1px solid rgba(37,42,53,.12);box-shadow:var(--idsh,0 1px 3px rgba(37,42,53,.05),0 20px 36px -22px rgba(37,42,53,.22));transition:box-shadow .5s;display:flex;flex-direction:column;gap:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px dashed rgba(37,42,53,.2)"><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7180">Designer ID</span><span style="font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7180">Side B</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+            <svg width="118" height="108" viewBox="0 0 11.8 10.8" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="M2 0h0.8v0.8h-0.8zM3 0h0.8v0.8h-0.8zM4 0h0.8v0.8h-0.8zM5 0h0.8v0.8h-0.8zM6 0h0.8v0.8h-0.8zM7 0h0.8v0.8h-0.8zM8 0h0.8v0.8h-0.8zM9 0h0.8v0.8h-0.8zM1 1h0.8v0.8h-0.8zM10 1h0.8v0.8h-0.8zM0 2h0.8v0.8h-0.8zM11 2h0.8v0.8h-0.8zM0 3h0.8v0.8h-0.8zM2 3h0.8v0.8h-0.8zM4 3h0.8v0.8h-0.8zM7 3h0.8v0.8h-0.8zM9 3h0.8v0.8h-0.8zM11 3h0.8v0.8h-0.8zM0 4h0.8v0.8h-0.8zM2 4h0.8v0.8h-0.8zM3 4h0.8v0.8h-0.8zM4 4h0.8v0.8h-0.8zM7 4h0.8v0.8h-0.8zM8 4h0.8v0.8h-0.8zM9 4h0.8v0.8h-0.8zM11 4h0.8v0.8h-0.8zM0 5h0.8v0.8h-0.8zM3 5h0.8v0.8h-0.8zM8 5h0.8v0.8h-0.8zM11 5h0.8v0.8h-0.8zM0 6h0.8v0.8h-0.8zM11 6h0.8v0.8h-0.8zM0 7h0.8v0.8h-0.8zM3 7h0.8v0.8h-0.8zM8 7h0.8v0.8h-0.8zM11 7h0.8v0.8h-0.8zM0 8h0.8v0.8h-0.8zM4 8h0.8v0.8h-0.8zM5 8h0.8v0.8h-0.8zM6 8h0.8v0.8h-0.8zM7 8h0.8v0.8h-0.8zM11 8h0.8v0.8h-0.8zM1 9h0.8v0.8h-0.8zM10 9h0.8v0.8h-0.8zM2 10h0.8v0.8h-0.8zM3 10h0.8v0.8h-0.8zM4 10h0.8v0.8h-0.8zM5 10h0.8v0.8h-0.8zM6 10h0.8v0.8h-0.8zM7 10h0.8v0.8h-0.8zM8 10h0.8v0.8h-0.8zM9 10h0.8v0.8h-0.8z" fill="#8FA3E0"></path></svg>
+            <span style="margin-top:14px;font-family:'Funnel Display',system-ui,sans-serif;font-size:24px;color:#252A35">Oh, you're curious too.</span>
+            <span style="font-size:15px;color:#858B98">I like that.</span>
+          </div>
+          <div style="padding-top:15px;border-top:1px dashed rgba(37,42,53,.2);text-align:center;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6B7180">Some things are just for fun</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 32px;margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid rgba(37,42,53,.12)">
+    <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M5 0h0.75v0.75h-0.75zM5 1h0.75v0.75h-0.75zM3 2h0.75v0.75h-0.75zM5 2h0.75v0.75h-0.75zM3 3h0.75v0.75h-0.75zM5 3h0.75v0.75h-0.75zM1 4h0.75v0.75h-0.75zM3 4h0.75v0.75h-0.75zM5 4h0.75v0.75h-0.75zM1 5h0.75v0.75h-0.75zM3 5h0.75v0.75h-0.75zM5 5h0.75v0.75h-0.75zM0 6h0.75v0.75h-0.75zM1 6h0.75v0.75h-0.75zM2 6h0.75v0.75h-0.75zM3 6h0.75v0.75h-0.75zM4 6h0.75v0.75h-0.75zM5 6h0.75v0.75h-0.75zM6 6h0.75v0.75h-0.75z" fill="#8FA3E0"></path></svg><span style="font-size:16px;color:#252A35">Analytical thinking</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M2 0h0.75v0.75h-0.75zM3 0h0.75v0.75h-0.75zM4 0h0.75v0.75h-0.75zM1 1h0.75v0.75h-0.75zM5 1h0.75v0.75h-0.75zM1 2h0.75v0.75h-0.75zM3 2h0.75v0.75h-0.75zM5 2h0.75v0.75h-0.75zM1 3h0.75v0.75h-0.75zM5 3h0.75v0.75h-0.75zM2 4h0.75v0.75h-0.75zM3 4h0.75v0.75h-0.75zM4 4h0.75v0.75h-0.75zM2 5h0.75v0.75h-0.75zM3 5h0.75v0.75h-0.75zM4 5h0.75v0.75h-0.75zM3 6h0.75v0.75h-0.75z" fill="#8FA3E0"></path></svg><span style="font-size:16px;color:#252A35">Creative problem-solving</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0.5h0.75v0.75h-0.75zM2 0.5h0.75v0.75h-0.75zM4 0.5h0.75v0.75h-0.75zM5 0.5h0.75v0.75h-0.75zM0 1.5h0.75v0.75h-0.75zM1 1.5h0.75v0.75h-0.75zM2 1.5h0.75v0.75h-0.75zM3 1.5h0.75v0.75h-0.75zM4 1.5h0.75v0.75h-0.75zM5 1.5h0.75v0.75h-0.75zM6 1.5h0.75v0.75h-0.75zM0 2.5h0.75v0.75h-0.75zM1 2.5h0.75v0.75h-0.75zM2 2.5h0.75v0.75h-0.75zM3 2.5h0.75v0.75h-0.75zM4 2.5h0.75v0.75h-0.75zM5 2.5h0.75v0.75h-0.75zM6 2.5h0.75v0.75h-0.75zM1 3.5h0.75v0.75h-0.75zM2 3.5h0.75v0.75h-0.75zM3 3.5h0.75v0.75h-0.75zM4 3.5h0.75v0.75h-0.75zM5 3.5h0.75v0.75h-0.75zM2 4.5h0.75v0.75h-0.75zM3 4.5h0.75v0.75h-0.75zM4 4.5h0.75v0.75h-0.75zM3 5.5h0.75v0.75h-0.75z" fill="#8FA3E0"></path></svg><span style="font-size:16px;color:#252A35">User-centered decisions</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><svg width="22" height="22" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h0.75v0.75h-0.75zM1 0h0.75v0.75h-0.75zM2 0h0.75v0.75h-0.75zM3 0h0.75v0.75h-0.75zM4 0h0.75v0.75h-0.75zM5 0h0.75v0.75h-0.75zM6 0h0.75v0.75h-0.75zM0 1h0.75v0.75h-0.75zM6 1h0.75v0.75h-0.75zM0 2h0.75v0.75h-0.75zM6 2h0.75v0.75h-0.75zM0 3h0.75v0.75h-0.75zM3 3h0.75v0.75h-0.75zM6 3h0.75v0.75h-0.75zM0 4h0.75v0.75h-0.75zM6 4h0.75v0.75h-0.75zM0 5h0.75v0.75h-0.75zM6 5h0.75v0.75h-0.75zM0 6h0.75v0.75h-0.75zM1 6h0.75v0.75h-0.75zM2 6h0.75v0.75h-0.75zM3 6h0.75v0.75h-0.75zM4 6h0.75v0.75h-0.75zM5 6h0.75v0.75h-0.75zM6 6h0.75v0.75h-0.75z" fill="#8FA3E0"></path></svg><span style="font-size:16px;color:#252A35">Attention to detail</span></div>
+  </div>
+</section>
+
+<section id="method" data-screen-label="How I work" style="position:relative;margin-top:clamp(110px,11vw,170px);background-color:#252A35;background-image:conic-gradient(at 1.5px 1.5px,transparent 75%,rgba(242,243,245,.055) 0);background-size:10px 10px;color:#F2F3F5">
+  <span aria-hidden="true" style="position:absolute;inset:0;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;opacity:.35;pointer-events:none"></span>
+  <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(72px,8vw,120px) clamp(16px,4vw,48px);display:flex;flex-direction:column;gap:22px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,243,245,.55)"><span style="color:#F2F3F5;display:flex;align-items:center;gap:10px"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#A0B6EF"></path></svg>Working notes</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap"><h2 style="margin:0;font-family:'Funnel Display','Geist',system-ui,sans-serif;font-weight:300;font-size:clamp(48px,3.8vw,52px);line-height:1;letter-spacing:-.035em">How I work</h2></div>
+    <div style="margin-top:clamp(18px,2.6vw,34px);border-radius:12px;border:1px solid rgba(242,243,245,.14);background:#2A2F3C;overflow:hidden">
+      <div style="display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid rgba(242,243,245,.1);font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:rgba(242,243,245,.6)"><span style="display:flex;gap:6px"><span style="width:8px;height:8px;background:rgba(242,243,245,.25)"></span><span style="width:8px;height:8px;background:rgba(242,243,245,.25)"></span><span style="width:8px;height:8px;background:#A0B6EF"></span></span>working-notes / process.txt</div>
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:{{ stepGrid }};gap:12px 32px;align-items:start;padding:26px 20px 28px;border-top:{{ st.bt }}">
+          <span style="padding-top:6px;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:rgba(242,243,245,.5)">{{ st.n }}</span>
+          <span style="font-family:'Funnel Display','Geist',system-ui,sans-serif;font-size:22px;line-height:1.15;letter-spacing:-.015em">{{ st.title }}</span>
+          <span style="grid-column:{{ stepTextCol }};font-size:15px;line-height:1.65;color:rgba(242,243,245,.72);text-wrap:pretty">{{ st.text }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:24px;margin-top:clamp(48px,6vw,72px)">
+      <h3 style="margin:0;font-family:'Funnel Display','Geist',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,2.9vw,40px);line-height:1.1;letter-spacing:-.02em">My toolkit</h3>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <sc-for list="{{ tools }}" as="tl" hint-placeholder-count="15"><span style="padding:9px 16px;border-radius:999px;border:1px solid rgba(242,243,245,.25);font-size:15px;color:#F2F3F5;transition:border-color .2s,color .2s" style-hover="border-color:#A0B6EF;color:#A0B6EF">{{ tl }}</span></sc-for>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="experience" data-screen-label="Experience" style="scroll-margin-top:54px;max-width:1320px;margin:0 auto;padding:clamp(110px,11vw,170px) clamp(16px,4vw,48px) 0">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:clamp(36px,4vw,48px)">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#8FA3E0"></path></svg>Experience</div>
+      <h2 style="margin:22px 0 0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(48px,3.8vw,52px);line-height:1;letter-spacing:-.035em">My path in design</h2>
+    </div>
+    <a href="#" style="display:flex;align-items:center;gap:12px;padding:14px 22px;border-radius:8px;border:1px solid #252A35;color:#252A35;font-size:15px;font-weight:500;transition:background-color .25s,color .25s" style-hover="background:#252A35;color:#F2F3F5"><svg width="16" height="16" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="M3 0h.75v.75h-.75zM3 1h.75v.75h-.75zM3 2h.75v.75h-.75zM1 3h.75v.75h-.75zM3 3h.75v.75h-.75zM5 3h.75v.75h-.75zM2 4h.75v.75h-.75zM3 4h.75v.75h-.75zM4 4h.75v.75h-.75zM3 5h.75v.75h-.75zM0 6h.75v.75h-.75zM1 6h.75v.75h-.75zM2 6h.75v.75h-.75zM3 6h.75v.75h-.75zM4 6h.75v.75h-.75zM5 6h.75v.75h-.75zM6 6h.75v.75h-.75z" fill="#687DC1"></path></svg>Download CV</a>
+  </div>
+  <div onPointerMove="{{ ebMove }}" onPointerLeave="{{ ebLeave }}" style="position:relative;cursor:default">
+    <div style="display:grid;grid-template-columns:repeat(69,minmax(0,1fr));gap:clamp(1px,.25vw,3px)">
+      <sc-for list="{{ ebBar }}" as="c" hint-placeholder-count="69"><span style="aspect-ratio:1;background:{{ c.c }};transition:opacity .25s;opacity:{{ c.op }}"></span></sc-for>
+    </div>
+    <div style="position:absolute;bottom:calc(100% + 12px);left:{{ ebTip.x }};transform:{{ ebTip.tf }};pointer-events:none;transition:opacity .2s,left .12s ease-out;opacity:{{ ebTip.op }};display:flex;flex-direction:column;align-items:{{ ebTip.al }}">
+      <span style="padding:7px 11px;border-radius:6px;background:#252A35;color:#F2F3F5;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;white-space:nowrap">{{ ebTip.label }}</span>
+      <span style="display:flex;flex-direction:column;align-items:center;margin:0 8px"><span style="width:8px;height:4px;background:#252A35"></span><span style="width:4px;height:4px;background:#252A35"></span></span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(69,minmax(0,1fr));gap:clamp(1px,.25vw,3px);margin-top:10px">
+    <sc-for list="{{ ebYears }}" as="y" hint-placeholder-count="6"><span style="grid-column:{{ y.col }};font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;color:#4A505E;white-space:nowrap">{{ y.y }}</span></sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px clamp(28px,3.4vw,48px);margin-top:clamp(36px,4vw,48px);padding-top:28px;border-top:1px solid rgba(37,42,53,.12)">
+    <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="3">
+      <div style="display:flex;flex-direction:column;gap:8px;transition:opacity .25s;opacity:{{ j.op }}">
+        <span style="display:flex;align-items:center;gap:8px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#252A35"><span style="width:10px;height:10px;flex:none;background:{{ j.col }}"></span>{{ j.period }}</span>
+        <span style="margin-top:8px;font-family:'Funnel Display',system-ui,sans-serif;font-size:24px;line-height:1.1;letter-spacing:-.02em">{{ j.company }}</span>
+        <span style="font-size:14.5px;color:#4A505E">{{ j.role }} · {{ j.type }}</span>
+        <p style="margin:8px 0 0;font-size:15px;line-height:1.65;color:#4A505E;text-wrap:pretty">{{ j.text }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+
+
+<dc-import name="Iragochi" hint-size="100%,760px"></dc-import>
+
+<footer id="contact" data-screen-label="Back cover" style="position:relative;margin-top:clamp(110px,11vw,170px);background-color:#252A35;background-image:conic-gradient(at 1.5px 1.5px,transparent 75%,rgba(242,243,245,.055) 0);background-size:10px 10px;color:#F2F3F5">
+  <span aria-hidden="true" style="position:absolute;inset:0;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;opacity:.35;pointer-events:none"></span>
+  <div style="position:relative;max-width:1320px;margin:0 auto;padding:clamp(56px,6vw,80px) clamp(16px,4vw,48px) 32px;display:flex;flex-direction:column;gap:clamp(48px,5vw,64px)">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:32px 48px">
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-family:'Funnel Display','Geist',system-ui,sans-serif;font-weight:300;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.04em;text-wrap:balance">Your turn to say <span style="color:#A0B6EF">hello</span></h2><p style="margin:0;font-size:17px;line-height:1.5;color:rgba(242,243,245,.8)">Open to new opportunities, meaningful projects, and good conversations.</p></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="{{ mailto }}" style="display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;background:#A0B6EF;color:#252A35;font-size:16px;font-weight:500;transition:background .3s" style-hover="background:#F2F3F5;color:#252A35">Email me</a>
+        <a href="{{ linkedin }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;border:1px solid rgba(242,243,245,.4);color:#F2F3F5;font-size:16px;font-weight:500;transition:border-color .3s" style-hover="border-color:#A0B6EF;color:#A0B6EF">LinkedIn</a>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:24px;border-top:1px solid rgba(242,243,245,.18);font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(242,243,245,.6)">
+      <span>Iryna Liebieideva — UX/UI Designer</span><span>© 2026</span><a href="#top" style="color:#F2F3F5" style-hover="color:#A0B6EF">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;[your email]&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;linkedin&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;behance&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://www.behance.net/irral&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;cardLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Split&quot;,&quot;Full-width image&quot;],&quot;default&quot;:&quot;Split&quot;,&quot;tsType&quot;:&quot;'Split' | 'Full-width image'&quot;,&quot;section&quot;:&quot;Selected work&quot;}}">
+const CHAOS = [[150,150,31,31,2,1],[144.13,155.55,48,31,2.53,0.98],[151.01,138.42,65,31,2.8,0.94],[157.86,161.3,82,31,2.65,0.87],[137.46,147.14,99,31,2.18,0.78],[160.87,140.14,116,31,1.61,0.68],[146.11,169.44,133,31,1.24,0.58],[141.28,130.7,150,31,1.26,0.49],[171.4,157.97,167,31,1.66,0.42],[127.48,159.41,184,31,2.23,0.37],[159.78,126.46,201,31,2.68,0.35],[156.18,176.01,218,31,2.79,0.36],[132.76,135.73,235,31,2.49,0.4],[171.97,143.64,252,31,1.95,0.47],[134.27,175.16,269,31,1.43,0.56],[145.95,118.43,31,48,1.2,0.65],[174.62,171.18,48,48,1.38,0.75],[120.59,151.4,65,48,1.88,0.85],[168.37,125.41,82,48,2.43,0.92],[148.84,185.78,99,48,2.77,0.98],[131.73,121.78,116,48,2.72,1],[183.91,155.02,133,48,2.3,0.99],[118.51,172.02,150,48,1.72,0.95],[158.37,111.55,167,48,1.29,0.89],[166.99,184.93,184,48,1.22,0.81],[121.42,137.51,201,48,1.55,0.71],[176.84,132.42,218,48,2.1,0.61],[136.91,189.39,235,48,2.61,0.51],[136.36,109.08,252,48,2.8,0.44],[189.13,170.59,269,48,2.59,0.38],[108.44,161.47,31,65,2.07,0.35],[170.5,111.51,48,65,1.52,0.36],[155.66,195.82,65,65,1.22,0.39],[123.42,121.09,82,65,1.31,0.45],[188.83,146.04,99,65,1.75,0.53],[118.87,185.69,116,65,2.32,0.63],[150.24,100.69,133,65,2.73,0.73],[181.56,187.02,150,65,2.76,0.82],[109.19,145.33,167,65,2.41,0.9],[179.05,118.97,184,65,1.84,0.96],[143.29,201.14,201,65,1.36,1],[126.66,105.46,218,65,1.2,1],[199.2,164.08,235,65,1.45,0.97],[102.13,174.61,252,65,1.98,0.91],[167.48,98.89,269,65,2.52,0.83],[166.42,201.06,31,82,2.79,0.74],[114.52,126.13,48,82,2.66,0.64],[189.45,133.4,65,82,2.2,0.54],[125.45,199.12,82,82,1.63,0.46],[138.27,93.75,99,82,1.25,0.39],[197.1,183.65,116,82,1.25,0.36],[97.32,157.26,133,82,1.64,0.35],[179.66,104.87,150,82,2.21,0.38],[151.53,209.79,167,82,2.67,0.43],[118.36,106.99,184,82,2.79,0.51],[203.13,153.11,201,82,2.51,0.6],[103.46,189.17,218,82,1.97,0.7],[158.46,88.55,235,82,1.44,0.8],[181.43,201.55,252,82,1.2,0.88],[103.5,135.85,269,82,1.37,0.95],[188.77,118.62,31,99,1.85,0.99],[134.91,211.05,48,99,2.42,1],[126.03,91.12,65,99,2.77,0.98],[209.45,175.48,82,99,2.72,0.93],[89.4,171.95,99,99,2.31,0.85],[176.93,91.5,116,99,1.74,0.76],[162.38,214.64,133,99,1.3,0.66],[110.41,113.34,150,99,1.22,0.56],[202.05,138.85,167,99,1.53,0.48],[111.67,203.77,184,99,2.08,0.41],[144.68,81.45,201,99,2.59,0.36],[198.9,197.27,218,99,2.8,0.35],[91.03,149.32,235,99,2.6,0.37],[188.05,103.08,252,99,2.09,0.41],[145.15,220.36,269,99,1.54,0.49],[115.93,93.1,31,116,1.22,0.58],[215.42,163.17,48,116,1.3,0.67],[88.82,188.11,65,116,1.73,0.77],[168.6,80.09,82,116,2.31,0.86],[177.28,215.15,99,116,2.72,0.94],[100.62,124.11,116,116,2.77,0.98],[198.97,122.45,133,116,2.43,1],[123.73,217.09,150,116,1.86,0.99],[129.48,78.34,167,116,1.37,0.94],[214.79,188.4,184,116,1.2,0.88],[80.5,165.55,201,116,1.44,0.79],[185.82,88.08,218,116,1.96,0.69],[156.46,226.11,235,116,2.5,0.59],[107.74,99.75,252,116,2.79,0.5],[214.77,147.55,269,116,2.67,0.42],[96.44,204.45,31,133,2.22,0.37],[154.37,71.73,48,133,1.65,0.35],[195.93,211.01,65,133,1.26,0.36],[88.24,138.67,82,133,1.25,0.4],[196.34,105.13,99,133,1.62,0.46],[136.53,227.97,116,133,2.19,0.55],[116.32,79.75,133,133,2.66,0.65],[224.75,175.35,150,133,2.79,0.75],[76.32,183.4,167,133,2.53,0.84],[179.13,74.88,184,133,1.99,0.92],[170.83,227.6,201,133,1.46,0.97],[99.04,110.87,218,133,1.2,1],[210.22,129.63,235,133,1.35,0.99],[109.9,219.71,252,133,1.83,0.96],[136.84,67.27,269,133,2.4,0.9],[215.15,202.21,31,150,2.76,0.81],[75.52,156.17,48,150,2.73,0.72],[193.96,88.16,65,150,2.33,0.62],[149.13,235.4,82,150,1.76,0.52],[106.43,85.89,99,150,1.31,0.44],[226.76,158.79,116,150,1.21,0.38],[81.15,201.67,133,150,1.51,0.35],[166.01,64.59,150,150,2.06,0.35],[189.52,224.39,167,150,2.58,0.39],[87.62,125.98,184,150,2.8,0.44],[205.34,110.53,201,150,2.61,0.53],[125.33,232.69,218,150,2.11,0.62],[120.1,67.34,235,150,1.56,0.72],[230.02,189.02,252,150,1.23,0.82],[67.13,175.58,269,150,1.29,0.9],[188.99,72.78,31,167,1.71,0.96],[163.17,238.57,48,167,2.29,0.99],[98.03,96.71,65,167,2.71,1],[222.4,139.61,82,167,2.77,0.97],[94.12,219.11,99,167,2.44,0.91],[147.55,58.15,116,167,1.89,0.84],[210.94,216.33,133,167,1.39,0.74],[73.94,144.37,150,167,1.2,0.64],[201.76,91.48,167,167,1.42,0.55],[140.14,242.32,184,167,1.94,0.46],[107.1,72.31,201,167,2.49,0.4],[236.66,171.98,218,167,2.79,0.36],[67.42,195.74,235,167,2.69,0.35],[178.16,60.14,252,167,2.24,0.37],[181.04,236.93,269,167,1.67,0.43],[87.98,111.85,31,184,1.27,0.5],[215.67,118.88,48,184,1.24,0.59],[111.43,234.49,65,184,1.6,0.69],[127.64,56.3,82,184,2.17,0.79],[230.51,203.59,99,184,2.65,0.88],[61.86,165.07,116,184,2.8,0.95],[197.77,73.73,133,184,2.54,0.99],[154.68,247.71,150,184,2.01,1],[97.59,82.22,167,184,1.47,0.98],[234.67,151.92,184,184,1.21,0.93],[77.66,215.41,201,184,1.34,0.86],[160.53,51.27,218,184,1.81,0.77],[203.11,230.24,235,184,2.38,0.67],[74.73,130.67,252,184,2.75,0.57],[210,97.82,269,184,2.74,0.48],[128.97,246.67,31,201,2.35,0.41],[110.64,59.49,48,201,1.78,0.37],[242.99,186.6,65,201,1.32,0.35],[56.74,186.95,82,201,1.21,0.37],[189.6,58.49,99,201,1.5,0.41],[171.58,248.2,116,201,2.04,0.48],[88.52,96.81,133,201,2.56,0.57],[227.4,129.85,150,201,2.8,0.67],[95.18,233.33,167,201,2.63,0.77],[138.78,46.99,184,201,2.13,0.86],[226.2,218.53,201,201,1.57,0.93],[60.36,152.28,218,201,1.23,0.98],[205.71,77.67,235,201,1.28,1],[145.16,254.7,252,201,1.7,0.99],[98.39,67.9,269,201,2.27,0.95],[245.62,166.11,31,218,2.7,0.88],[62.17,208.77,48,218,2.78,0.79],[174.37,46.86,65,218,2.46,0.7],[192.96,243.44,82,218,1.91,0.6],[76.68,115.55,99,218,1.4,0.5],[219.49,106.96,116,218,1.2,0.43],[115.17,248.31,133,218,1.41,0.38],[117.78,47.89,150,218,1.92,0.35],[244.66,202.14,167,218,2.47,0.36],[50.1,175.59,184,218,2.78,0.4],[199.66,59.72,201,218,2.7,0.46],[161.71,257.79,218,218,2.26,0.54],[89.06,81.38,235,218,1.69,0.64],[239.92,143.08,252,218,1.27,0.74],[77.61,229.24,269,218,1.23,0.83],[152.68,39.77,31,235,1.58,0.91],[217.76,233.32,48,235,2.15,0.97],[61.79,137.62,65,235,2.63,1],[213.57,84.53,82,235,2.8,0.99],[133.97,259.27,99,235,2.56,0.96],[101.45,54.25,116,235,2.03,0.9],[253.6,181.72,133,235,1.49,0.82],[49.36,199.35,150,235,1.21,0.72],[187.71,45.13,167,235,1.33,0.62],[181.72,255.45,184,235,1.79,0.53],[78.76,99.5,201,235,2.36,0.45],[230.61,118.66,218,235,2.75,0.39],[98.75,247.11,235,235,2.75,0.35],[128.73,37.93,252,235,2.37,0.35],[241.22,218.09,269,235,1.8,0.38],[47.7,161.97,31,252,1.34,0.44],[208.34,63.85,48,252,1.21,0.52],[151.37,265.33,65,252,1.48,0.61],[90.11,66.07,82,252,2.02,0.71],[251.94,158.17,99,252,2.55,0.81],[60.29,222.27,116,252,2.8,0.89],[168.04,34.94,133,252,2.64,0.96],[206.43,247.47,150,252,2.15,0.99],[64.91,121.53,167,252,1.59,1],[222.32,94.14,184,252,1.24,0.97],[120.41,261.2,201,252,1.27,0.92],[107.8,41.75,218,252,1.68,0.84],[257.16,198.29,235,252,2.25,0.75],[40.55,187.39,252,252,2.69,0.65],[199.54,46.21,269,252,2.78,0.55],[170.25,265.87,31,269,2.48,0.47],[80.49,83.01,48,269,1.93,0.4],[243.11,132.61,65,269,1.41,0.36],[80.4,243.01,82,269,1.2,0.35],[143.01,29.98,99,269,1.39,0.37],[233.03,233.96,116,269,1.9,0.42],[48.96,146.47,133,269,2.45,0.5],[216.28,70.87,150,269,2.78,0.59],[139.98,270.52,167,269,2.71,0.69],[92.72,51.36,184,269,2.28,0.79],[261.76,174.73,201,269,1.7,0.87],[45.06,212.53,218,269,1.28,0.94],[183.33,32.73,235,269,1.23,0.99],[193.6,260.52,252,269,1.57,1],[68.44,104.45,269,269,2.13,0.98]];
+const pad = n => String(n).padStart(2, '0');
+const TM_BASE = ["...........hhhh..vvv...vvv","........hhhhhhhhhvovv.vvov","......hhhhhhhhhhhvoovvvoov",".....hhhlllhhhhhhvovv.vvov","....hhhllhhhhhhhhvvvhh.vvv","...hhhhhhhhhhhhhhhhhhhh...","..hhhhhhhhhhhhhhhhhhhhhh..","..hhhhhhhhhhhhhhhhhhhhhh..","..hhhhhhshhhhshhhshhhhhh..",".hhhhhhssshhssshssshhhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhsssssssssssssssshhhh.",".hhhhsssssssssssssssshhhh.",".hhhhsssssssssssssssshhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhh.hssssssssssssh.hhhh.",".hhhh..kssssssssssk..hhhh.",".hhhh...kksssssskk...hhhh.",".hhhh.....kssssk.....hhhh.",".hhhh.....kssssk.....hhhh.",".......vvvvssssvvvv.......","......voooowwwwoooov......",".....voooooooooooooov.....","....voooooooooooooooov....","...voooooooooooooooooov..."];
+const TM_EYES = {
+  neutral: ['.XXX.', 'XwXXX', 'XXXXX', 'XXXXX', '.XXX.'],
+  happy: ['.....', '.XXX.', 'X...X', '.....', '.....'],
+  tired: ['.....', '.....', '.....', 'XXXXX', '.XXX.'],
+  panic: ['.XXX.', 'XwwwX', 'XwXwX', 'XwwwX', '.XXX.'],
+  love: ['pp.pp', 'ppppp', 'ppppp', '.ppp.', '..p..'],
+  closed: ['.....', '.....', 'XXXXX', '.....', '.....'],
+  star: ['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'],
+};
+const TM_MOUTH = {
+  smile: [[11, 17, 'X'], [14, 17, 'X'], [12, 18, 'X'], [13, 18, 'X']],
+  grin: [[10, 17, 'X'], [11, 17, 'X'], [12, 17, 'X'], [13, 17, 'X'], [14, 17, 'X'], [15, 17, 'X'], [11, 18, 'X'], [12, 18, 'p'], [13, 18, 'p'], [14, 18, 'X'], [12, 19, 'X'], [13, 19, 'X']],
+  flat: [[11, 18, 'X'], [12, 18, 'X'], [13, 18, 'X'], [14, 18, 'X']],
+  oh: [[12, 17, 'X'], [13, 17, 'X'], [11, 18, 'X'], [12, 18, 'p'], [13, 18, 'p'], [14, 18, 'X'], [12, 19, 'X'], [13, 19, 'X']],
+};
+const TM_BLUSH = [[7, 16, 'b'], [8, 16, 'b'], [9, 16, 'b'], [16, 16, 'b'], [17, 16, 'b'], [18, 16, 'b']];
+const TM_DROP = [[21, 8, 'o'], [21, 9, 'o'], [20, 9, 'o'], [21, 10, 'o'], [20, 10, 'o']];
+const TM_FROWN = [[12, 17, 'X'], [13, 17, 'X'], [11, 18, 'X'], [14, 18, 'X']], TM_SMALLO = [[12, 18, 'X'], [13, 18, 'X']], TM_ZIG = [[11, 18, 'X'], [12, 17, 'X'], [13, 18, 'X'], [14, 17, 'X']];
+const TM_BROWS = [[7, 9, 'X'], [8, 9, 'X'], [9, 10, 'X'], [10, 10, 'X'], [18, 9, 'X'], [17, 9, 'X'], [16, 10, 'X'], [15, 10, 'X']];
+const TM_FACES = {
+  sleepy: { eye: 'tired', extra: TM_SMALLO },
+  sad: { eye: 'neutral', extra: [[6, 11, 'X'], [19, 11, 'X'], ...TM_FROWN, [8, 16, 'o'], [8, 17, 'o'], [17, 16, 'o']] },
+  angry: { eye: 'neutral', extra: [...TM_BROWS, ...TM_ZIG] },
+  star: { eye: 'star', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+  wink: { eyes: ['neutral', 'happy'], extra: [[6, 11, 'X'], ...TM_MOUTH.smile, ...TM_BLUSH] },
+  giggle: { eye: 'happy', extra: [...TM_MOUTH.grin, ...TM_BLUSH, [21, 8, 'o']] },
+  blink: { eye: 'closed', extra: TM_MOUTH.smile },
+  neutral: { eye: 'neutral', extra: [[6, 11, 'X'], [19, 11, 'X'], ...TM_MOUTH.smile] },
+  happy: { eye: 'happy', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+  tired: { eye: 'tired', extra: [...TM_MOUTH.flat, ...TM_DROP] },
+  panic: { eye: 'panic', extra: [...TM_MOUTH.oh, ...TM_DROP] },
+  love: { eye: 'love', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+};
+const tmFace = m => { const g = TM_BASE.map(r => [...r]), F = TM_FACES[m], put = (x, y, c) => { g[y][x] = c; };
+  [7, 14].forEach((x0, side) => TM_EYES[F.eyes ? F.eyes[side] : F.eye].forEach((r, y) => [...(side ? r.split('').reverse().join('') : r)].forEach((ch, x) => { if (ch !== '.') put(x0 + x, 11 + y, ch); })));
+  F.extra.forEach(([x, y, c]) => put(x, y, c));
+  const out = {}; g.forEach((r, y) => r.forEach((ch, x) => { if (ch !== '.') (out[ch] = out[ch] || []).push('M' + x + ' ' + y + 'h.94v.94h-.94z'); }));
+  return Object.fromEntries('XsopbhklvwyW'.split('').map(k => [k === 'X' ? 'd' : k, (out[k] || []).join('')])); };
+const tmClamp = v => Math.max(0, Math.min(100, v));
+const CASES = [['croredesigncase.dc.html', 'Novapetal'], ['abtestscase.dc.html', 'Airswift'], ['croappcase.dc.html', 'CRO Workspace'], ['BEHANCE', 'More on Behance']];
+const STEPS = [
+  ['Understand before solving', "I start by asking questions. What are people trying to achieve? What's getting in their way? What does the business actually need? I want to understand the problem before committing to a solution."],
+  ['Find what matters', 'Not every problem deserves the same attention. I connect the dots between research, data, and business needs to decide where design can make the most meaningful difference.'],
+  ['Explore, refine, repeat', 'I rarely settle on the first idea. I explore different directions, challenge my own decisions, and move between the bigger picture and the smallest details until the pieces fit together.'],
+  ['Stay open to being wrong', "A design that looks right isn't necessarily a design that works. I use feedback, data, and experimentation where possible to challenge my decisions and discover what could work better."],
+];
+const TOOL_GROUPS = [['Research & optimization', ['UX Research', 'CRO', 'Analytics', 'UX Audit', 'A/B Testing']], ['Design', ['UI Design', 'Prototyping', 'Wireframing', 'Design Systems', 'E-commerce']], ['Tools', ['Figma', 'FigJam', 'Google Analytics', 'Webflow', 'AI']]];
+const STAR = { 'Figma': 1, 'FigJam': 1 }, CIRC = { 'CRO': 1, 'UX Research': 1, 'AI': 1 };
+const JOBS = [
+  { company: 'Freelance', role: 'UX/UI Designer', type: 'Web & Mobile', period: 'Apr 2021 — Jan 2022', months: 9, col: '#C5CFEF',
+    text: 'Designing user-centered web and mobile experiences from initial concept to implementation. Working directly with clients and developers across competitive research, requirements definition, wireframing, prototyping, and high-fidelity UI design.' },
+  { company: 'Conversion Advocates', role: 'UX/UI Designer', type: 'CRO Agency', period: 'Jan 2022 — Mar 2026', months: 50, col: '#8FA3E0',
+    text: 'Designing and optimizing B2B and B2C websites, including eCommerce, through UX audits, behavioral insights, and A/B testing. Creating design solutions across the customer journey and marketing funnel. Developing and maintaining internal design systems to support consistency, scalability, and efficient design workflows.' },
+  { company: 'ThetaMark Partners', role: 'UX/UI Designer', type: 'Growth Consulting Agency', period: 'Mar 2026 — Present', months: 10, col: '#687DC1',
+    text: 'Working at the intersection of UX strategy, business objectives, and digital design. Translating research and business insights into actionable design solutions, from targeted conversion improvements to comprehensive website redesigns. Managing and evolving internal design systems, building reusable components, and collaborating with multidisciplinary teams to deliver data-informed digital experiences.' },
+];
+const EB_N = JOBS.reduce((n, j) => n + j.months, 0), EB_JOB = [].concat(...JOBS.map((j, i) => Array(j.months).fill(i)));
+const PAIRS = [['Coffee', 'Matcha'], ['Early bird', 'Night owl'], ['Mountains', 'Sea'], ['Dark mode', 'Light mode'], ['Cats', 'Dogs']];
+const MINE = ['a', 'b', 'b', 'a', 'a'];
+const FACTS = [
+  ['Weekend mode', '[Your answer] e.g. long walks, film photography, a new café every Saturday.'],
+  ['Comfort food', '[Your answer] The dish you would A/B test against nothing.'],
+  ['Hidden talent', '[Your answer] Something people would never guess.'],
+  ['Currently learning', '[Your answer] A skill, language or hobby in progress.'],
+];
+const STK_WIDE = [[.04, .22], [.8, .2], [.9, .5], [.06, .6], [.74, .78], [.2, .86]];
+const STK_NARROW = [[.02, .8], [.5, .78], [.84, .8], [.3, .9], [.02, .92], [.62, .93]];
+const BE_TILES = ['assets/cases/c1-a-d.png', 'assets/cases/c2-a-d.png', 'assets/cases/c3-a-d.png', 'assets/cases/c4-a-d.png', 'assets/cases/c5-a-d.png', 'assets/cases/c6-a-d.png', 'assets/cases/c1-b-d.png', 'assets/cases/c4-b-d.png', 'assets/cases/c5-b-d.png'];
+const KEY = 'editorial-stk-v7';
+const SH = 'drop-shadow(0 1px 1px rgba(37,42,53,.18)) drop-shadow(0 10px 14px rgba(37,42,53,.22))';
+const SH_LIFT = 'drop-shadow(0 2px 2px rgba(37,42,53,.18)) drop-shadow(0 26px 30px rgba(37,42,53,.3))';
+const DRNG = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+const DCL = x => Math.max(0, Math.min(1, x)), DEASE = t => 1 - Math.pow(1 - t, 3);
+const DGS = [[24,28,70],[46,40,150],[70,70,220],[40,120,230],[30,170,210],[60,190,170],[236,150,110],[232,96,120],[190,80,190],[110,60,200]];
+const dgrad = t => { t = ((t % 1) + 1) % 1 * DGS.length; const i = Math.floor(t) % DGS.length, f = t - Math.floor(t), a = DGS[i], b = DGS[(i + 1) % DGS.length]; return [0, 1, 2].map(k => Math.round(a[k] + (b[k] - a[k]) * f)); };
+const DPAL = Array.from({ length: 96 }, (_, i) => 'rgb(' + dgrad(i / 96).join(',') + ')');
+const DUST = (() => { const r = DRNG(101), out = []; for (let i = 0; i < 7000; i++) { let x, y, z; do { x = r() * 2 - 1; y = r() * 2 - 1; z = r() * 2 - 1; } while (x * x + y * y + z * z > 1); const m = Math.hypot(x, y, z) || 1, sh = Math.pow(r(), .22); x = x / m * sh; y = y / m * sh; z = z / m * sh; const sa = r() * Math.PI * 2, sr = 20 + Math.pow(r(), .55) * 250; out.push({ x, y, z, sx: Math.cos(sa) * sr, sy: Math.sin(sa) * sr, d: r(), ph: r() * 6.28, f1: .6 + r() * 1.2, sw: (r() - .5) * 2, sz: r() < .15 ? 3 : 2, hue: r() }); } return out; })();
+const drawDust = cv => {
+  const T = performance.now() / 1000, x = cv.getContext('2d');
+  x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 440, 440);
+  const cyc = (T % 9) / 9, env = DCL(Math.sin(cyc * Math.PI) * 1.25);
+  const rot = T * .25, cr = Math.cos(rot), sr = Math.sin(rot), shift = T * .045;
+  const bins = Array.from({ length: 96 }, () => []);
+  for (let i = 0; i < DUST.length; i++) {
+    const d = DUST[i], t = DEASE(DCL((env - d.d * .4) / .6));
+    const rx = d.x * cr + d.z * sr, rz = -d.x * sr + d.z * cr, ry = d.y;
+    const amp = 1.2 + 14 * (1 - t), n1 = Math.sin(T * d.f1 + d.ph), n2 = Math.cos(T * d.f1 * .8 + d.ph * 1.7);
+    const tx = 220 + rx * 160, ty = 220 + ry * 160;
+    const sx = 220 + d.sx + Math.sin(T * .3 + d.ph) * 14, sy = 220 + d.sy + Math.cos(T * .27 + d.ph) * 14;
+    const sw = Math.sin(t * Math.PI) * 40 * d.sw;
+    const px = sx + (tx - sx) * t + sw * .6 + n1 * amp, py = sy + (ty - sy) * t - sw * .4 + n2 * amp;
+    const light = DCL(.5 + .5 * (-.5 * rx - .55 * ry + .65 * rz));
+    const c = ((light * .6 + rx * .12 + d.hue * .05 + shift + (1 - t) * .12) % 1 + 1) % 1;
+    const a = (.3 + .7 * t) * (.55 + .45 * DCL(.45 + .55 * rz + .3 * (1 - t)));
+    bins[Math.floor(c * 96) % 96].push(px, py, d.sz, a);
+  }
+  for (let b = 0; b < 96; b++) { const L = bins[b]; if (!L.length) continue; x.fillStyle = DPAL[b]; for (let j = 0; j < L.length; j += 4) { x.globalAlpha = L[j + 3]; x.fillRect(Math.round(L[j] / 2) * 2, Math.round(L[j + 1] / 2) * 2, L[j + 2], L[j + 2]); } }
+  x.globalAlpha = 1;
+};
+class Component extends DCLogic {
+  dustRef = el => { this.dustEl = el; if (el && !this._dr) { const loop = () => { if (!this.dustEl) { this._dr = null; return; } const r = this.dustEl.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) drawDust(this.dustEl); this._dr = requestAnimationFrame(loop); }; this._dr = requestAnimationFrame(loop); } };
+  state = { tmC: 70, tmE: 70, tmI: 60, tmDay: 1, tmTmp: null, tmMsg: 'Hi! I just opened Figma.', tmBlink: false, sp: 0, wg: (window.innerWidth || 1200) >= 1000, h: null, job: 0, flips: {}, picks: {}, drag: null, z: [1, 2, 3, 4, 5, 6], wide: (window.innerWidth || 1200) >= 1240, stk: (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(s) && s.length === STK_WIDE.length) return s; } catch (e) {} return null; })() };
+  componentDidMount() { this._tmIv = setInterval(() => { if (!this._funVis) return; this._tmT = (this._tmT || 0) + 1; this.setState(s => ({ tmC: tmClamp(s.tmC - 4), tmE: tmClamp(s.tmE - 3), tmI: tmClamp(s.tmI - 2), tmDay: this._tmT % 15 === 0 ? s.tmDay + 1 : s.tmDay })); }, 2000); this._tmBl = setInterval(() => { if (this.state.tmTmp) return; const r = Math.random(); if (r < .12) { this.setState({ tmTmp: 'wink' }); this._tmTo = setTimeout(() => this.setState({ tmTmp: null }), 700); } else if (r < .6) { this.setState({ tmBlink: true }); setTimeout(() => this.setState({ tmBlink: false }), 160); } }, 2400); this._sc = () => { const h = this.topEl ? this.topEl.offsetHeight : innerHeight; const sp = Math.round(Math.max(0, Math.min(1, scrollY / (h * .75))) * 400) / 400; if (sp !== this.state.sp) this.setState({ sp }); }; addEventListener('scroll', this._sc, { passive: true }); this._sc(); this._rs = () => { const wide = innerWidth >= 1240, wg = innerWidth >= 1000; if (wide !== this.state.wide || wg !== this.state.wg) this.setState({ wide, wg }); }; addEventListener('resize', this._rs); this._rs(); }
+  componentWillUnmount() { if (this._funIo) this._funIo.disconnect(); clearInterval(this._tmIv); clearInterval(this._tmBl); clearTimeout(this._tmTo); cancelAnimationFrame(this._ipx); if (this._ipxOff) this._ipxOff(); cancelAnimationFrame(this._px); if (this._pxOff) this._pxOff(); cancelAnimationFrame(this._dr); removeEventListener('resize', this._rs); removeEventListener('scroll', this._sc); }
+  topRef = el => { this.topEl = el; };
+  funRef = el => { if (this._funIo) this._funIo.disconnect(); if (!el) return; this._funIo = new IntersectionObserver(([e]) => { this._funVis = e.isIntersecting; }, { threshold: .35 }); this._funIo.observe(el); };
+  idRef = el => { this.idEl = el; };
+  idPixRef = cv => {
+    cancelAnimationFrame(this._ipx); if (this._ipxOff) this._ipxOff(); if (!cv) return;
+    const ctx = cv.getContext('2d'), st = { m: null, mf: 0 };
+    const mv = e => { const b = cv.getBoundingClientRect(); st.m = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+    addEventListener('pointermove', mv, { passive: true }); this._ipxOff = () => removeEventListener('pointermove', mv);
+    const tick = () => {
+      this._ipx = requestAnimationFrame(tick);
+      const r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      const ide = this.idEl; if (ide) { const rr = ide.getBoundingClientRect(), p = Math.max(0, Math.min(1, (innerHeight - rr.top) / (innerHeight + rr.height))); if (!this._idHover) { ide.style.transition = 'transform .25s ease-out'; ide.style.transform = 'rotate(-2deg) rotateX(' + ((.5 - p) * 16).toFixed(2) + 'deg) rotateY(' + ((p - .5) * 8).toFixed(2) + 'deg)'; } const shn = ide.querySelector('[data-sheen]'); if (shn) { const g = Math.max(0, Math.min(1, (p - .38) / .26)); shn.style.transform = 'translateX(' + (-120 + g * 360).toFixed(1) + '%) skewX(-12deg)'; } }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const m = st.m, inside = m && m.x > -40 && m.y > -40 && m.x < W + 40 && m.y < H + 40; st.mf += ((inside ? 1 : 0) - st.mf) * .08; if (inside) st.mp = m;
+      const cols = Math.ceil(W / 10), rows = Math.ceil(H / 10), cx = W / 2, cy = H / 2;
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        const x = i * 10 + 5, y = j * 10 + 5, ex = (x - cx) / (W / 2), ey = (y - cy) / (H / 2), edge = Math.max(0, 1 - Math.pow(Math.max(Math.abs(ex), Math.abs(ey)), 3));
+        let f = 0; if (st.mp && st.mf > .01) { const dx = x - st.mp.x, dy = y - st.mp.y; f = Math.exp(-(dx * dx + dy * dy) / 5000) * .7 * st.mf; }
+        const s = 1.4 + f * 1.8; ctx.globalAlpha = (.11 + f * .6) * edge; ctx.fillStyle = f > .15 ? '#3F55C9' : '#252A35'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+    };
+    this._ipx = requestAnimationFrame(tick);
+  };
+  idMove = e => { const c = this.idEl; if (!c) return; this._idHover = true; const r = c.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+    c.style.transition = 'transform .12s ease-out'; c.style.transform = 'rotate(0deg) rotateY(' + ((x - .5) * 18).toFixed(2) + 'deg) rotateX(' + (-(y - .5) * 14).toFixed(2) + 'deg) scale(1.02)';
+    c.style.setProperty('--idsh', (-(x - .5) * 12).toFixed(1) + 'px ' + (20 - (y - .5) * 10).toFixed(1) + 'px 36px -22px rgba(37,42,53,.26)');
+ };
+  ebMove = e => { const r = e.currentTarget.getBoundingClientRect(), f = Math.max(0, Math.min(.9999, (e.clientX - r.left) / r.width)), k = Math.floor(f * EB_N), i = EB_JOB[k], x = Math.round((k + .5) / EB_N * 1000) / 10; if (!this.state.eb || this.state.eb.i !== i || this.state.eb.x !== x) this.setState({ eb: { i, x } }); };
+  ebLeave = () => this.setState({ eb: null });
+  idFlip = () => this.setState(s => ({ idFlip: !s.idFlip }));
+  idKey = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.idFlip(); } };
+  idLeave = () => { const c = this.idEl; if (!c) return; this._idHover = false; c.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)'; c.style.transform = 'rotate(-2deg)'; c.style.removeProperty('--idsh'); };
+  pixRef = cv => {
+    cancelAnimationFrame(this._px); if (this._pxOff) this._pxOff(); if (!cv) return;
+    const st = { r: [], m: null, mf: 0 }, ctx = cv.getContext('2d');
+    const mv = e => { const b = cv.getBoundingClientRect(); st.m = { x: e.clientX - b.left, y: e.clientY - b.top }; };
+    const lv = () => { st.m = null; };
+    const dn = e => { const b = cv.getBoundingClientRect(), y = e.clientY - b.top; if (y >= 0 && y <= b.height) st.r.push({ x: e.clientX - b.left, y, t0: st.t }); };
+    addEventListener('pointermove', mv, { passive: true }); document.addEventListener('pointerleave', lv); 
+    this._pxOff = () => { removeEventListener('pointermove', mv); document.removeEventListener('pointerleave', lv);  };
+    const ICONS = [
+      [.1, .28, ['x........', 'xx.......', 'x.x......', 'x..x.....', 'x...x....', 'x....x...', 'x.....x..', 'x...xxxx.', 'x.x..x...', 'xx.x.x...', 'x..x..x..', '....x.x..', '....xx...']],
+      [.88, .22, ['.......xx', '.......xx', '....xx.xx', '....xx.xx', '.xx.xx.xx', '.xx.xx.xx', '.xx.xx.xx', 'xxxxxxxxx']],
+      [.14, .74, ['.xx...xx.', 'xxxx.xxxx', 'xxxxxxxxx', 'xxxxxxxxx', '.xxxxxxx.', '..xxxxx..', '...xxx...', '....x....']],
+      [.85, .72, ['..xxxx...', '.x....x..', 'x......x.', 'x......x.', 'x......x.', 'x......x.', '.x....x..', '..xxxxxx.', '......xxx', '.......xx']],
+      [.3, .14, ['.....x.....', '.....x.....', '.....x.....', '....xxx....', '...xxxxx...', 'xxxxxxxxxxx', '...xxxxx...', '....xxx....', '.....x.....', '.....x.....', '.....x.....']],
+      [.67, .13, ['....x....', '..xxxxxx.', '.x..x....', '.x..x....', '..xxxxx..', '....x..x.', '....x..x.', '.xxxxxx..', '....x....']],
+      [.3, .88, ['...xxx...', '..x...x..', '.x.....x.', '.x.....x.', '.x.....x.', '..x...x..', '...x.x...', '...xxx...', '...xxx...', '....x....']],
+      [.7, .9, ['........x', '.......xx', '......xx.', 'x....xx..', 'xx..xx...', '.xxxx....', '..xx.....']],
+    ];
+    let maskKey = '', mask = new Set();
+    const LIFE = 1.4, SPD = 130, start = performance.now() / 1000;
+    const tick = () => {
+      this._px = requestAnimationFrame(tick);
+      const t = performance.now() / 1000, dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+      if (!W || !H || cv.getBoundingClientRect().bottom < 0) return;
+      if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); st.t = t;
+      const gp = (t - start - 3) % 10, gOn = t - start > 3 && gp < 3.2, gv = gOn ? Math.sin(Math.PI * gp / 3.2) ** 2 : 0;
+            st.r = st.r.filter(r => t - r.t0 < LIFE);
+      const m = st.m && st.m.y >= 0 && st.m.y <= H - 60 ? st.m : null;
+      st.mf += ((m ? 1 : 0) - st.mf) * .08; if (m) st.mp = m;
+      const mp = st.mp, mf = st.mf;
+      const cols = Math.ceil(W / 10), rows = Math.ceil(H / 10);
+      if (!st.tr || st.tr.length !== cols * rows) st.tr = new Float32Array(cols * rows);
+      const tr = st.tr; tr.fill(0);
+      if (mp) { if (!st.ch) st.ch = Array.from({ length: 14 }, () => ({ x: mp.x, y: mp.y }));
+        st.ch.forEach((p, k) => { const tg = k ? st.ch[k - 1] : mp; p.x += (tg.x - p.x) * .42; p.y += (tg.y - p.y) * .42; });
+        st.ch.forEach((p, k) => { const ci = Math.round((p.x - 5) / 10), cj = Math.round((p.y - 5) / 10), w = .62 * (1 - k / 14) * mf; if (w < .02) return;
+          for (let a2 = -1; a2 <= 1; a2++) for (let b2 = -1; b2 <= 1; b2++) { const ii = ci + a2, jj = cj + b2; if (ii < 0 || jj < 0 || ii >= cols || jj >= rows) continue; const v = w * (a2 || b2 ? (a2 && b2 ? .35 : .6) : 1), q = ii * rows + jj; if (v > tr[q]) tr[q] = v; } }); }
+      const btn = cv.parentElement && [...cv.parentElement.querySelectorAll('a[href="#work"]')].pop();
+      const cue = new Map();
+      if (btn) { const br = btn.getBoundingClientRect(), cr = cv.getBoundingClientRect(), ci0 = Math.round((br.left + br.width / 2 - cr.left - 5) / 10) - 3, cj0 = Math.round((br.bottom - cr.top + 34 - 5) / 10), pulse = 1;
+        ['...x...', '...x...', '...x...', '...x...', 'x..x..x', '.x.x.x.', '..xxx..', '...x...'].forEach((r, dj) => [...r].forEach((ch, di) => { if (ch === 'x') cue.set((ci0 + di) * 10000 + cj0 + dj, pulse); })); }
+      if (maskKey !== cols + 'x' + rows) { maskKey = cols + 'x' + rows; mask = new Set(); ICONS.forEach(([fx, fy, rowsA]) => { const ci = Math.round(fx * cols - rowsA[0].length / 2), cj = Math.round(fy * (rows - 20) - rowsA.length / 2); rowsA.forEach((r, dj) => [...r].forEach((ch, di) => { if (ch === 'x') mask.add((ci + di) * 10000 + cj + dj); })); }); }
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        const x = i * 10 + 5, y = j * 10 + 5; let f = 0;
+        const inM = mask.has(i * 10000 + j) || cue.has(i * 10000 + j); if (tr[i * rows + j] > f) f = tr[i * rows + j];
+        if (mp && mf > .01) { const dx = x - mp.x, dy = y - mp.y, d2 = dx * dx + dy * dy, v = inM ? Math.exp(-d2 / 12800) * .95 * mf : Math.exp(-d2 / 3600) * .3 * mf; if (v > f) f = v; }
+        const s = 1.4 + f * 1.6; ctx.globalAlpha = (.11 + f * .65) * Math.min(1, Math.max(0, (H - y) / 260)) ** 1.5; ctx.fillStyle = f > .15 ? '#3F55C9' : '#252A35';
+        ctx.fillRect(x - s / 2, y - s / 2, s, s);
+      }
+    };
+    this._px = requestAnimationFrame(tick);
+  };
+  stackRef = el => {
+    if (this._stSc) { removeEventListener('scroll', this._stSc); removeEventListener('resize', this._stSc); this._stSc = null; }
+    if (!el) return;
+    let raf = 0;
+    const run = () => { raf = 0; const arts = [...el.children]; const cards = arts.map(a => a.querySelector('[data-stack-card]')); const on = this.state.wg;
+      const tops = arts.map((a, i) => { const t = on ? 24 + i * 52 : null; a.style.top = on ? t + 'px' : ''; return t; });
+      cards.forEach((c, i) => { if (!c) return; const nx = arts[i + 1]; let p = 0;
+        if (on && nx) { const stuck = tops[i]; const nt = nx.getBoundingClientRect().top; p = Math.max(0, Math.min(1, 1 - (nt - stuck - 62) / (innerHeight * .85))); }
+        
+        c.style.filter = ''; }); };
+    this._stSc = () => { if (!raf) raf = requestAnimationFrame(run); };
+    addEventListener('scroll', this._stSc, { passive: true }); addEventListener('resize', this._stSc); run();
+  };
+  curStk() { const s = this.state; return (s.wide && s.stk) || (s.wide ? STK_WIDE : STK_NARROW).map(([x, y]) => ({ x, y })); }
+  heroRef = el => { this.hero = el; };
+  pinRef = el => { if (this._pinSc) { removeEventListener('scroll', this._pinSc); this._pinSc = null; } this.pinEl = el; if (!el) return; this._pinSc = () => { const items = el.querySelectorAll('[data-pin-i]'); let a = 0; items.forEach((it, i) => { if (it.getBoundingClientRect().top < innerHeight * .5) a = i; }); if (a !== (this.state.pinA || 0)) this.setState({ pinA: a }); }; addEventListener('scroll', this._pinSc, { passive: true }); this._pinSc(); };
+  hov = k => ({ enter: () => this.setState({ h: k }), leave: () => this.setState(s => s.h === k ? { h: null } : null) });
+  startDrag(i, e) {
+    if (!this.hero || e.button) return;
+    e.preventDefault();
+    const r = this.hero.getBoundingClientRect(), cur = this.curStk(), p = cur[i];
+    this._d = { i, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y, w: r.width, h: r.height, minX: Math.max(-.3, -(r.left - 8) / r.width), maxX: Math.min(.9, (innerWidth - r.left - 160) / r.width) };
+    const z = this.state.z.slice(); z[i] = Math.max(...z) + 1;
+    this.setState({ drag: i, z, stk: cur });
+    const mv = ev => {
+      const d = this._d; if (!d) return;
+      const x = Math.max(d.minX, Math.min(d.maxX, d.ox + (ev.clientX - d.sx) / d.w)), y = Math.max(.06, Math.min(.95, d.oy + (ev.clientY - d.sy) / d.h));
+      this.setState(s => { const stk = s.stk.slice(); stk[d.i] = { x, y }; return { stk }; });
+    };
+    const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); this._d = null; this.setState({ drag: null }); if (this.state.wide) try { localStorage.setItem(KEY, JSON.stringify(this.state.stk)); } catch (e) {} };
+    addEventListener('pointermove', mv); addEventListener('pointerup', up);
+  }
+  tmFlash(tmTmp, tmMsg, d) { clearTimeout(this._tmTo); this.setState({ tmTmp, tmMsg, ...d }); this._tmTo = setTimeout(() => this.setState({ tmTmp: null }), 1600); }
+  tmAct(k) { const s = this.state, c = tmClamp;
+    if (k === 'coffee') { this._tmCups = (this._tmCups || 0) + 1; setTimeout(() => this._tmCups--, 6000); return this.tmFlash(this._tmCups > 2 ? 'panic' : 'happy', this._tmCups > 2 ? 'Too… much… coffee. I can hear colors.' : 'Oat flat white. Back in business.', { tmC: c(s.tmC + 35), tmE: c(s.tmE + 15) }); }
+    if (k === 'feedback') return s.tmE < 30 ? this.tmFlash('tired', '"One more iteration"? Tomorrow, please.', { tmI: c(s.tmI + 5) }) : this.tmFlash('happy', 'Great feedback! Iterating already.', { tmI: c(s.tmI + 25), tmE: c(s.tmE - 8) });
+    if (k === 'deadline') return this.tmFlash('panic', 'DEADLINE?! Shipping in 3… 2…', { tmE: c(s.tmE - 25), tmI: c(s.tmI + 12) });
+    if (k === 'pet') return this.tmFlash('love', 'Aww. Morale +100.', { tmI: c(s.tmI + 10) });
+    if (k === 'data') return this.tmFlash('star', 'Look at that conversion lift!', { tmI: c(s.tmI + 15) });
+    if (k === 'nudge') return this.tmFlash('angry', 'Who moved that by 1px?!', { tmI: c(s.tmI - 5), tmE: c(s.tmE - 5) });
+    if (k === 'boop') return Math.random() < .5 ? this.tmFlash('giggle', 'Hehe, that tickles.', { tmI: c(s.tmI + 3) }) : this.tmFlash('wink', 'Psst. You found a secret.', {});
+  }
+  renderVals() {
+    const s = this.state, beh = this.props.behance || 'https://www.behance.net/irral';
+    const answered = Object.keys(s.picks).length, matches = Object.entries(s.picks).filter(([i, v]) => MINE[i] === v).length;
+    const stk = {};
+    this.curStk().forEach((p, i) => { const on = s.drag === i; stk['s' + i] = { l: (p.x * 100).toFixed(2) + '%', t: (p.y * 100).toFixed(2) + '%', z: 10 + s.z[i], sc: on ? 1.08 : 1, fx: on ? SH_LIFT : SH, down: e => this.startDrag(i, e) }; });
+    const col = (k, a, b, pat, rot, cc) => { const on = s.h === k; return { ...this.hov(k), cov: on ? 'scale(1.03)' : 'scale(1)', r1: on ? 'translateX(-5%)' : 'none', r2: on ? 'translateX(4%)' : 'none', r3: on ? 'translateX(-7%)' : 'none', card: on ? 'translateY(-4px)' : 'none', c: cc ? (on ? cc[1] : cc[0]) : 'none', a: on ? a[1] : a[0], b: on ? b[1] : b[0], pat: on ? pat : 'none', fx: 'none', glow: on ? 1 : 0, arr: on ? 'translateX(4px)' : 'none', sub: on ? '#F2F3F5' : 'rgba(242,243,245,.6)', bar: on ? '14px' : '6px' }; };
+    const tmBase = s.tmE < 20 ? 'sleepy' : s.tmC < 15 ? 'tired' : s.tmI < 25 ? 'sad' : s.tmI > 70 ? 'happy' : 'neutral';
+    const tmMood = s.tmTmp || (s.tmBlink && (tmBase === 'happy' || tmBase === 'neutral') ? 'blink' : tmBase);
+    const tmBar = v => Array.from({ length: 10 }, (_, k) => ({ c: k < Math.round(v / 10) ? (v < 25 ? '#C4B8AB' : '#8FA3E0') : '#E6E8EE' }));
+    const tm = {
+      day: s.tmDay, sprite: tmFace(tmMood), boop: () => this.tmAct('boop'),
+      msg: s.tmTmp ? s.tmMsg : tmBase === 'sleepy' ? 'So sleepy… one more coffee?' : tmBase === 'tired' ? 'Running on fumes. Coffee?' : tmBase === 'sad' ? 'Staring at a blank artboard…' : s.tmMsg,
+      bob: ({ panic: 'translateY(-6px) rotate(-3deg)', love: 'scale(1.06)', star: 'translateY(-5px)', angry: 'translateX(3px) rotate(2deg)', giggle: 'rotate(-4deg)', sleepy: 'translateY(4px)', sad: 'translateY(3px)' })[tmMood] || 'none',
+      badge: ({ sleepy: 'z z z', love: '♥ ♥', panic: '!!', angry: '#@!', star: '✦ ✦', sad: '…', giggle: 'hehe', wink: '✧' })[tmMood] || '',
+      stats: [['Coffee', s.tmC], ['Energy', s.tmE], ['Inspiration', s.tmI]].map(([label, v]) => ({ label, v: Math.round(v), cells: tmBar(v) })),
+      actions: [['Give coffee', '+35', 'coffee'], ['Give feedback', '+25', 'feedback'], ['Set a deadline', '!!', 'deadline'], ['High five', '<3', 'pet'], ['Show the data', '+15', 'data'], ['Nudge a pixel', '1px', 'nudge']].map(([label, hint, k]) => ({ label, hint, go: () => this.tmAct(k) })),
+    };
+    return {
+      tm, ...stk, funRef: this.funRef, heroRef: this.heroRef, topRef: this.topRef, dustRef: this.dustRef, wide: s.wide, narrow: !s.wide, pinCases: false, listCases: true, stackRef: this.stackRef, idRef: this.idRef, idFlip: this.idFlip, idKey: this.idKey, idFlipT: s.idFlip ? 'rotateY(180deg)' : 'rotateY(0deg)', idPixRef: this.idPixRef, idMove: this.idMove, idLeave: this.idLeave, pixRef: this.pixRef, stackPos: s.wg ? 'sticky' : 'relative', tools: TOOL_GROUPS.flatMap(g => g[1]), stepCols: s.wg ? 'repeat(4,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))', stackPad: s.wg ? '28vh' : 'clamp(40px,6vw,80px)', ...(() => { const f = this.props.cardLayout === 'Full-width image'; return { bodyCols: f ? 'minmax(0,1fr)' : 'repeat(auto-fit,minmax(min(100%,400px),1fr))', coverH: f ? 'clamp(280px,40vw,540px)' : 'clamp(320px,34vw,460px)', coverOrder: f ? -1 : 0, croAR: f ? 'auto' : '1440/1080', croH: f ? 'clamp(280px,40vw,540px)' : 'auto', showDetails: !f }; })(), behMt: s.wide ? 'clamp(28px,3vw,44px)' : '0px', pinRef: this.pinRef,
+      pin: (() => { const a = s.pinA || 0, o = { n: '0' + (a + 1) }; for (let i = 0; i < 3; i++) { o['o' + i] = i === a ? 1 : 0; o['t' + i] = i === a ? 'none' : i < a ? 'translateY(-24px) scale(.98)' : 'translateY(24px) scale(.98)'; o['p' + i] = i === a ? 'auto' : 'none'; o['a' + i] = i === a ? 1 : .3; } return o; })(),
+      dots: (() => { const t = s.sp || 0, p = t * t * (3 - 2 * t); return CHAOS.map(([x, y, gx, gy, r, o]) => ({ x: (x + (gx - x) * p).toFixed(2), y: (y + (gy - y) * p).toFixed(2), r: (r + (1.7 - r) * p).toFixed(2), o: (o + (.85 - o) * p).toFixed(3) })); })(),
+      g: (() => { const p = s.sp || 0, e = 1 - Math.pow(1 - Math.min(1, p * 1.25), 3), pts = [[0,120],[100,88],[190,50],[280,14]]; const t = e * 3, k = Math.min(2, Math.floor(t)), f = t - k, x = pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, y = pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f;
+        return { disp: s.wg === false ? 'none' : 'block', back: 'translate(' + (e * 36) + 'px,' + (-e * 18) + 'px) rotate(' + (4 + e * 4) + 'deg)', mid: 'translate(' + (-e * 14) + 'px,' + (e * 10) + 'px) rotate(' + (-2 + e * 1) + 'deg)', pill: 'translateY(' + (-e * 16) + 'px)', front: 'translate(' + (-e * 10) + 'px,' + (24 - e * 40) + 'px) rotate(' + (5 - e * 7) + 'deg)',
+          dashA: (320 * (1 - Math.min(1, .35 + e))).toFixed(1), dashB: (340 * (1 - e)).toFixed(1), dotX: x.toFixed(1), dotY: y.toFixed(1), dotOp: e > .02 ? 1 : 0, metric: Math.round(197 * e), bar: (e * 100).toFixed(0) + '%', label: e > .5 ? 'Variant B · winner' : 'Running experiment', aFg: e > .5 ? '#252A35' : '#F2F3F5', bFg: e > .5 ? '#F2F3F5' : '#252A35', knob: e > .5 ? 'translateX(46px)' : 'none' }; })(),
+      w1: col('w1', ['none', 'translate(-8px,-10px)'], ['none', 'translate(-6%,-6%)'], 'translate(-20px,-20px)'),
+      w0: col('w0', ['50% 0%', '50% 100%'], ['none', 'none'], 'translateY(-22px)'),
+      w2: col('w2', ['scale(1)', 'scale(1.03)'], ['none', 'none'], 'translateY(-24px)'), w2On: true,
+      beTiles: BE_TILES, heroMinH: s.wide ? '100vh' : 'auto', heroPb: s.wide ? 'clamp(24px,3vw,40px)' : '240px',
+      notes: ['Analytical thinking', 'Creative problem-solving', 'User-centered decisions', 'Attention to detail'],
+      steps: STEPS.map(([title, text], i) => ({ title, text, n: pad(i + 1), k: i + 1, arrow: i < 3 ? '→' : '↻', next: i < 3 ? 'Then →' : 'And again ↻', bt: i ? '1px solid rgba(242,243,245,.1)' : 'none' })),
+      stepGrid: s.wg ? '80px minmax(0,300px) minmax(0,1fr)' : '48px minmax(0,1fr)', stepTextCol: s.wg ? 'auto' : '2',
+      toolGroups: TOOL_GROUPS.map(([label, items], gi) => ({ label, n: pad(gi + 1), dot: ['#A0B6EF', '#C4B8AB', '#252A35'][gi], count: items.length + ' items', items: items.map((l, k) => ({ ref: 'RDT'[gi] + '-' + pad(k + 1), label: l, mark: STAR[l] ? '★' : CIRC[l] ? '○' : '', sep: k < items.length - 1 ? '/' : '' })) })),
+      jobs: JOBS.map((j, i) => ({ ...j, op: s.eb && s.eb.i !== i ? .4 : 1 })),
+      ebBar: EB_JOB.map(i => ({ c: JOBS[i].col, op: s.eb && s.eb.i !== i ? .3 : 1 })),
+      ebYears: [2021, 2022, 2023, 2024, 2025, 2026].map(y => ({ y, col: (y === 2021 ? 1 : (y - 2021) * 12 - 2) + ' / span 6' })),
+      ebTip: s.eb ? { x: s.eb.x + '%', op: 1, label: JOBS[s.eb.i].company + ' · ' + JOBS[s.eb.i].period, tf: s.eb.x < 30 ? 'translateX(-12px)' : s.eb.x > 70 ? 'translateX(calc(-100% + 12px))' : 'translateX(-50%)', al: s.eb.x < 30 ? 'flex-start' : s.eb.x > 70 ? 'flex-end' : 'center' } : { x: '50%', op: 0, label: '', tf: 'translateX(-50%)', al: 'center' },
+      ebMove: this.ebMove, ebLeave: this.ebLeave,
+      facts: FACTS.map(([title, back], i) => ({ title, back, n: pad(i + 1), tf: s.flips[i] ? 'rotateY(180deg)' : 'none', flip: () => this.setState(st => ({ flips: { ...st.flips, [i]: !st.flips[i] } })) })),
+      pairs: PAIRS.map(([a, b], i) => { const p = s.picks[i], show = p != null; return { a, b, n: pad(i + 1), aBox: p === 'a' ? '✓' : '', bBox: p === 'b' ? '✓' : '', aMark: show && MINE[i] === 'a' ? ' ♡' : '', bMark: show && MINE[i] === 'b' ? ' ♡' : '', pickA: () => this.setState(st => ({ picks: { ...st.picks, [i]: 'a' } })), pickB: () => this.setState(st => ({ picks: { ...st.picks, [i]: 'b' } })) }; }),
+      matchText: answered < 5 ? `${matches} of ${answered} matched` : matches >= 4 ? `${matches}/5, we'd work well together!` : matches >= 2 ? `${matches}/5, opposites make good teams` : `${matches}/5, let's talk anyway`,
+      resetGame: () => this.setState({ picks: {} }),
+      bh: (h => ({ enter: () => this.setState({ bhOn: true }), leave: () => this.setState({ bhOn: false }), bg: h ? '#F0F1F3' : '#F4F5F7', bc: h ? 'rgba(37,42,53,.3)' : 'rgba(37,42,53,.22)', btn: '#252A35', btnBg: h ? '#252A35' : 'transparent', btnFg: h ? '#FFFFFF' : '#252A35', t1: h ? 'translate(-4px,-3px) rotate(-1.5deg)' : 'none', t2: h ? 'translate(2px,-5px) rotate(-5deg)' : 'rotate(-3deg)', t3: h ? 'translate(10px,-6px) rotate(9deg)' : 'rotate(6deg)' }))(s.bhOn),
+      mailto: 'mailto:' + (this.props.email || '[your email]'), linkedin: this.props.linkedin || '#', behance: beh,
+    };
+  }
+}
+</script>
+</body>
+</html>

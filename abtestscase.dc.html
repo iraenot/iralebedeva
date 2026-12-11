@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&amp;family=Funnel+Sans:wght@300..800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;color:#252A35;font-family:'Funnel Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;background-color:#FAFAFB;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px}
+a{color:#252A35;text-decoration:none}
+a:hover{color:#1A76A6}
+@keyframes tmblink{50%{opacity:0}}
+::selection{background:#CFE4F1;color:#252A35}
+</style>
+</helmet>
+<dc-import name="DS Case Top Bar" accent="blue" next-href="croredesigncase.dc.html" next-title="Redesigning a luxury floral storefront for conversion" hint-size="100%,52px" style="position:sticky;top:0;z-index:60;display:block"></dc-import>
+
+<div style="max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,48px)">
+  <section id="top" data-screen-label="Cover" style="padding:clamp(40px,5vw,64px) 0 0;display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)">
+    <dc-import name="DS Eyebrow" label="Case study · CRO · A/B testing" accent="blue" hint-size="100%,16px"></dc-import>
+    <div style="display:flex;flex-wrap:wrap;gap:48px clamp(32px,5vw,80px);align-items:flex-start;margin-top:calc(22px - clamp(40px,5vw,64px))">
+      <div style="flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:28px">
+        <h1 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300"><span style="display:block;max-width:920px;font-size:clamp(44px,5vw,72px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance">Driving more leads and job applications through <i style="font-style:normal">A/B-tested design</i></span></h1>
+        <p style="margin:0;max-width:620px;font-size:18px;line-height:1.6;color:#4A505E;text-wrap:pretty">A series of targeted UX improvements for a global workforce solutions provider, focused on simplifying navigation, enhancing service and job discovery, and optimizing key conversion journeys.</p>
+      </div>
+      <div style="flex:0 1 420px;min-width:280px;margin-top:8px"><dc-import name="DS Glance Card" rows="Goal=Improve user journeys &amp; conversions|Scope=Website UX optimization|Method=Hypothesis-driven design · A/B testing|Role=UX/UI Designer|Status=Validated through A/B testing" accent="blue" hint-size="100%,300px"></dc-import></div>
+    </div>
+    <p style="margin:0 0 calc(14px - clamp(40px,5vw,64px));display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.55;color:#6B7180;text-wrap:pretty"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" style="flex:none;margin-top:2px"><rect x="3" y="7" width="10" height="7.5" rx="1.5"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg><span>To respect the client's confidentiality agreement (NDA), the company name and logo have been replaced with fictional branding for this case study.</span></p>
+    <figure style="margin:0;min-width:0"><img src="assets/visionwork/cover-v6-2x.png" sizes="(min-width:1320px) 1224px, 100vw" alt="Visionwork website redesign — homepage modules" decoding="async" style="display:block;width:100%;height:auto;aspect-ratio:2440/1373;border-radius:12px;background:#EEEFF1"></figure>
+  </section>
+
+  <div style="display:grid;grid-template-columns:{{ gridCols }};gap:clamp(32px,5vw,72px);align-items:start">
+    <nav style="display:{{ railDisp }};position:sticky;top:84px;margin-top:clamp(96px,9vw,140px)">
+      <div style="font-family:'Geist',system-ui,sans-serif;padding-bottom:14px;margin-bottom:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;border-bottom:1px solid rgba(37,42,53,.18)">Contents</div>
+      <sc-for list="{{ toc }}" as="t" hint-placeholder-count="6">
+        <a href="{{ t.id }}" style="display:flex;align-items:center;gap:12px;padding:7px 0;color:{{ t.col }};border-bottom:1px dashed rgba(37,42,53,.12);transition:color .2s"><span style="display:{{ t.chD }};width:20px;flex:none"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#252A35"></path></svg></span><span style="display:{{ t.nD }};width:20px;flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;color:{{ t.numCol }};letter-spacing:.12em;text-transform:uppercase">{{ t.n }}</span><span style="font-size:17px;line-height:1.2">{{ t.t }}</span></a>
+        <div ref="{{ t.subBoxRef }}" style="display:{{ t.subD }};position:relative;flex-direction:column;padding:4px 0 8px 32px;border-bottom:1px dashed rgba(37,42,53,.12)"><span style="position:absolute;left:8px;top:9px;bottom:13px;width:2px;border-radius:2px;background:rgba(37,42,53,.1)"></span><span data-ind="1" style="position:absolute;left:0;right:0;top:0;height:0;opacity:0;pointer-events:none;transition:opacity .3s ease"><span style="position:absolute;left:8px;top:3px;bottom:3px;width:2px;border-radius:2px;background:#252A35"></span></span><sc-for list="{{ t.subs }}" as="s" hint-placeholder-count="0"><a href="{{ s.id }}" style="position:relative;display:flex;align-items:baseline;gap:8px;padding:5px 0;font-size:13.5px;line-height:1.3;color:{{ s.col }}"><span style="position:absolute;left:-24px;top:3px;bottom:3px;width:2px;border-radius:2px;background:{{ s.bar }}"></span><span>{{ s.t }}</span></a></sc-for></div>
+      </sc-for>
+    </nav>
+    <main style="min-width:0">
+
+<section id="challenge" data-screen-label="The challenge" style="padding:clamp(96px,9vw,140px) 0 0;scroll-margin-top:64px">
+  <dc-import name="DS Section Head" eyebrow="The challenge" title="One website, two distinct user journeys" accent="blue" hint-size="100%,120px"></dc-import>
+  <div style="max-width:880px;columns:2 300px;column-gap:40px"><p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">The client's website serves two primary audiences with different motivations, information needs, and conversion goals: businesses seeking workforce solutions and candidates looking for job opportunities.</p><p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">The challenge was to optimize both user journeys without compromising one for the benefit of the other. Rather than undertaking a full website redesign, the project focused on targeted, A/B-tested improvements.</p></div>
+  <div style="margin-top:clamp(20px,2.5vw,32px);display:flex;flex-direction:column;align-items:center">
+    <div style="position:relative;width:min(100%,560px);height:44px;box-sizing:border-box;margin-top:18px;border:1px dashed rgba(37,42,53,.35);border-bottom:0;border-radius:10px 10px 0 0"><span style="font-family:'Geist',system-ui,sans-serif;position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:8px 18px;border:1px solid #252A35;border-radius:999px;background:#F7F8F9;white-space:nowrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;">Company website</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,28px)">
+    <div style="display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6vw,32px);background:#FFFFFF;border:1px solid rgba(37,42,53,.12);border-radius:12px;box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)">
+      <span style="font-family:'Geist',system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6"><span>Journey A</span><span style="color:#858B98">Employers</span></span>
+      <span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(26px,2.4vw,32px);line-height:1.05;letter-spacing:-.025em">Business clients</span>
+      <p style="margin:0;font-size:15px;line-height:1.65;color:#4A505E;text-wrap:pretty">Looking for recruitment, workforce management, and employment solutions.</p>
+      <dc-import name="DS Checklist" items="Understand available services|Evaluate the company's expertise|Connect with the right service representative" accent="blue" hint-size="100%,110px"></dc-import>
+      <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:#E6F1F8"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Primary conversion</span><span style="font-size:16px;font-weight:500">Client lead submission</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;padding:clamp(22px,2.6vw,32px);background:#FFFFFF;border:1px solid rgba(37,42,53,.12);border-radius:12px;box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)">
+      <span style="font-family:'Geist',system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6"><span>Journey B</span><span style="color:#858B98">Candidates</span></span>
+      <span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(26px,2.4vw,32px);line-height:1.05;letter-spacing:-.025em">Job seekers</span>
+      <p style="margin:0;font-size:15px;line-height:1.65;color:#4A505E;text-wrap:pretty">Looking for relevant employment opportunities across industries and locations.</p>
+      <dc-import name="DS Checklist" items="Discover suitable job opportunities|Evaluate job relevance and requirements|Access the application process" accent="blue" hint-size="100%,110px"></dc-import>
+      <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;border-radius:8px;background:#E6F1F8"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Primary conversion</span><span style="font-size:16px;font-weight:500">Job application</span></div>
+    </div>
+  </div>
+  <div style="margin-top:clamp(36px,4.5vw,56px)"><dc-import name="DS Statement" label="The design challenge" aside="How might we" text="How might we create [[clearer, more intuitive user journeys]] that support both [[client lead generation]] and [[job applications]]?" accent="blue" hint-size="100%,220px"></dc-import></div>
+</section>
+
+<section id="approach" data-screen-label="Experimentation approach" style="padding:clamp(96px,9vw,140px) 0 0;scroll-margin-top:64px">
+  <dc-import name="DS Section Head" eyebrow="Experimentation approach" title="From hypotheses to testable design solutions" accent="blue" hint-size="100%,120px"></dc-import>
+  <div style="max-width:720px;display:flex;flex-direction:column;gap:14px"><p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">Working within a collaborative CRO process, my role was to translate experiment hypotheses and business requirements into clear, functional interface solutions. The process combined design exploration, iterative refinement, and quantitative feedback from A/B testing.</p></div>
+  <div style="margin-top:clamp(36px,4.5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:40px clamp(16px,2.4vw,32px)">
+    <div style="display:flex;flex-direction:column;gap:16px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1px solid #252A35;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Geist',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase">01</span><span style="flex:1;height:1px;background:rgba(37,42,53,.2)"></span></span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(21px,1.8vw,24px);line-height:1.08;letter-spacing:-.02em">Understand</span><p style="margin:0;font-size:14.5px;line-height:1.65;color:#4A505E;text-wrap:pretty">Review the experiment hypothesis, existing interface, user friction, and target metrics.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1px solid #252A35;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Geist',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase">02</span><span style="flex:1;height:1px;background:rgba(37,42,53,.2)"></span></span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(21px,1.8vw,24px);line-height:1.08;letter-spacing:-.02em">Design</span><p style="margin:0;font-size:14.5px;line-height:1.65;color:#4A505E;text-wrap:pretty">Translate the hypothesis into a testable UX/UI solution, considering information hierarchy, interaction patterns, usability, and brand constraints.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1px solid #252A35;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Geist',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase">03</span><span style="flex:1;height:1px;background:rgba(37,42,53,.2)"></span></span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(21px,1.8vw,24px);line-height:1.08;letter-spacing:-.02em">Validate</span><p style="margin:0;font-size:14.5px;line-height:1.65;color:#4A505E;text-wrap:pretty">Evaluate the design variation against the existing experience through A/B testing.</p></div>
+    <div style="display:flex;flex-direction:column;gap:16px"><span style="display:flex;align-items:center;gap:10px"><span style="flex:none;width:44px;height:44px;box-sizing:border-box;border-radius:50%;border:1px solid #252A35;background:#A9D2E8;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:'Geist',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase">04</span><span style="flex:1;height:1px"></span></span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:clamp(21px,1.8vw,24px);line-height:1.08;letter-spacing:-.02em">Iterate</span><p style="margin:0;font-size:14.5px;line-height:1.65;color:#4A505E;text-wrap:pretty">Use experiment findings to inform subsequent design improvements or retain the better-performing solution.</p></div>
+  </div>
+  
+</section>
+
+<section id="experiments" data-screen-label="Design &amp; optimization" style="padding:clamp(96px,9vw,140px) 0 0;scroll-margin-top:64px">
+  <dc-import name="DS Section Head" eyebrow="Design &amp; optimization" title="Four areas of continuous optimization" accent="blue" hint-size="100%,120px"></dc-import>
+  <div style="max-width:880px;columns:2 300px;column-gap:40px"><p style="margin:0 0 16px;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">The selected experiments focused on four key areas of the website experience, addressing usability and conversion opportunities for both business clients and job seekers.</p><p style="margin:0;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">Where relevant, findings from earlier experiments informed subsequent design iterations, allowing solutions to be refined based on actual user behavior.</p></div>
+  <div style="margin-top:clamp(28px,3.5vw,44px);background:#FFFFFF;border:1px solid rgba(37,42,53,.12);border-radius:12px;box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1)">
+    <div style="font-family:'Geist',system-ui,sans-serif;display:flex;justify-content:space-between;gap:12px;padding:12px clamp(16px,2.4vw,28px);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;border-bottom:1px solid rgba(37,42,53,.12)"><span>Experiment log</span><span>5 experiments · 4 areas</span></div>
+    <a href="#exp-1" style="display:flex;gap:10px 28px;align-items:center;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid rgba(37,42,53,.12)" style-hover="background-color:#EEF5FA;color:#1A76A6"><span style="flex:1;display:flex;align-items:baseline;gap:18px"><span style="flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;color:#1A76A6">EXP-001</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px;line-height:1.1;letter-spacing:-.015em">Navigation optimization</span></span><span style="flex:none">↓</span></a>
+    <a href="#exp-2" style="display:flex;gap:10px 28px;align-items:center;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid rgba(37,42,53,.12)" style-hover="background-color:#EEF5FA;color:#1A76A6"><span style="flex:1;display:flex;align-items:baseline;gap:18px"><span style="flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;color:#1A76A6">EXP-002</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px;line-height:1.1;letter-spacing:-.015em">Contact experience</span></span><span style="flex:none">↓</span></a>
+    <a href="#exp-2b" style="display:flex;gap:10px 28px;align-items:center;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid rgba(37,42,53,.12)" style-hover="background-color:#EEF5FA;color:#1A76A6"><span style="flex:1;display:flex;align-items:baseline;gap:18px"><span style="flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;color:#1A76A6">EXP-003</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px;line-height:1.1;letter-spacing:-.015em">Interactive contact experience</span></span><span style="flex:none">↓</span></a>
+    <a href="#exp-3" style="display:flex;gap:10px 28px;align-items:center;padding:18px clamp(16px,2.4vw,28px);border-bottom:1px solid rgba(37,42,53,.12)" style-hover="background-color:#EEF5FA;color:#1A76A6"><span style="flex:1;display:flex;align-items:baseline;gap:18px"><span style="flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;color:#1A76A6">EXP-004</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px;line-height:1.1;letter-spacing:-.015em">Service discovery</span></span><span style="flex:none">↓</span></a>
+    <a href="#exp-4" style="display:flex;gap:10px 28px;align-items:center;padding:18px clamp(16px,2.4vw,28px)" style-hover="background-color:#EEF5FA;color:#1A76A6"><span style="flex:1;display:flex;align-items:baseline;gap:18px"><span style="flex:none;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;color:#1A76A6">EXP-005</span><span style="font-family:'Funnel Display',system-ui,sans-serif;font-size:21px;line-height:1.1;letter-spacing:-.015em">Job discovery</span></span><span style="flex:none">↓</span></a>
+  </div>
+
+  <article id="exp-1" style="scroll-margin-top:64px;margin-top:clamp(72px,8vw,112px);display:flex;flex-direction:column;gap:clamp(28px,3.5vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(24px,3vw,40px);align-items:flex-start;">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-bottom:10px"><dc-import name="DS Item Label" num="EXP-001" label="Navigation optimization" accent="blue" hint-size="100%,30px"></dc-import></div>
+        <h3 style="margin:0 0 4px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em">Balancing navigation for two audiences</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">The original navigation lacked a clear hierarchy, making it harder for business clients and job seekers to identify relevant pathways.</p>
+        <div style="margin-top:6px"><dc-import name="DS Tags" tags="Information architecture|Visual hierarchy|Mobile usability" hint-size="100%,28px"></dc-import></div>
+      </div>
+      
+    </div>
+
+    <div>
+      <div style="padding:0;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,30px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px clamp(24px,3vw,40px)">
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(37,42,53,.12)"><span style="display:flex;align-items:center;gap:9px"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Hypothesis</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">Simplifying the navigation structure and improving the visibility of key actions could help both audiences find relevant information and access their intended conversion pathways more efficiently.</p></div>
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid #1A76A6"><span style="display:flex;align-items:center;gap:9px"><svg width="12" height="10.285714285714286" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M6 0h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Design solution</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">I simplified the navigation by removing the secondary bar and reorganizing menu items for a clearer information hierarchy. Key CTAs were made more prominent across desktop and mobile, with Contact Us directly accessible on mobile without opening the menu.</p></div>
+        </div>
+        <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-001 · A/B compare</span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e001.idx }}" on-change="{{ ba.e001.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);border-bottom:0"><div><div style="display:{{ ba.e001.aD }}"><img src="assets/visionwork/exp001-control-v5.png" alt="Control — original navigation" decoding="async" style="display:block;width:100%;height:auto"></div><div style="display:{{ ba.e001.bD }}"><img src="assets/visionwork/exp001-variation-v5.png" alt="Variation — reorganized navigation" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e001.aD }}">Control — original navigation</span><span style="display:{{ ba.e001.bD }}">Variation — reorganized navigation hierarchy</span></figcaption></figure>
+      <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px);background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-001 · Mobile</span></span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e001m.idx }}" on-change="{{ ba.e001m.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="display:{{ ba.e001m.aD }}"><div style="display:flex;justify-content:center;gap:clamp(16px,3vw,40px)"><div style="flex:0 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:780/1422;border-radius:8px;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035)"><img src="assets/visionwork/exp001-mob-ctrl-default.png" alt="Control — mobile header" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Default</span></div><div style="flex:0 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:780/1422;border-radius:8px;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035)"><img src="assets/visionwork/exp001-mob-ctrl-open.png" alt="Control — mobile menu open" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Menu open</span></div></div></div><div style="display:{{ ba.e001m.bD }}"><div style="display:flex;justify-content:center;gap:clamp(16px,3vw,40px)"><div style="flex:0 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:780/1422;border-radius:8px;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035)"><img src="assets/visionwork/exp001-mob-var-default.png" alt="Variation — mobile header with Contact us" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Default</span></div><div style="flex:0 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px"><div style="aspect-ratio:780/1422;border-radius:8px;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035)"><img src="assets/visionwork/exp001-mob-var-open.png" alt="Variation — mobile menu open" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top"></div><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Menu open</span></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e001m.aD }}">Control — mobile header and navigation menu</span><span style="display:{{ ba.e001m.bD }}">Variation — Contact us in the header, primary actions at the top of the menu</span></figcaption></figure>
+        <dc-import name="DS Dark Window" variant="results" metrics="+197%=Mobile Contact Us clicks|+117%=Desktop Job Search clicks|+63%=Mobile contact page visits|+20%=Services page visits" accent="blue" hint-size="100%,200px"></dc-import>
+      </div>
+    </div>
+
+  </article>
+
+  <article id="exp-2" style="scroll-margin-top:64px;margin-top:clamp(72px,8vw,112px);display:flex;flex-direction:column;gap:clamp(28px,3.5vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(24px,3vw,40px);align-items:flex-start;">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-bottom:10px"><dc-import name="DS Item Label" num="EXP-002" label="Contact experience" accent="blue" hint-size="100%,30px"></dc-import></div>
+        <h3 style="margin:0 0 4px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em">Prioritizing primary user journeys</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">The original contact page presented multiple options with similar visual prominence, making it harder for users to identify the right pathway. Two experiments explored different ways to guide users based on their intent.</p><p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">The initial experiment focused on creating a simpler, more direct contact experience.</p>
+        <div style="margin-top:6px"><dc-import name="DS Tags" tags="User intent|Visual hierarchy|Interaction design" hint-size="100%,28px"></dc-import></div>
+      </div>
+      
+    </div>
+
+    <div>
+      <div style="padding:0;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,30px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px clamp(24px,3vw,40px)">
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(37,42,53,.12)"><span style="display:flex;align-items:center;gap:9px"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Hypothesis</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">Giving greater visual prominence to client and candidate pathways could help more users reach the relevant conversion funnels.</p></div>
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid #1A76A6"><span style="display:flex;align-items:center;gap:9px"><svg width="12" height="10.285714285714286" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M6 0h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Design solution</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">I redesigned the contact page to prioritize two key pathways for business clients and job seekers, while reducing the visual prominence of secondary contact options.</p></div>
+        </div>
+        <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-002 · A/B compare</span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e004.idx }}" on-change="{{ ba.e004.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);border-bottom:0"><div><div style="display:{{ ba.e004.aD }}"><img src="assets/visionwork/exp004-control-v5.png" alt="Control — original contact page" decoding="async" style="display:block;width:100%;height:auto"></div><div style="display:{{ ba.e004.bD }}"><img src="assets/visionwork/exp004-variation-v5.png" alt="Variation — Hire Someone and Find a Job" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e004.aD }}">Control — original contact page</span><span style="display:{{ ba.e004.bD }}">Variation — two primary actions: Hire Someone and Find a Job</span></figcaption></figure>
+        <dc-import name="DS Dark Window" variant="results" metrics="+78%=Client enquiry page visits|+110%=Job page visits" accent="blue" hint-size="100%,200px"></dc-import>
+      </div>
+    </div>
+
+    </article>
+
+  <article id="exp-2b" style="scroll-margin-top:64px;margin-top:clamp(72px,8vw,112px);display:flex;flex-direction:column;gap:clamp(28px,3.5vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(24px,3vw,40px);align-items:flex-start;">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-bottom:10px"><dc-import name="DS Item Label" num="EXP-003" label="Contact experience" accent="blue" hint-size="100%,30px"></dc-import></div>
+        <h3 style="margin:0 0 4px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em">Exploring an interactive contact experience</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">Following the success of the initial experiment, we tested a more personalized approach to the contact experience.</p>
+        <div style="margin-top:6px"><dc-import name="DS Tags" tags="User intent|Visual hierarchy|Interaction design" hint-size="100%,28px"></dc-import></div>
+      </div>
+      
+    </div>
+
+    <div>
+      <div style="padding:0;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,30px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px clamp(24px,3vw,40px)">
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(37,42,53,.12)"><span style="display:flex;align-items:center;gap:9px"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Hypothesis</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">An interactive, intent-based experience could help users identify more relevant services and contact options.</p></div>
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid #1A76A6"><span style="display:flex;align-items:center;gap:9px"><svg width="12" height="10.285714285714286" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M6 0h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Design solution</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">I designed a tab-based interface that dynamically adapted content and actions to the needs of business clients, job seekers, and users with other enquiries.</p></div>
+        </div>
+        <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-003 · A/B compare</span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e018.idx }}" on-change="{{ ba.e018.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);border-bottom:0"><div><div style="display:{{ ba.e018.aD }}"><img src="assets/visionwork/exp004-variation-v5.png" alt="Control — winning design from EXP-002" decoding="async" style="display:block;width:100%;height:auto"></div><div style="display:{{ ba.e018.bD }}"><img src="assets/visionwork/exp018-variation-v5.png" alt="Variation — tab-based contact experience" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e018.aD }}">Control — winning design from EXP-002</span><span style="display:{{ ba.e018.bD }}">Variation — tabs for employers, job seekers, and other enquiries</span></figcaption></figure>
+      <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px);background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;align-items:center;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-003 · Mobile</span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:clamp(16px,3vw,40px)"><div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Control</span><div style="flex:1;position:relative;border-radius:8px;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);overflow:hidden"><div style="position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain"><img src="assets/visionwork/exp003-mob-before-v2.png" alt="Control — original mobile contact page" decoding="async" style="display:block;width:100%;height:auto"></div></div></div><div style="min-width:0;display:flex;flex-direction:column;gap:10px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98;text-align:center">Variation</span><div style="border-radius:8px;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);overflow:hidden"><img src="assets/visionwork/exp003-mob-after-v2.png" alt="Variation — tab-based mobile contact page" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;margin-bottom:clamp(16px,2.4vw,28px);font-size:13.5px;line-height:1.5;color:#6B7180">Scroll the Control screen to see the full page</figcaption></figure>
+        <dc-import name="DS Dark Window" variant="results" metrics="+15%=Job page visits|+30%=Total conversions|+134%=Mobile conversions" accent="blue" hint-size="100%,200px"></dc-import>
+      </div>
+    </div>
+
+  </article>
+
+  <article id="exp-3" style="scroll-margin-top:64px;margin-top:clamp(72px,8vw,112px);display:flex;flex-direction:column;gap:clamp(28px,3.5vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(24px,3vw,40px);align-items:flex-start;">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-bottom:10px"><dc-import name="DS Item Label" num="EXP-004" label="Service discovery" accent="blue" hint-size="100%,30px"></dc-import></div>
+        <h3 style="margin:0 0 4px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em">Making workforce solutions easier to discover</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">The homepage lacked a clear overview of available workforce solutions, making it harder for potential clients to understand which services could address their business needs.</p>
+        <div style="margin-top:6px"><dc-import name="DS Tags" tags="Service discoverability|Content hierarchy|Decision support" hint-size="100%,28px"></dc-import></div>
+      </div>
+      
+    </div>
+
+    <div>
+      <div style="padding:0;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,30px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px clamp(24px,3vw,40px)">
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(37,42,53,.12)"><span style="display:flex;align-items:center;gap:9px"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Hypothesis</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">Introducing a clear overview of workforce solutions near the top of the homepage could improve service discoverability and encourage more users to enter the client conversion funnel.</p></div>
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid #1A76A6"><span style="display:flex;align-items:center;gap:9px"><svg width="12" height="10.285714285714286" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M6 0h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Design solution</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">I designed an interactive service section with clear service categories, contextual information, and relevant CTAs, allowing users to explore workforce solutions directly on the homepage.</p></div>
+        </div>
+        <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-004 · A/B compare</span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e039.idx }}" on-change="{{ ba.e039.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);border-bottom:0"><div><div style="display:{{ ba.e039.aD }}"><img src="assets/visionwork/exp039-control.png" alt="Control — original homepage" decoding="async" style="display:block;width:100%;height:auto"></div><div style="display:{{ ba.e039.bD }}"><img src="assets/visionwork/exp039-variation-v5.png" alt="Variation — homepage service selector" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e039.aD }}">Control — original homepage</span><span style="display:{{ ba.e039.bD }}">Variation — service selector with clearer categories and contextual CTAs</span></figcaption></figure>
+        <dc-import name="DS Dark Window" variant="results" metrics="+167%=Total client service leads|+150%=Client enquiry form submissions|+51%=Client enquiry page visits|+53%=Client enquiry form starts" accent="blue" hint-size="100%,200px"></dc-import>
+      </div>
+    </div>
+
+
+  </article>
+
+  <article id="exp-4" style="scroll-margin-top:64px;margin-top:clamp(72px,8vw,112px);display:flex;flex-direction:column;gap:clamp(28px,3.5vw,40px)">
+    <div style="display:flex;flex-wrap:wrap;gap:20px clamp(24px,3vw,40px);align-items:flex-start;">
+      <div style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:14px">
+        <div style="margin-bottom:10px"><dc-import name="DS Item Label" num="EXP-005" label="Job discovery" accent="blue" hint-size="100%,30px"></dc-import></div>
+        <h3 style="margin:0 0 4px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.08;letter-spacing:-.025em">Reducing friction in job discovery</h3>
+        <p style="margin:0;font-size:16px;line-height:1.65;color:#252A35;text-wrap:pretty">Visitors exploring industry and location pages could browse relevant vacancies, but their search options were limited when the available opportunities did not match their needs.</p>
+        <div style="margin-top:6px"><dc-import name="DS Tags" tags="Search experience|Contextual actions|Conversion progression" hint-size="100%,28px"></dc-import></div>
+      </div>
+      
+    </div>
+
+    <div>
+      <div style="padding:0;display:flex;flex-direction:column;gap:clamp(22px,2.6vw,30px)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px clamp(24px,3vw,40px)">
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid rgba(37,42,53,.12)"><span style="display:flex;align-items:center;gap:9px"><svg width="10" height="14" viewBox="0 0 5 7" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Hypothesis</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">Providing a job search widget directly on industry and location pages could help users discover more relevant opportunities and increase job applications.</p></div>
+          <div style="padding-top:clamp(16px,2vw,20px);display:flex;flex-direction:column;gap:14px;border-top:1px solid #1A76A6"><span style="display:flex;align-items:center;gap:9px"><svg width="12" height="10.285714285714286" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M6 0h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM2 4h1v1h-1z" fill="#252A35"></path></svg><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1A76A6">Design solution</span></span><p style="margin:0;font-size:15px;line-height:1.65;color:#252A35;text-wrap:pretty">I designed&nbsp;a contextual job search widget, enabling users to explore opportunities beyond the page's predefined industry or location.</p></div>
+        </div>
+        
+        
+        <figure style="margin:0;min-width:0"><div style="padding:clamp(20px,3vw,36px) clamp(20px,3vw,36px) 0;background:#EEEFF1;border:1px solid rgba(37,42,53,.1);border-radius:12px;overflow:hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin:calc(14px - clamp(20px,3vw,36px)) calc(14px - clamp(20px,3vw,36px)) 0;padding:0 0 clamp(16px,2.4vw,28px)">
+            <span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#858B98">EXP-005 · A/B compare</span>
+            <dc-import name="DS Segmented" options="Control|Variation" index="{{ ba.e040.idx }}" on-change="{{ ba.e040.pick }}" accent="blue" hint-size="190px,38px"></dc-import>
+          </div>
+          <div style="border-radius:8px 8px 0 0;overflow:hidden;background:#fff;border:0.5px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 4px 14px rgba(37,42,53,.035);border-bottom:0"><div><div style="display:{{ ba.e040.aD }}"><img src="assets/airswift/exp040-control-v2.png" alt="Control — industry page vacancies" decoding="async" style="display:block;width:100%;height:auto"></div><div style="display:{{ ba.e040.bD }}"><img src="assets/airswift/exp040-variation-v2.png" alt="Variation — contextual job search + View All" decoding="async" style="display:block;width:100%;height:auto"></div></div></div>
+        </div><figcaption style="padding:12px 4px 0;font-size:13.5px;line-height:1.5;color:#6B7180"><span style="display:{{ ba.e040.aD }}">Control — vacancies listed by page category</span><span style="display:{{ ba.e040.bD }}">Variation — contextual job search alongside View All</span></figcaption></figure>
+        <dc-import name="DS Dark Window" variant="results" metrics="+16%=Total job applications|+16%=Applications on the website|+7%=Users reaching a job page on the website" accent="blue" hint-size="100%,200px"></dc-import>
+      </div>
+    </div>
+
+
+  </article>
+</section>
+
+<section id="reflection" data-screen-label="What I learned" style="padding:clamp(96px,9vw,140px) 0 0;scroll-margin-top:64px">
+  <dc-import name="DS Section Head" eyebrow="What I learned" title="Designing beyond assumptions" accent="blue" hint-size="100%,120px"></dc-import>
+  <p style="margin:0;max-width:720px;font-size:16px;line-height:1.65;color:#4A505E;text-wrap:pretty">Working within a continuous experimentation process reinforced the importance of treating design decisions as testable solutions rather than definitive answers.</p>
+  <div style="margin-top:clamp(36px,4.5vw,56px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(12px,1.4vw,16px)">
+    <div style="display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;background:#FAFAFB;border:1px solid rgba(37,42,53,.12);border-radius:12px"><div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Lesson 01</span><span aria-hidden="true" style="display:flex;gap:3px"><span style="width:8px;height:8px;background:#1A76A6"></span><span style="width:8px;height:8px;background:rgba(37,42,53,.12)"></span><span style="width:8px;height:8px;background:rgba(37,42,53,.12)"></span></span></div><h4 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:400;font-size:22px;line-height:1.15;letter-spacing:-.015em">Design is about balancing user needs.</h4><p style="margin:0;font-size:15px;line-height:1.6;color:#4A505E;text-wrap:pretty">An improvement for one audience can introduce friction for another. Understanding these trade-offs is essential when designing for multiple conversion journeys.</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;background:#FAFAFB;border:1px solid rgba(37,42,53,.12);border-radius:12px"><div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Lesson 02</span><span aria-hidden="true" style="display:flex;gap:3px"><span style="width:8px;height:8px;background:#1A76A6"></span><span style="width:8px;height:8px;background:#1A76A6"></span><span style="width:8px;height:8px;background:rgba(37,42,53,.12)"></span></span></div><h4 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:400;font-size:22px;line-height:1.15;letter-spacing:-.015em">Successful solutions can still be improved.</h4><p style="margin:0;font-size:15px;line-height:1.6;color:#4A505E;text-wrap:pretty">The contact page experiments highlighted the value of building on previous successes and exploring new ways to make experiences more relevant to user intent.</p></div>
+    <div style="display:flex;flex-direction:column;gap:12px;padding:22px 22px 24px;background:#FAFAFB;border:1px solid rgba(37,42,53,.12);border-radius:12px"><div style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35">Lesson 03</span><span aria-hidden="true" style="display:flex;gap:3px"><span style="width:8px;height:8px;background:#1A76A6"></span><span style="width:8px;height:8px;background:#1A76A6"></span><span style="width:8px;height:8px;background:#1A76A6"></span></span></div><h4 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:400;font-size:22px;line-height:1.15;letter-spacing:-.015em">Engagement is not the same as conversion.</h4><p style="margin:0;font-size:15px;line-height:1.6;color:#4A505E;text-wrap:pretty">Increased clicks and page visits don't necessarily translate into more conversions. Design decisions should be evaluated in the context of the entire user journey, not isolated engagement metrics.</p></div>
+  </div>
+  <div style="margin-top:clamp(40px,5vw,64px)"><dc-import name="DS Dark Window" variant="quote" text="On a website serving both employers and job seekers, conversion optimization starts with recognizing that the same interface needs to support fundamentally different user intentions." accent="blue" hint-size="100%,180px"></dc-import></div>
+</section>
+    </main>
+  </div>
+
+  <section style="margin-top:clamp(96px,10vw,150px);display:flex;flex-direction:column;gap:22px">
+    <span style="display:flex;align-items:center;gap:10px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#252A35"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#1A76A6"></path></svg>More work</span>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px">
+      <a href="croredesigncase.dc.html" style="display:flex;flex-direction:column;gap:14px;color:#252A35;transition:color .2s" style-hover="color:#1A76A6"><span style="position:relative;display:block;height:clamp(220px,22vw,300px);border-radius:8px;overflow:hidden;background-color:#EEF0EC;background-image:url(assets/covers/grad-novapetal.png);background-size:cover;background-position:center;background-repeat:no-repeat;background-origin:border-box;border:1px solid rgba(37,42,53,.07)"><span aria-hidden="true" style="position:absolute;inset:0;background-image:url(assets/paper-noise-fine.png);background-size:128px 128px;opacity:1;pointer-events:none"></span>
+          <span style="position:absolute;left:7%;right:7%;top:16%;bottom:-2px;border-radius:8px;overflow:hidden;background:#fff;border:1px solid rgba(37,42,53,.1);box-shadow:0 1px 2px rgba(37,42,53,.03),0 10px 24px -18px rgba(37,42,53,.1);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;border-radius:8px 8px 0 0;transform:none;filter:none"><span role="img" aria-label="Novapetal homepage" style="position:absolute;inset:0;background-image:url(assets/novapetal/hp-after-2.png);background-size:100% auto;background-repeat:no-repeat;transition:background-position 6s cubic-bezier(.45,0,.3,1);background-position:50% 0%"></span></span>
+        </span><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:#6B7180;letter-spacing:.12em;text-transform:uppercase">E-commerce · Shopify · UX/UI design</span><span style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(22px,2vw,26px);line-height:1.12;letter-spacing:-.02em">Redesigning a luxury floral storefront for conversion</span><svg width="14" height="14" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 3h.75v.75h-.75zM1 3h.75v.75h-.75zM2 3h.75v.75h-.75zM3 3h.75v.75h-.75zM4 3h.75v.75h-.75zM5 3h.75v.75h-.75zM6 3h.75v.75h-.75zM3 0h.75v.75h-.75zM4 1h.75v.75h-.75zM5 2h.75v.75h-.75zM5 4h.75v.75h-.75zM4 5h.75v.75h-.75zM3 6h.75v.75h-.75z" fill="currentColor"></path></svg></span></a>
+      <a href="croappcase.dc.html" style="display:flex;flex-direction:column;gap:14px;color:#252A35;transition:color .2s" style-hover="color:#1A76A6"><span style="position:relative;display:block;height:clamp(220px,22vw,300px);border-radius:8px;overflow:hidden;background-color:#FAFAFB;background-image:conic-gradient(at 1.5px 1.5px,transparent 75%,rgba(37,42,53,.13) 0),url(assets/paper-noise-fine.png);background-size:10px 10px,128px 128px;background-position:4px 4px,0 0;border:1px solid rgba(37,42,53,.1)">
+          <span style="position:absolute;inset:0;container-type:size;overflow:hidden;background:rgb(236,238,240)"><dc-import name="CRO Cover Reel" active="{{ true }}" hint-size="100%,100%" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;width:max(100cqw,calc(100cqh * 1440 / 1080));aspect-ratio:1440/1080"></dc-import></span>
+        </span><span style="font-family:'Geist',system-ui,sans-serif;font-size:11px;color:#6B7180;letter-spacing:.12em;text-transform:uppercase">Product design · B2B · Analytics</span><span style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(22px,2vw,26px);line-height:1.12;letter-spacing:-.02em">Designing an internal tool to automate CRO reporting</span><svg width="14" height="14" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 3h.75v.75h-.75zM1 3h.75v.75h-.75zM2 3h.75v.75h-.75zM3 3h.75v.75h-.75zM4 3h.75v.75h-.75zM5 3h.75v.75h-.75zM6 3h.75v.75h-.75zM3 0h.75v.75h-.75zM4 1h.75v.75h-.75zM5 2h.75v.75h-.75zM5 4h.75v.75h-.75zM4 5h.75v.75h-.75zM3 6h.75v.75h-.75z" fill="currentColor"></path></svg></span></a>
+    </div>
+  </section>
+  <div style="margin-top:clamp(48px,6vw,72px)"><dc-import name="DS Case Footer" accent="blue" hint-size="100%,80px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const TOC = [["challenge","01","The challenge"],["approach","02","The approach"],["experiments","03","Design & optimization"],["reflection","04","What I learned"]];
+const SUBS = [["exp-1","EXP-001","Navigation"],["exp-2","EXP-002","Contact page"],["exp-2b","EXP-003","Interactive contact page"],["exp-3","EXP-004","Service discovery"],["exp-4","EXP-005","Job search"]];
+const KEYS = ['e001','e001m','e015','e004','e018','e039','e040'];
+class Component extends DCLogic {
+  state = { wide: (window.innerWidth || 1200) >= 1100, active: 'challenge', ba: Object.fromEntries(KEYS.map(k => [k, 'b'])) };
+  progRef = el => { this.pb = el; };
+  subBoxRef = el => { this.sbx = el; };
+  _moveInd() {
+    const box = this.sbx; if (!box) return;
+    const ind = box.querySelector('[data-ind]'), links = box.querySelectorAll('a'); if (!ind || !links.length) return;
+    const tops = SUBS.map(([id]) => { const el = document.getElementById(id); return el ? el.getBoundingClientRect().top + scrollY : null; });
+    const rf = document.getElementById('reflection'); const end = rf ? rf.getBoundingClientRect().top + scrollY : null;
+    const y = scrollY + innerHeight * .35;
+    if (tops[0] == null || y < tops[0] || (end != null && y >= end)) { ind.style.opacity = '0'; return; }
+    let i = 0; for (let k = 0; k < tops.length; k++) if (tops[k] != null && tops[k] <= y) i = k;
+    const next = i + 1 < tops.length ? tops[i + 1] : end;
+    const frac = next != null ? Math.min(1, Math.max(0, (y - tops[i]) / Math.max(1, next - tops[i]))) : 0;
+    const p = frac;
+    const a = links[i], b = links[Math.min(i + 1, links.length - 1)];
+    const tp = a.offsetTop + (i + 1 < links.length ? (b.offsetTop - a.offsetTop) * p : 0);
+    const h = a.offsetHeight + (i + 1 < links.length ? (b.offsetHeight - a.offsetHeight) * p : 0);
+    const t0 = links[0].offsetTop; ind.style.top = t0 + 'px'; ind.style.height = (tp + h - t0) + 'px'; ind.style.opacity = '1';
+  }
+  subRef = el => { this.sb = el; };
+  componentDidMount() {
+    this._rs = () => { const wide = (window.innerWidth || 1200) >= 1100; if (wide !== this.state.wide) this.setState({ wide }); };
+    this._sc = () => {
+      const d = document.documentElement;
+      if (this.pb) this.pb.style.width = (d.scrollTop / Math.max(1, d.scrollHeight - innerHeight) * 100).toFixed(1) + '%';
+      let a = TOC[0][0];
+      for (const [id] of TOC) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .35) a = id; }
+      let sa = '';
+      for (const [id] of SUBS) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * .35) sa = id; }
+      this._moveInd();
+      if (a !== this.state.active || sa !== this.state.sub) this.setState({ active: a, sub: sa });
+    };
+    this._rs(); this._sc(); this._t = setTimeout(this._rs, 0);
+    addEventListener('resize', this._rs); addEventListener('scroll', this._sc, { passive: true });
+  }
+  componentWillUnmount() { clearTimeout(this._t); removeEventListener('resize', this._rs); removeEventListener('scroll', this._sc); }
+  renderVals() {
+    const s = this.state;
+    return {
+      toTop: e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
+      ba: Object.fromEntries(KEYS.map(k => { const a = s.ba[k] === 'a', set = v => () => this.setState(st => ({ ba: { ...st.ba, [k]: v } })); return [k, { aD: a ? 'block' : 'none', bD: a ? 'none' : 'block', aGrid: a ? 'grid' : 'none', bGrid: a ? 'none' : 'grid', aOn: a ? 'true' : 'false', bOn: a ? 'false' : 'true', aBg: a ? '#1A76A6' : 'transparent', aFg: a ? '#FFFFFF' : '#4A505E', bBg: a ? 'transparent' : '#1A76A6', bFg: a ? '#4A505E' : '#FFFFFF', aSh: 'none', bSh: 'none', setA: set('a'), setB: set('b'), idx: a ? 0 : 1, pick: (l, i) => this.setState(st => ({ ba: { ...st.ba, [k]: i ? 'b' : 'a' } })) }]; })),
+      gridCols: s.wide ? '210px minmax(0,1fr)' : 'minmax(0,1fr)', railDisp: s.wide ? 'block' : 'none', progRef: this.progRef,
+      toc: TOC.map(([id, n, t]) => { const on = s.active === id; return { subD: id === 'experiments' ? 'flex' : 'none', subBoxRef: id === 'experiments' ? this.subBoxRef : null, subs: id === 'experiments' ? SUBS.map(([sid, sn, st]) => { const so = on && s.sub === sid; return { id: '#' + sid, n: sn, t: st, col: so ? '#252A35' : '#858B98', numCol: so ? '#1A76A6' : '#A3A8B3', bar: 'transparent' }; }) : [], id: '#' + id, n, t, col: on ? '#252A35' : '#858B98', numCol: '#A3A8B3', chD: on ? 'block' : 'none', nD: on ? 'none' : 'block', bg: on ? 'linear-gradient(transparent 58%,#1A76A6 58%,#1A76A6 94%,transparent 94%)' : 'transparent' }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>

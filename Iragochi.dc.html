@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+a{color:#252A35}
+a:hover{color:#7F93D4}
+@keyframes tmblink{50%{opacity:0}}
+</style>
+</helmet>
+<section id="fun" data-screen-label="Just for fun" ref="{{ funRef }}" style="max-width:1320px;margin:0 auto;padding:clamp(110px,11vw,170px) clamp(16px,4vw,48px) 0">
+  <div style="display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#252A35"><svg width="6" height="10" viewBox="0 0 3 5" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="M0 0h1v1h-1zM1 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1z" fill="#8FA3E0"></path></svg>Bonus level</div>
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 24px;margin:22px 0 clamp(32px,4vw,48px)">
+    <h2 style="margin:0;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(40px,3.8vw,52px);line-height:1;letter-spacing:-.035em">Keep your designer alive</h2>
+    <p style="margin:0;max-width:340px;font-size:16px;line-height:1.6;color:#4A505E">A tiny designer with very real needs. Coffee, feedback, and a little creative freedom.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:48px clamp(40px,5vw,80px);align-items:center">
+
+    <div style="box-sizing:border-box;width:100%;max-width:440px;justify-self:center;padding:16px 18px 20px;border-radius:24px;background:#F4F5F8;border:1px solid rgba(37,42,53,.12);box-shadow:inset 0 2px 0 #FFFFFF,inset 0 -4px 0 rgba(37,42,53,.06),0 30px 44px -28px rgba(37,42,53,.45);display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:0 4px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#4A505E"><span style="display:flex;align-items:center;gap:8px"><svg width="12" height="11" viewBox="0 0 5 4.5" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="M1 0h.9v.9h-.9zM3 0h.9v.9h-.9zM0 1h.9v.9h-.9zM1 1h.9v.9h-.9zM2 1h.9v.9h-.9zM3 1h.9v.9h-.9zM4 1h.9v.9h-.9zM1 2h.9v.9h-.9zM2 2h.9v.9h-.9zM3 2h.9v.9h-.9zM2 3h.9v.9h-.9z" fill="#8FA3E0"></path></svg>Iragochi</span><span style="width:7px;height:7px;background:{{ led }};box-shadow:0 0 8px {{ led }}"></span></div>
+      <div onClick="{{ tapScreen }}" style="position:relative;cursor:pointer;height:300px;border-radius:8px;background-color:#EDF0F8;background-image:radial-gradient(rgba(37,42,53,.035) 1px,transparent 1.2px);background-size:6px 6px;box-shadow:inset 0 0 0 2px rgba(37,42,53,.12),inset 0 5px 10px rgba(37,42,53,.08);overflow:hidden;font-family:'Geist Mono',monospace;color:#252A35">
+        <div style="position:absolute;left:14px;right:14px;top:10px;display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:2px dotted rgba(37,42,53,.3);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase"><span>{{ scr.tl }}</span><span>{{ scr.tr }}</span></div>
+        <div style="position:absolute;left:0;right:0;top:44px;bottom:58px;display:flex;align-items:center;justify-content:center">
+          <sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}">
+            <button onClick="{{ prev }}" aria-label="Previous" style="all:unset;cursor:pointer;position:absolute;left:18px;top:50%;margin-top:-16px;width:32px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="12" height="18" viewBox="0 0 4 6" shape-rendering="crispEdges" style="display:block"><path d="M3 0h1v6h-1zM2 1h1v4h-1zM1 2h1v2h-1zM0 2.5h1v1h-1z" fill="#252A35"></path></svg></button>
+            <button onClick="{{ next }}" aria-label="Next" style="all:unset;cursor:pointer;position:absolute;right:18px;top:50%;margin-top:-16px;width:32px;height:32px;display:flex;align-items:center;justify-content:center"><svg width="12" height="18" viewBox="0 0 4 6" shape-rendering="crispEdges" style="display:block"><path d="M0 0h1v6h-1zM1 1h1v4h-1zM2 2h1v2h-1zM3 2.5h1v1h-1z" fill="#252A35"></path></svg></button>
+          </sc-if>
+          <div style="transition:transform .3s,opacity .3s;transform:{{ bob }};opacity:{{ spOp }}"><svg width="175" height="189" viewBox="0 0 26 28" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="{{ sp.h }}" fill="{{ ch.hair }}"></path><path d="{{ sp.l }}" fill="{{ ch.hairL }}"></path><path d="{{ sp.s }}" fill="#F7DAC8"></path><path d="{{ sp.k }}" fill="#E2B49B"></path><path d="{{ sp.o }}" fill="{{ ch.dress }}"></path><path d="{{ sp.v }}" fill="{{ ch.dressD }}"></path><path d="{{ sp.w }}" fill="#FFFFFF"></path><path d="{{ sp.b }}" fill="#F0A7B3"></path><path d="{{ sp.p }}" fill="#E27D93"></path><path d="{{ sp.y }}" fill="#F2C14E"></path><path d="{{ sp.d }}" fill="#3A2C2A"></path></svg></div>
+        </div>
+        <span style="position:absolute;top:56px;right:24px;font-size:14px;color:#252A35">{{ badge }}</span>
+        <div style="position:absolute;left:14px;right:14px;bottom:10px;min-height:38px;padding-top:8px;border-top:2px dotted rgba(37,42,53,.3);font-size:12.5px;line-height:1.5">
+          <sc-if value="{{ isPick }}" hint-placeholder-val="{{ false }}"><label onClick="{{ stop }}" style="display:flex;align-items:center;gap:8px;cursor:text">&gt; Name:<input value="{{ name }}" onChange="{{ setName }}" onKeyDown="{{ nameKey }}" maxLength="12" placeholder="{{ ch.def }}" autoFocus="{{ true }}" style="all:unset;flex:1;min-width:0;font-family:'Geist Mono',monospace;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:#252A35;border-bottom:2px solid #252A35;padding-bottom:1px"></label></sc-if>
+          <sc-if value="{{ notPick }}" hint-placeholder-val="{{ true }}">&gt; {{ scr.msg }}<span style="display:inline-block;width:7px;height:12px;margin-left:4px;vertical-align:-1px;background:#252A35;animation:tmblink 1s steps(1) infinite"></span></sc-if>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:center;align-items:center;gap:22px;padding-top:2px">
+        <button onClick="{{ hwL }}" aria-label="Left" style="all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#E3E6EE;box-shadow:inset 0 -3px 0 rgba(37,42,53,.14),0 1px 0 #FFFFFF;display:flex;align-items:center;justify-content:center" style-active="transform:translateY(2px)"><svg width="8" height="12" viewBox="0 0 4 6" shape-rendering="crispEdges" style="display:block"><path d="M3 0h1v6h-1zM2 1h1v4h-1zM1 2h1v2h-1zM0 2.5h1v1h-1z" fill="#4A505E"></path></svg></button>
+        <button onClick="{{ hwA }}" aria-label="Select" style="all:unset;cursor:pointer;width:46px;height:46px;border-radius:50%;background:#A0B6EF;box-shadow:inset 0 -4px 0 rgba(37,42,53,.18),0 1px 0 #FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:13px;font-weight:500;color:#252A35" style-active="transform:translateY(2px)">A</button>
+        <button onClick="{{ hwR }}" aria-label="Right" style="all:unset;cursor:pointer;width:34px;height:34px;border-radius:50%;background:#E3E6EE;box-shadow:inset 0 -3px 0 rgba(37,42,53,.14),0 1px 0 #FFFFFF;display:flex;align-items:center;justify-content:center" style-active="transform:translateY(2px)"><svg width="8" height="12" viewBox="0 0 4 6" shape-rendering="crispEdges" style="display:block"><path d="M0 0h1v6h-1zM1 1h1v4h-1zM2 2h1v2h-1zM3 2.5h1v1h-1z" fill="#4A505E"></path></svg></button>
+      </div>
+      <span style="text-align:center;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4A505E">{{ hint }}</span>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:32px;min-width:0">
+      <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:24px;max-width:440px">
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#7F93D4">Game over</span>
+            <span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:34px;line-height:1.15;letter-spacing:-.025em;text-wrap:balance">{{ overLine }}</span>
+            <span style="font-size:15px;color:#4A505E">Best run: {{ best }} days</span>
+          </div>
+          <button onClick="{{ again }}" style="all:unset;cursor:pointer;align-self:flex-start;display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:8px;background:#252A35;color:#F2F3F5;font-size:16px;font-weight:500;transition:background-color .25s,color .25s" style-hover="background:oklch(0.42 0.13 270);color:#FFFFFF">Play again <span>↻</span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notOver }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr) 48px;align-items:center;gap:16px">
+            <span style="font-family:'Geist Mono',monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#4A505E">{{ st.label }}</span>
+            <span style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px"><sc-for list="{{ st.cells }}" as="c" hint-placeholder-count="10"><span style="height:18px;background:{{ c.c }};transition:background .3s"></span></sc-for></span>
+            <span style="font-family:'Geist Mono',monospace;font-size:12.5px;color:#252A35;text-align:right">{{ st.v }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;opacity:{{ actOp }};transition:opacity .3s">
+        <sc-for list="{{ actions }}" as="a" hint-placeholder-count="6">
+          <button onClick="{{ a.go }}" disabled="{{ actOff }}" style="all:unset;cursor:{{ actCur }};box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;border-radius:8px;border:1px solid {{ a.bd }};box-shadow:{{ a.ring }};background:#FFFFFF;font-size:15px;font-weight:500;transition:background-color .2s,color .2s,box-shadow .2s" style-hover="{{ actHover }}">
+            <span style="flex:none;width:38px;height:38px;border-radius:4px;background:#EDF0F8;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true" style="display:block"><path d="{{ a.icon }}" fill="#7F93D4"></path></svg></span>
+            <span style="flex:1;min-width:0">{{ a.label }}</span>
+            <span style="font-family:'Geist Mono',monospace;font-size:12px;opacity:.6">{{ a.hint }}</span>
+          </button>
+        </sc-for>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:820}}">
+const TM_BASE = ["...........hhhh..vvv...vvv","........hhhhhhhhhvovv.vvov","......hhhhhhhhhhhvoovvvoov",".....hhhlllhhhhhhvovv.vvov","....hhhllhhhhhhhhvvvhh.vvv","...hhhhhhhhhhhhhhhhhhhh...","..hhhhhhhhhhhhhhhhhhhhhh..","..hhhhhhhhhhhhhhhhhhhhhh..","..hhhhhhshhhhshhhshhhhhh..",".hhhhhhssshhssshssshhhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhsssssssssssssssshhhh.",".hhhhsssssssssssssssshhhh.",".hhhhsssssssssssssssshhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhhhsssssssssssssshhhhh.",".hhhh.hssssssssssssh.hhhh.",".hhhh..kssssssssssk..hhhh.",".hhhh...kksssssskk...hhhh.",".hhhh.....kssssk.....hhhh.",".hhhh.....kssssk.....hhhh.",".......vvvvssssvvvv.......","......voooowwwwoooov......",".....voooooooooooooov.....","....voooooooooooooooov....","...voooooooooooooooooov..."];
+const TM_BASE_M = TM_BASE.map((r, y) => [...r].map((c, x) => {
+  if (y <= 4 && (c === 'v' || c === 'o')) return '.';
+  if (y >= 12 && y <= 22 && c === 'h' && (x <= 4 || x >= 21)) return '.';
+  if (y >= 18 && y <= 22 && c === 'h') return '.';
+  return c; }).join(''));
+const TM_EYES = {
+  neutral: ['.XXX.', 'XwXXX', 'XXXXX', 'XXXXX', '.XXX.'],
+  happy: ['.....', '.XXX.', 'X...X', '.....', '.....'],
+  tired: ['.....', '.....', '.....', 'XXXXX', '.XXX.'],
+  panic: ['.XXX.', 'XwwwX', 'XwXwX', 'XwwwX', '.XXX.'],
+  love: ['pp.pp', 'ppppp', 'ppppp', '.ppp.', '..p..'],
+  closed: ['.....', '.....', 'XXXXX', '.....', '.....'],
+  star: ['..y..', '.yyy.', 'yyyyy', '.yyy.', '.y.y.'],
+};
+const TM_MOUTH = {
+  smile: [[11, 17, 'X'], [14, 17, 'X'], [12, 18, 'X'], [13, 18, 'X']],
+  grin: [[10, 17, 'X'], [11, 17, 'X'], [12, 17, 'X'], [13, 17, 'X'], [14, 17, 'X'], [15, 17, 'X'], [11, 18, 'X'], [12, 18, 'p'], [13, 18, 'p'], [14, 18, 'X'], [12, 19, 'X'], [13, 19, 'X']],
+  flat: [[11, 18, 'X'], [12, 18, 'X'], [13, 18, 'X'], [14, 18, 'X']],
+  oh: [[12, 17, 'X'], [13, 17, 'X'], [11, 18, 'X'], [12, 18, 'p'], [13, 18, 'p'], [14, 18, 'X'], [12, 19, 'X'], [13, 19, 'X']],
+};
+const TM_BLUSH = [[7, 16, 'b'], [8, 16, 'b'], [9, 16, 'b'], [16, 16, 'b'], [17, 16, 'b'], [18, 16, 'b']];
+const TM_DROP = [[21, 8, 'o'], [21, 9, 'o'], [20, 9, 'o'], [21, 10, 'o'], [20, 10, 'o']];
+const TM_FROWN = [[12, 17, 'X'], [13, 17, 'X'], [11, 18, 'X'], [14, 18, 'X']], TM_SMALLO = [[12, 18, 'X'], [13, 18, 'X']], TM_ZIG = [[11, 18, 'X'], [12, 17, 'X'], [13, 18, 'X'], [14, 17, 'X']];
+const TM_BROWS = [[7, 9, 'X'], [8, 9, 'X'], [9, 10, 'X'], [10, 10, 'X'], [18, 9, 'X'], [17, 9, 'X'], [16, 10, 'X'], [15, 10, 'X']];
+const TM_FACES = {
+  sleepy: { eye: 'tired', extra: TM_SMALLO },
+  sad: { eye: 'neutral', extra: [[6, 11, 'X'], [19, 11, 'X'], ...TM_FROWN, [8, 16, 'o'], [8, 17, 'o'], [17, 16, 'o']] },
+  angry: { eye: 'neutral', extra: [...TM_BROWS, ...TM_ZIG] },
+  star: { eye: 'star', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+  wink: { eyes: ['neutral', 'happy'], extra: [[6, 11, 'X'], ...TM_MOUTH.smile, ...TM_BLUSH] },
+  giggle: { eye: 'happy', extra: [...TM_MOUTH.grin, ...TM_BLUSH, [21, 8, 'o']] },
+  blink: { eye: 'closed', extra: TM_MOUTH.smile },
+  neutral: { eye: 'neutral', extra: [[6, 11, 'X'], [19, 11, 'X'], ...TM_MOUTH.smile] },
+  happy: { eye: 'happy', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+  tired: { eye: 'tired', extra: [...TM_MOUTH.flat, ...TM_DROP] },
+  panic: { eye: 'panic', extra: [...TM_MOUTH.oh, ...TM_DROP] },
+  love: { eye: 'love', extra: [...TM_MOUTH.grin, ...TM_BLUSH] },
+};
+const FACE_CACHE = {};
+const tmFace = (m, male) => { const key = m + (male ? 'M' : ''); if (FACE_CACHE[key]) return FACE_CACHE[key]; const g = (male ? TM_BASE_M : TM_BASE).map(r => [...r]), F = TM_FACES[m], put = (x, y, c) => { g[y][x] = c; };
+  [7, 14].forEach((x0, side) => TM_EYES[F.eyes ? F.eyes[side] : F.eye].forEach((r, y) => [...(side ? r.split('').reverse().join('') : r)].forEach((ch, x) => { if (ch !== '.') put(x0 + x, 11 + y, ch); })));
+  F.extra.forEach(([x, y, c]) => put(x, y, c));
+  const out = {}; g.forEach((r, y) => r.forEach((ch, x) => { if (ch !== '.') (out[ch] = out[ch] || []).push('M' + x + ' ' + y + 'h.94v.94h-.94z'); }));
+  return (FACE_CACHE[key] = Object.fromEntries('XsopbhklvwyW'.split('').map(k => [k === 'X' ? 'd' : k, (out[k] || []).join('')]))); };
+const clamp = v => Math.max(0, Math.min(100, v));
+const icon = rows => rows.map((r, y) => [...r].map((c, x) => c === 'x' ? 'M' + x + ' ' + y + 'h1v1h-1z' : '').join('')).join('');
+const ICONS = {
+  coffee: icon(['..x..x..', '.x..x...', '........', 'xxxxxx..', 'xxxxxxxx', 'xxxxxx.x', 'xxxxxxxx', '.xxxx...']),
+  feedback: icon(['xxxxxxxx', 'x......x', 'x.xxxx.x', 'x......x', 'x.xx...x', 'xxxxxxxx', '.xx.....', 'x.......']),
+  deadline: icon(['..xxxx..', '.x....x.', 'x...x..x', 'x...x..x', 'x...xxxx', 'x......x', '.x....x.', '..xxxx..']),
+  pet: icon(['.xx..xx.', 'xxxxxxxx', 'xxxxxxxx', 'xxxxxxxx', '.xxxxxx.', '..xxxx..', '...xx...', '........']),
+  data: icon(['......xx', '......xx', '...xx.xx', '...xx.xx', 'xx.xx.xx', 'xx.xx.xx', '........', 'xxxxxxxx']),
+  nudge: icon(['x.......', 'xx......', 'xxx.....', 'xxxx....', 'xxxxx...', 'xxx.....', 'x.xx....', '...xx...']),
+};
+const CHARS = [
+  { def: 'Iryna', hair: '#8A5A43', hairL: '#A87458', dress: '#A0B6EF', dressD: '#7F93D4' },
+  { def: 'Mila', hair: '#2F2A33', hairL: '#4D4654', dress: '#A8D5BE', dressD: '#78B597' },
+  { def: 'Sunny', hair: '#D9A54C', hairL: '#EECB82', dress: '#F2B0A8', dressD: '#D98880' },
+  { def: 'Rosie', hair: '#C2603F', hairL: '#DB8462', dress: '#F2D27A', dressD: '#D6B055' },
+  { def: 'Luna', hair: '#B8A9D9', hairL: '#D3C8EE', dress: '#3E4558', dressD: '#2A3040' },
+];
+const ACTS = [['Give coffee', '+35', 'coffee'], ['Give feedback', '+25', 'feedback'], ['Set a deadline', '!!', 'deadline'], ['High five', '<3', 'pet'], ['Show the data', '+15', 'data'], ['Nudge a pixel', '1px', 'nudge']];
+const BEST_KEY = 'iragochi-v2-best';
+
+class Component extends DCLogic {
+  state = { scr: 'start', sel: 0, ci: 0, name: '', C: 70, E: 70, I: 60, day: 1, tmp: null, msg: '', blink: false, best: (() => { try { return +localStorage.getItem(BEST_KEY) || 0; } catch (e) { return 0; } })() };
+  componentDidMount() {
+    this._iv = setInterval(() => {
+      if (this.state.scr !== 'play') return;
+      this._t = (this._t || 0) + 1;
+      const [dc, de, di] = [4, 3, 2];
+      this.setState(s => {
+        const n = { C: clamp(s.C - dc), E: clamp(s.E - de), I: clamp(s.I - di), day: this._t % 15 === 0 ? s.day + 1 : s.day };
+        if (n.C === 0 && n.E === 0) { n.scr = 'over'; n.tmp = null; if (n.day > s.best) { n.best = n.day; try { localStorage.setItem(BEST_KEY, n.day); } catch (e) {} } }
+        return n;
+      });
+    }, 2000);
+    this._bl = setInterval(() => { if (this.state.tmp) return; if (Math.random() < .5) { this.setState({ blink: true }); setTimeout(() => this.setState({ blink: false }), 160); } }, 2400);
+  }
+  componentWillUnmount() { clearInterval(this._iv); clearInterval(this._bl); clearTimeout(this._to); if (this._io) this._io.disconnect(); }
+  funRef = el => { if (this._io) this._io.disconnect(); if (!el) return; this._io = new IntersectionObserver(([e]) => { this._vis = e.isIntersecting; }, { threshold: .35 }); this._io.observe(el); };
+  flash(tmp, msg, d) { clearTimeout(this._to); this.setState({ tmp, msg, ...d }); this._to = setTimeout(() => this.setState({ tmp: null }), 1600); }
+  get nm() { return this.state.name.trim() || CHARS[this.state.ci].def; }
+  act(k) { const s = this.state, c = clamp, n = this.nm; if (s.scr !== 'play' && k !== 'boop') return;
+    if (k === 'coffee') { this._cups = (this._cups || 0) + 1; setTimeout(() => this._cups--, 6000); return this.flash(this._cups > 2 ? 'panic' : 'happy', this._cups > 2 ? 'Too… much… coffee. I can hear colors.' : 'Oat flat white. Back in business.', { C: c(s.C + 35), E: c(s.E + 15) }); }
+    if (k === 'feedback') return s.E < 30 ? this.flash('tired', '"One more iteration"? Tomorrow, please.', { I: c(s.I + 5) }) : this.flash('happy', 'Great feedback! Iterating already.', { I: c(s.I + 25), E: c(s.E - 8) });
+    if (k === 'deadline') return this.flash('panic', 'DEADLINE?! Shipping in 3… 2…', { E: c(s.E - 25), I: c(s.I + 12) });
+    if (k === 'pet') return this.flash('love', 'Aww. ' + n + "'s morale +100.", { I: c(s.I + 10) });
+    if (k === 'data') return this.flash('star', 'Look at that conversion lift!', { I: c(s.I + 15) });
+    if (k === 'nudge') return this.flash('angry', 'Who moved that by 1px?!', { I: c(s.I - 5), E: c(s.E - 5) });
+    if (k === 'boop') return Math.random() < .5 ? this.flash('giggle', 'Hehe, that tickles.', { I: c(s.I + 3) }) : this.flash('wink', 'Psst. You found a secret.', {});
+  }
+  start = () => this.setState({ scr: 'pick', tmp: null });
+  cycle = d => this.setState(s => ({ ci: (s.ci + d + CHARS.length) % CHARS.length, tmp: 'happy' }), () => { clearTimeout(this._to); this._to = setTimeout(() => this.setState({ tmp: null }), 600); });
+  go = () => { this._t = 0; this.setState({ scr: 'play', C: 70, E: 70, I: 60, day: 1, tmp: 'happy', msg: "Hi! I'm " + this.nm + '. Just opened Figma.' }); clearTimeout(this._to); this._to = setTimeout(() => this.setState({ tmp: null }), 1600); };
+  renderVals() {
+    const s = this.state, ch = CHARS[s.ci], n = this.nm;
+    const base = s.E < 20 ? 'sleepy' : s.C < 15 ? 'tired' : s.I < 25 ? 'sad' : s.I > 70 ? 'happy' : 'neutral';
+    let mood = s.scr === 'over' ? 'sad' : s.scr === 'play' ? (s.tmp || base) : (s.tmp || 'neutral');
+    if (s.blink && !s.tmp && (mood === 'happy' || mood === 'neutral')) mood = 'blink';
+    const msg = s.scr === 'start' ? 'Press start' : s.scr === 'pick' ? ''
+      : s.scr === 'over' ? 'Burned out on day ' + s.day + '. Vacation time.'
+      : s.tmp ? s.msg : base === 'sleepy' ? 'So sleepy… one more coffee?' : base === 'tired' ? n + ' is running on fumes.' : base === 'sad' ? 'Staring at a blank artboard…' : s.msg;
+    const bar = v => Array.from({ length: 10 }, (_, k) => ({ c: k < Math.round(v / 10) ? (v < 25 ? '#C4B8AB' : '#8FA3E0') : '#E6E8EE' }));
+    return {
+      funRef: this.funRef,
+      isStart: s.scr === 'start', isPick: s.scr === 'pick', isPlay: s.scr === 'play', isOver: s.scr === 'over',
+      ch, sp: tmFace(mood, ch.male), spOp: s.scr === 'over' ? .55 : 1,
+      led: s.scr === 'play' ? '#A0B6EF' : s.scr === 'over' ? '#E27D93' : '#C9CEDA',
+      scr: { tl: s.scr === 'start' ? 'Iragochi' : s.scr === 'pick' ? 'Choose look' : n, tr: s.scr === 'start' ? (s.best ? 'Best ' + s.best : 'v2.0') : s.scr === 'pick' ? (s.ci + 1) + '/' + CHARS.length : s.scr === 'over' ? 'Best ' + s.best : 'Day ' + s.day, msg },
+      notPick: s.scr !== 'pick', stop: e => e.stopPropagation(),
+      hint: ({ start: 'Press A to start', pick: '◀ ▶ change look · name her · A to confirm', play: '◀ ▶ pick an action · A to do it', over: 'Press A to play again' })[s.scr],
+      actOff: s.scr !== 'play', actOp: s.scr === 'play' ? 1 : .45, actCur: s.scr === 'play' ? 'pointer' : 'default', actHover: s.scr === 'play' ? 'background:#252A35;color:#F2F3F5' : '',
+      bob: ({ panic: 'translateY(-6px) rotate(-3deg)', love: 'scale(1.06)', star: 'translateY(-5px)', angry: 'translateX(3px) rotate(2deg)', giggle: 'rotate(-4deg)', sleepy: 'translateY(4px)', sad: 'translateY(3px)' })[mood] || 'none',
+      badge: s.scr === 'over' ? 'x_x' : ({ sleepy: 'z z z', love: '♥ ♥', panic: '!!', angry: '#@!', star: '✦ ✦', sad: '…', giggle: 'hehe', wink: '✧' })[mood] || '',
+      name: s.name, setName: e => this.setState({ name: e.target.value }), nameKey: e => { if (e.key === 'Enter') this.go(); },
+      start: this.start, go: this.go,
+      prev: e => { e.stopPropagation(); this.cycle(-1); }, next: e => { e.stopPropagation(); this.cycle(1); },
+      hwL: () => { if (s.scr === 'pick') this.cycle(-1); else if (s.scr === 'play') this.setState({ sel: (s.sel + 5) % 6 }); },
+      hwR: () => { if (s.scr === 'pick') this.cycle(1); else if (s.scr === 'play') this.setState({ sel: (s.sel + 1) % 6 }); },
+      hwA: e => { if (e) e.stopPropagation(); if (s.scr === 'start') this.start(); else if (s.scr === 'pick') this.go(); else if (s.scr === 'play') this.act(ACTS[s.sel][2]); else this.setState({ scr: 'pick' }); },
+      tapScreen: () => { if (s.scr === 'play') this.act('boop'); else if (s.scr === 'start') this.start(); else if (s.scr === 'over') this.setState({ scr: 'pick' }); },
+      isOver: s.scr === 'over', notOver: s.scr !== 'over', again: () => this.setState({ scr: 'pick', tmp: null }),
+      best: s.best, overLine: n + ' burned out on day ' + s.day + '.',
+      stats: [['Coffee', s.C], ['Energy', s.E], ['Inspiration', s.I]].map(([label, v]) => ({ label, v: Math.round(v), cells: bar(v) })),
+      actions: ACTS.map(([label, hint, k], i) => ({ label, hint, icon: ICONS[k], bd: s.scr === 'play' && i === s.sel ? '#252A35' : 'rgba(37,42,53,.25)', ring: s.scr === 'play' && i === s.sel ? '0 0 0 2px #A0B6EF' : 'none', go: () => { this.setState({ sel: i }); this.act(k); } })),
+    };
+  }
+}
+</script>
+</body>
+</html>

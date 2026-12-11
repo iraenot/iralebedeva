@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:rgb(31,41,37)}a:hover{color:rgb(40,118,93)}</style>
+</helmet>
+<div ref="{{ wrapRef }}" style="position:relative;width:100%;aspect-ratio:1440/870;overflow:hidden;background:rgb(243,245,247);user-select:none">
+  <div ref="{{ stageRef }}" style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:scale({{ scale }});font-family:'Satoshi',system-ui,sans-serif;font-weight:500;color:rgb(31,41,37);overflow:hidden">
+    <img src="images/cro-experiments-overview.png" alt="" style="position:absolute;left:0;top:0;width:1440px;height:870px">
+
+    <div style="position:absolute;left:960px;top:326px;width:480px;height:62px;background:rgb(243,245,247)"></div>
+    <div style="position:absolute;right:40px;top:335px;height:44px;display:flex;gap:16px">
+      <div style="width:280px;box-sizing:border-box;padding:0 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:12px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><svg viewBox="0 0 20 20" style="flex:none;width:18px;height:18px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>Search experiments...</div>
+      <div data-t="filters" style="width:{{ fW }};box-sizing:border-box;padding:0 16px;border-radius:8px;overflow:hidden;display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;white-space:nowrap;transition:width .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s;background:{{ fBg }};color:{{ fFg }};box-shadow:{{ fSh }}">
+        <svg viewBox="0 0 18 18" style="flex:none;width:18px;height:18px" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 4.5h7M13 4.5h3M2 9h3M9 9h7M2 13.5h8M14 13.5h2M11 3v3M7 7.5v3M12 12v3"></path></svg>
+        <span style="margin-left:4px">Filters</span>
+        <span style="flex:none;width:18px;height:18px;border-radius:100px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:18px;color:rgb(31,41,37);transition:opacity .25s,transform .25s;opacity:{{ badgeOp }};transform:{{ badgeTf }}">{{ fCount }}</span>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:88px;top:390px;right:0;bottom:0;background:rgb(243,245,247)"></div>
+
+    <div style="position:absolute;left:128px;right:40px;top:399px;height:43px;display:flex;align-items:center;justify-content:space-between;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);opacity:{{ rowOp }};transform:{{ rowTf }}">
+      <div style="display:flex;align-items:center;gap:24px">
+        <div style="display:flex;gap:8px;height:43px">
+          <div data-t="chipTr" style="width:{{ trW }};box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap;transition:width .3s cubic-bezier(.2,.8,.2,1),box-shadow .2s;box-shadow:{{ trSh }}">
+            <span style="display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;color:{{ trFg }}"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10a6.8 6.8 0 1 0 2-4.8L3 7.4M3 3.5v3.9h3.9M10 6.5V10l2.5 1.6"></path></svg>{{ trTxt }}</span>
+            <span style="flex:none;display:flex;align-items:center;gap:10px"><svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg><sc-if value="{{ trOn }}" hint-placeholder-val="{{ false }}"><span style="width:1px;height:16px;background:rgb(212,212,212)"></span><svg viewBox="0 0 16 16" style="width:16px;height:16px"><path d="M4 4l8 8M12 4l-8 8" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if></span>
+          </div>
+          <div data-t="chipSt" style="width:{{ stW }};box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;white-space:nowrap;transition:width .3s cubic-bezier(.2,.8,.2,1),box-shadow .2s;box-shadow:{{ stSh }}">
+            <span style="display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;color:{{ stFg }}"><sc-if value="{{ stOn }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:12px;height:12px;border-radius:3px;background:rgb(40,118,93)"></span></sc-if><sc-if value="{{ stOff }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none"><circle cx="10" cy="10" r="7.25" stroke="rgb(107,112,110)" stroke-width="1.5"></circle><circle cx="10" cy="10" r="4" fill="rgb(107,112,110)"></circle></svg></sc-if>{{ stTxt }}</span>
+            <span style="flex:none;display:flex;align-items:center;gap:10px"><svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg><sc-if value="{{ stOn }}" hint-placeholder-val="{{ false }}"><span style="width:1px;height:16px;background:rgb(212,212,212)"></span><svg viewBox="0 0 16 16" style="width:16px;height:16px"><path d="M4 4l8 8M12 4l-8 8" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg></sc-if></span>
+          </div>
+          <div style="width:200px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;white-space:nowrap">
+            <span style="display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5h5M8.3 2.5v5.2L3.6 15.4a1.4 1.4 0 0 0 1.2 2.1h10.4a1.4 1.4 0 0 0 1.2-2.1l-4.7-7.7V2.5M5.6 12.2h8.8"></path></svg>Experiment type</span>
+            <svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg>
+          </div>
+        </div>
+        <div data-t="clear" style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;white-space:nowrap;transition:opacity .25s,color .2s;opacity:{{ anyOp }};color:{{ clrFg }}"><svg viewBox="0 0 16 16" style="width:16px;height:16px"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>Clear all</div>
+      </div>
+      <span style="font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap;transition:opacity .25s;opacity:{{ anyOp }}">{{ found }}</span>
+    </div>
+
+    <div style="position:absolute;left:128px;top:407px;width:1272px;box-sizing:border-box;border-radius:12px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 1px rgb(229,229,229);transition:transform .35s cubic-bezier(.2,.8,.2,1);transform:{{ tblTf }}">
+      <div style="height:49px;box-sizing:border-box;background:rgb(248,249,250);border:1px solid rgb(229,229,229);border-radius:12px 12px 0 0;display:flex;align-items:center;font-size:14px;line-height:20px;color:rgb(107,112,110)">
+        <span style="width:120px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:3px">ID<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-linecap="round" stroke-linejoin="round"><path d="M7.7 3v10.7M5 11l2.7 2.7L10.3 11"></path></svg></span>
+        <span style="flex:1;min-width:0;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:8px">Experiment<svg viewBox="0 0 16 16" style="width:16px;height:16px;opacity:.75" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 2.7v10.6M2 10.7l2.7 2.6 2.6-2.6M11.3 13.3V2.7M8.7 5.3l2.6-2.6L14 5.3"></path></svg></span>
+        <span style="width:200px;box-sizing:border-box;padding:0 24px">Status</span>
+        <span style="width:320px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:8px">Timeline<svg viewBox="0 0 16 16" style="width:16px;height:16px;opacity:.75" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M4.7 2.7v10.6M2 10.7l2.7 2.6 2.6-2.6M11.3 13.3V2.7M8.7 5.3l2.6-2.6L14 5.3"></path></svg></span>
+      </div>
+      <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div style="overflow:hidden;transition:height .4s cubic-bezier(.4,0,.2,1),opacity .3s;height:{{ r.h }};opacity:{{ r.op }}"><div style="height:57px;box-sizing:border-box;margin:0 1px;border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center">
+        <span style="width:120px;box-sizing:border-box;padding:0 24px;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ r.id }}</span>
+        <span style="flex:1;min-width:0;box-sizing:border-box;padding:0 24px;font-size:16px;line-height:24px;white-space:nowrap">{{ r.name }}</span>
+        <span style="width:200px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap"><span style="flex:none;width:12px;height:12px;border-radius:3px;background:{{ r.c }}"></span>{{ r.st }}</span>
+        <span style="width:320px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap">{{ r.date }}<svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></span>
+      </div></div></sc-for>
+    </div>
+
+    <div style="position:absolute;left:{{ menuL }};top:448px;z-index:5;width:220px;box-sizing:border-box;padding:6px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(229,229,229),0 12px 28px rgba(31,41,37,.12);display:flex;flex-direction:column;transform-origin:top left;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);opacity:{{ menuOp }};transform:{{ menuTf }}">
+      <sc-for list="{{ menuItems }}" as="m" hint-placeholder-count="4"><div data-t="{{ m.key }}" style="height:40px;box-sizing:border-box;padding:0 12px;border-radius:6px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap;transition:background .15s;background:{{ m.bg }}"><span style="flex:none;width:12px;height:12px;border-radius:3px;background:{{ m.c }};display:{{ m.sq }}"></span><span style="flex:1">{{ m.label }}</span><svg viewBox="0 0 16 16" style="width:16px;height:16px;opacity:{{ m.chk }}" fill="none" stroke="rgb(40,118,93)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-7"></path></svg></div></sc-for>
+    </div>
+
+    <div style="position:absolute;left:0;top:0;z-index:10;pointer-events:none;transition:transform .7s cubic-bezier(.45,0,.2,1),opacity .3s;transform:{{ curTf }};opacity:{{ curOp }}">
+      <svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transition:transform .12s;transform:{{ curPress }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:580}}">
+const LG = 'rgb(84,185,138)', DG = 'rgb(40,118,93)', DK = 'rgb(48,59,64)', PU = 'rgb(147,128,181)';
+const SC = { 'Live': LG, 'Variant won': DG, 'Variant lost': DK, 'Inconclusive': PU };
+const ROWS = [
+  ['BC-128', 'Homepage hero messaging optimization', 'Live', '24 Nov 2026 — Present', 1],
+  ['BC-127', 'Adding sticky collection page filtering', 'Live', '20 Nov 2026 — Present', 1],
+  ['BC-126', 'Improving product page CTA visibility on mobile devices', 'Variant won', '26 Oct — 19 Nov 2026', 1],
+  ['BC-125', 'Reducing friction in the checkout process by simplifying form fields', 'Variant lost', '19 Oct — 16 Nov 2026', 1],
+  ['BC-124', 'Adding customer reviews above the fold on product detail pages', 'Inconclusive', '12 Oct — 03 Nov 2026', 1],
+  ['BC-123', 'Introducing personalized product recommendations on the cart page', 'Variant won', '05 Oct — 04 Nov 2026', 1],
+  ['BC-122', 'Alternative promotional banner messaging', 'Inconclusive', '28 Sep — 24 Oct 2026', 0],
+  ['BC-121', 'Simplifying the mobile navigation menu', 'Variant lost', '20 Sep — 18 Oct 2026', 0],
+  ['BC-120', 'Highlighting free shipping threshold in the cart', 'Variant won', '08 Sep — 06 Oct 2026', 0],
+];
+const TIME = ['Last 7 days', 'Last 30 days', 'Last 90 days', 'Custom range'];
+const STAT = ['Live', 'Variant won', 'Variant lost', 'Inconclusive'];
+class Component extends DCLogic {
+  state = { lastMenu: 'tr', scale: 1, open: false, tr: false, st: false, menu: null, hover: null, cx: 1300, cy: 560, cv: 0, press: false };
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  stageRef = el => { this.stage = el; };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 1440 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && this._wake) { this._wake(); this._wake = null; } }, { threshold: .25 });
+    this.wrap && this.io.observe(this.wrap);
+    this.loop();
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  wait = ms => new Promise(r => setTimeout(r, ms));
+  pos(t) {
+    const el = this.stage && this.stage.querySelector('[data-t="' + t + '"]');
+    if (!el) return [700, 500];
+    const s = this.stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = this.state.scale || 1;
+    return [((r.left + r.width / 2) - s.left) / k - 2, ((r.top + r.height / 2) - s.top) / k - 2];
+  }
+  async moveTo(t, ms = 750, dx = 0) {
+    const [x, y] = this.pos(t);
+    this.setState({ cx: x + dx, cy: y, cv: 1, hover: null });
+    await this.wait(ms * .55); this.setState({ hover: t }); await this.wait(ms * .45);
+  }
+  async click() { this.setState({ press: true }); await this.wait(130); this.setState({ press: false }); await this.wait(90); }
+  async loop() {
+    while (this.alive) {
+      if (!this.vis) await new Promise(r => { this._wake = r; });
+      if (!this.alive) return;
+      this.setState({ open: false, tr: false, st: false, menu: null, hover: null, cx: 1300, cy: 560, cv: 0 });
+      await this.wait(900);
+      await this.moveTo('filters', 950); await this.wait(300); await this.click(); this.setState({ open: true }); await this.wait(900);
+      await this.moveTo('chipTr', 850, -30); await this.wait(250); await this.click(); this.setState({ menu: 'tr', lastMenu: 'tr', hover: null }); await this.wait(650);
+      await this.moveTo('mt0', 450, -40); await this.moveTo('mt1', 350, -40); await this.wait(250); await this.click(); this.setState({ tr: true, menu: null, hover: null }); await this.wait(1300);
+      await this.moveTo('chipSt', 800, -20); await this.wait(250); await this.click(); this.setState({ menu: 'st', lastMenu: 'st', hover: null }); await this.wait(650);
+      await this.moveTo('ms0', 450, -40); await this.moveTo('ms1', 350, -40); await this.wait(250); await this.click(); this.setState({ st: true, menu: null, hover: null }); await this.wait(2400);
+      await this.moveTo('clear', 900, -10); await this.wait(300); await this.click(); this.setState({ tr: false, st: false, hover: null }); await this.wait(1300);
+      await this.moveTo('filters', 900); await this.wait(250); await this.click(); this.setState({ open: false }); await this.wait(900);
+      this.setState({ cv: 0, hover: null }); await this.wait(800);
+    }
+  }
+  renderVals() {
+    const s = this.state, h = s.hover, n = (s.tr ? 1 : 0) + (s.st ? 1 : 0);
+    const shown = ROWS.filter(r => (!s.tr || r[4]) && (!s.st || r[2] === 'Variant won')).length;
+    const chipSh = k => 'inset 0 0 0 1px ' + (h === k || s.menu === (k === 'chipTr' ? 'tr' : 'st') ? 'rgb(170,176,173)' : 'rgb(212,212,212)');
+    const items = s.lastMenu === 'st'
+      ? STAT.map((l, i) => ({ key: 'ms' + i, label: l, c: SC[l], sq: 'block', chk: s.st && i === 1 ? 1 : 0, bg: h === 'ms' + i ? 'rgb(243,245,247)' : 'transparent' }))
+      : TIME.map((l, i) => ({ key: 'mt' + i, label: l, c: 'transparent', sq: 'none', chk: s.tr && i === 1 ? 1 : 0, bg: h === 'mt' + i ? 'rgb(243,245,247)' : 'transparent' }));
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, scale: s.scale,
+      fW: n ? '126px' : '101px',
+      fBg: s.open ? (h === 'filters' ? 'rgb(48,59,64)' : 'rgb(31,41,37)') : (h === 'filters' ? 'rgb(248,249,250)' : '#fff'),
+      fFg: s.open ? '#fff' : 'rgb(31,41,37)',
+      fSh: s.open ? 'inset 0 0 0 1px transparent' : 'inset 0 0 0 1px ' + (h === 'filters' ? 'rgb(170,176,173)' : 'rgb(212,212,212)'),
+      fCount: n || 1, badgeOp: n ? 1 : 0, badgeTf: n ? 'scale(1)' : 'scale(.5)',
+      rowOp: s.open ? 1 : 0, rowTf: s.open ? 'none' : 'translateY(-8px)',
+      tblTf: s.open ? 'translateY(52px)' : 'none',
+      trW: s.tr ? '214px' : '168px', trSh: chipSh('chipTr'), trFg: s.tr ? 'rgb(31,41,37)' : 'rgb(107,112,110)', trTxt: s.tr ? 'Last 30 days' : 'Time range', trOn: s.tr,
+      stW: s.st ? '201px' : '136px', stSh: chipSh('chipSt'), stFg: s.st ? 'rgb(31,41,37)' : 'rgb(107,112,110)', stTxt: s.st ? 'Variant won' : 'Status', stOn: s.st, stOff: !s.st,
+      anyOp: n ? 1 : 0, clrFg: h === 'clear' ? 'rgb(31,41,37)' : 'rgb(107,112,110)',
+      found: shown + (shown === 1 ? ' experiment found' : ' experiments found'),
+      rows: ROWS.map(([id, name, st, date, recent]) => { const on = (!s.tr || recent) && (!s.st || st === 'Variant won'); return { id, name, st, date, c: SC[st], h: on ? '57px' : '0px', op: on ? 1 : 0 }; }),
+      menuL: s.lastMenu === 'st' ? (s.tr ? '350px' : '304px') : '128px',
+      menuOp: s.menu ? 1 : 0, menuTf: s.menu ? 'none' : 'translateY(-6px) scale(.97)', menuItems: items,
+      curTf: 'translate(' + s.cx + 'px,' + s.cy + 'px)', curOp: s.cv, curPress: s.press ? 'scale(.82)' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

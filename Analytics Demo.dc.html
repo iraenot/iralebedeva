@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:rgb(31,41,37)}a:hover{color:rgb(40,118,93)}</style>
+</helmet>
+<div ref="{{ wrapRef }}" style="position:relative;width:100%;aspect-ratio:1440/870;overflow:hidden;background:rgb(243,245,247);user-select:none">
+  <div style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:scale({{ scale }});font-family:'Satoshi',system-ui,sans-serif;font-weight:500;color:rgb(31,41,37);overflow:hidden">
+
+    <div style="position:absolute;left:88px;top:0;width:1352px;transition:transform 1.6s cubic-bezier(.65,0,.35,1);transform:{{ pageTf }}">
+      <div style="box-sizing:border-box;padding:32px 40px;display:flex;flex-direction:column;gap:30px">
+        <div style="height:48px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:40px;line-height:48px">Analytics</span>
+          <div style="height:48px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;white-space:nowrap">Quick access<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M10.5 1.5v13M7 6L5 8l2 2"></path></svg></div>
+        </div>
+        <div style="height:44px;display:flex;justify-content:space-between;align-items:center">
+          <div style="width:220px;height:44px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px;color:rgb(107,112,110)">Project: Bloom &amp; Co.<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg></div>
+          <div style="display:flex;gap:16px">
+            <div style="width:178px;height:44px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px"><span style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 20 20" style="width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 10a6.8 6.8 0 1 0 2-4.8M3 3v3.4h3.4M10 6.5V10l2.5 1.6"></path></svg>Last 30 days</span><svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg></div>
+            <div style="width:247px;height:44px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px"><span style="display:flex;align-items:center;gap:10px"><svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"></path></svg>01 Nov — 30 Nov 2026</span><svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg></div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:24px">
+          <div style="height:31px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:26px;line-height:31px">Website performance</span><span style="display:flex;gap:8px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><span>Compared to</span><span>02 Oct — 31 Oct 2026</span></span></div>
+          <div style="display:flex;flex-direction:column;gap:24px">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+              <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4"><div style="height:158px;box-sizing:border-box;padding:20px;border-radius:16px;background:#fff;display:flex;flex-direction:column;justify-content:space-between">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:21px">{{ k.label }}</span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em">{{ k.value }}</span></div>
+                  <div style="width:56px;height:56px;margin-top:30px;border-radius:8px;background:rgb(243,245,247);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" style="width:22px;height:22px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="{{ k.icon }}"></path></svg></div>
+                </div>
+                <span style="display:flex;align-items:center;gap:6px;font-size:12px;line-height:18px;color:rgb(107,112,110)"><svg viewBox="0 0 10 10" style="width:9px;height:9px;transform:{{ k.rot }}" fill="none" stroke="rgb(40,118,93)" stroke-width="1.5" stroke-linecap="round"><path d="M2 8l6-6M3.5 2H8v4.5"></path></svg>{{ k.delta }}</span>
+              </div></sc-for>
+            </div>
+
+            <div style="height:530px;box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:32px">
+              <div style="height:57px;display:flex;justify-content:space-between;align-items:center">
+                <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Traffic over time</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Daily website traffic compared to the previous period</span></div>
+                <div style="display:flex;align-items:center;gap:24px">
+                  <span style="display:flex;align-items:center;gap:12px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><span style="width:20px;height:20px;border-radius:2px;background:rgb(40,118,93);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 10 8" style="width:10px;height:8px" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4l3 3 5-6"></path></svg></span>Compare periods</span>
+                  <div style="width:122px;height:43px;box-sizing:border-box;padding:10px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px">Sessions<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg></div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <div style="position:relative;align-self:stretch;height:326px;display:flex;flex-direction:column;gap:40px">
+                  <sc-for list="{{ yTicks }}" as="t" hint-placeholder-count="6"><div style="height:21px;display:flex;align-items:center;gap:16px"><span style="width:42px;text-align:right;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ t }}</span><span style="flex:1;border-top:1px dashed rgb(229,229,229)"></span></div></sc-for>
+                  <svg viewBox="0 0 1170 287.028" style="position:absolute;left:54px;top:28px;width:1170px;height:287.028px;overflow:visible">
+                    <defs><linearGradient id="anFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgb(36,116,92)" stop-opacity=".18"></stop><stop offset="1" stop-color="rgb(36,116,92)" stop-opacity="0"></stop></linearGradient></defs>
+                    <path d="{{ areaD }}" fill="url(#anFill)"></path>
+                    <path d="{{ prevD }}" fill="none" stroke="rgb(146,152,150)" stroke-width="2" stroke-dasharray="6 5" stroke-linejoin="round"></path>
+                    <path d="{{ curD }}" fill="none" stroke="rgb(40,118,93)" stroke-width="2" stroke-linejoin="round"></path>
+                  </svg>
+                  <div style="position:absolute;left:54px;top:28px;width:1170px;height:287px;pointer-events:none;transition:opacity .3s;opacity:{{ hovOp }}">
+                    <div style="position:absolute;left:0;top:-18px;height:306px;border-left:1px dashed rgb(146,152,150);transition:transform .18s ease-out;transform:{{ xhTf }}"></div>
+                    <div style="position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid rgb(146,152,150);transition:transform .18s ease-out;transform:{{ prevTf }}"></div>
+                    <div style="position:absolute;left:-6px;top:-6px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;background:#fff;border:2px solid rgb(40,118,93);transition:transform .18s ease-out;transform:{{ curTfM }}"></div>
+                    <div style="position:absolute;left:0;top:0;width:186px;box-sizing:border-box;padding:12px 14px;border-radius:8px;background:rgb(31,41,37);box-shadow:0 8px 20px rgba(31,41,37,.18);color:#fff;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px;white-space:nowrap;transition:transform .22s ease-out;transform:{{ tipTf }}">
+                      <span style="font-size:14px;line-height:20px;font-weight:700">{{ tipDate }}</span>
+                      <span>Sessions: {{ tipCur }}</span>
+                      <span style="color:rgba(255,255,255,.75)">Previous period: {{ tipPrev }}</span>
+                      <span style="color:rgba(255,255,255,.75)">Change: <span style="color:{{ tipChgC }}">{{ tipChg }}</span></span>
+                    </div>
+                  </div>
+                </div>
+                <div style="align-self:stretch;height:26px;box-sizing:border-box;padding:6px 54px;display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:rgb(107,112,110)"><span>01 Nov</span><span>05 Nov</span><span>10 Nov</span><span>15 Nov</span><span>20 Nov</span><span>25 Nov</span><span>30 Nov</span></div>
+                <div style="box-sizing:border-box;padding:20px 0 0;display:flex;gap:16px;font-size:12px;line-height:18px;color:rgb(107,112,110)"><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;border-top:2px solid rgb(40,118,93)"></span>01 Nov — 30 Nov 2026</span><span style="display:flex;align-items:center;gap:8px"><span style="width:16px;border-top:2px dashed rgb(146,152,150)"></span>02 Oct — 31 Oct 2026</span></div>
+              </div>
+            </div>
+
+            <div style="height:367px;display:flex;gap:16px">
+              <div style="flex:1;min-width:0;box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:32px">
+                <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Device breakdown</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Distribution of sessions by device</span></div>
+                <div style="height:230px;display:flex;gap:32px;align-items:center">
+                  <div style="position:relative;flex:none;width:230px;height:230px">
+                    <svg viewBox="0 0 230 230" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="115" cy="115" r="103" fill="none" stroke="rgb(36,116,92)" stroke-width="24" stroke-dasharray="452.2 647.2" stroke-dashoffset="-3" style="transition:stroke-dasharray .9s cubic-bezier(.45,0,.25,1) .7s;stroke-dasharray:{{ g0 }}"></circle><circle cx="115" cy="115" r="103" fill="none" stroke="rgb(147,128,181)" stroke-width="24" stroke-dasharray="149.3 647.2" stroke-dashoffset="-462.2" style="transition:stroke-dasharray .6s cubic-bezier(.45,0,.25,1) 1.55s;stroke-dasharray:{{ g1 }}"></circle><circle cx="115" cy="115" r="103" fill="none" stroke="rgb(201,209,205)" stroke-width="24" stroke-dasharray="25.4 647.2" stroke-dashoffset="-618.5" style="transition:stroke-dasharray .4s cubic-bezier(.45,0,.25,1) 2.1s;stroke-dasharray:{{ g2 }}"></circle></svg>
+                    <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px"><span style="font-size:32px;line-height:40px;letter-spacing:-.02em">105,320</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Total sessions</span></div>
+                  </div>
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+                    <div style="height:49px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:2px;background:rgb(40,118,93)"></span>Mobile</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">74,777 sessions</span></div><span style="font-size:16px;line-height:24px">71%</span></div>
+                    <div style="height:1px;background:rgb(229,229,229)"></div>
+                    <div style="height:49px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:2px;background:rgb(147,128,181)"></span>Desktop</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">25,277 sessions</span></div><span style="font-size:16px;line-height:24px">24%</span></div>
+                    <div style="height:1px;background:rgb(229,229,229)"></div>
+                    <div style="height:49px;display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:10px;font-size:16px;line-height:24px"><span style="width:10px;height:10px;border-radius:2px;background:rgb(201,209,205)"></span>Tablet</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">5,266 sessions</span></div><span style="font-size:16px;line-height:24px">5%</span></div>
+                  </div>
+                </div>
+              </div>
+              <div style="flex:1;min-width:0;box-sizing:border-box;padding:24px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:24px">
+                <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Traffic sources</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Distribution of sessions by channel</span></div>
+                <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between">
+                  <div style="display:flex;justify-content:space-between;font-size:14px;line-height:21px;color:rgb(107,112,110)"><span>Channel</span><span style="display:flex;gap:12px"><span>Sessions</span><span>Share</span></span></div>
+                  <div style="display:flex;flex-direction:column;gap:24px">
+                    <sc-for list="{{ sources }}" as="s" hint-placeholder-count="5"><div style="height:21px;display:flex;align-items:center;gap:16px;font-size:14px;line-height:21px"><span style="width:100px;font-size:14px">{{ s.name }}</span><span style="flex:1;height:8px;border-radius:4px;background:rgb(232,235,236);overflow:hidden"><span style="display:block;height:100%;border-radius:4px;background:rgb(40,118,93);transition:width .9s cubic-bezier(.45,0,.25,1) {{ s.d }};width:{{ s.w }}"></span></span><span style="width:52px">{{ s.n }}</span><span style="width:34px">{{ s.p }}</span></div></sc-for>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside style="position:absolute;left:0;top:0;width:88px;height:870px;box-sizing:border-box;padding:24px 20px;background:rgb(31,41,37);display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;flex-direction:column;gap:40px">
+        <div style="height:38px;padding-left:5px;display:flex;align-items:center"><svg viewBox="0 0 38 38" style="width:38px;height:38px"><path d="M34.494 30C36.702 26.896 38 23.099 38 19 38 8.507 29.493 0 19 0v8c6.075 0 11 4.925 11 11 0 3.862-1.99 7.258-5 9.221V30h9.494z" fill="rgb(205,240,113)"></path><path d="M3.506 8C1.298 11.104 0 14.901 0 19c0 10.493 8.507 19 19 19v-8C12.925 30 8 25.075 8 19c0-3.862 1.99-7.258 5-9.221V8H3.506z" fill="#fff"></path></svg></div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="height:48px;padding-left:12px;border-radius:8px;display:flex;align-items:center;color:rgb(144,156,147)"><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg></div>
+          <div style="height:48px;padding-left:12px;border-radius:8px;background:rgb(205,240,113);display:flex;align-items:center;color:rgb(31,41,37)"><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg></div>
+          <div style="height:48px;padding-left:12px;border-radius:8px;display:flex;align-items:center;color:rgb(144,156,147)"><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2"></path></svg></div>
+          <div style="height:48px;padding-left:12px;border-radius:8px;display:flex;align-items:center;color:rgb(144,156,147)"><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.730.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="height:32px;padding-left:14px;display:flex;align-items:center;color:rgb(144,156,147)"><svg viewBox="0 0 20 20" style="width:20px;height:20px" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><path d="M12.5 2.5v15M6.8 7.7L9 10l-2.2 2.3"></path></svg></div>
+        <div style="height:1px;background:rgba(255,255,255,.1)"></div>
+        <div style="width:48px;height:48px;border-radius:50%;background:rgb(63,76,66);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgb(205,240,113)">IL</div>
+      </div>
+    </aside>
+
+    <div style="position:absolute;left:0;top:0;z-index:10;pointer-events:none;transition:transform {{ curDur }} cubic-bezier(.45,0,.2,1),opacity .3s;transform:{{ curTf }};opacity:{{ curOp }}">
+      <svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:580}}">
+const CUR_Y = [114.786,96.705,108.801,66.465,54.369,126.882,132.93,84.609,60.417,72.513,42.273,48.321,114.786,120.897,66.465,48.321,24.129,42.273,18.081,96.705,108.801,42.273,24.129,36.225,5.985,18.081,90.657,96.705,0,12.096];
+const CUR = CUR_Y.map(y => Math.round((287.028 - y) / 0.061));
+const PREV = [2950,3560,2670,3005,3665,2310,1705,2980,3895,3295,3750,4265,2885,2190,3270,3775,3535,3270,4325,3150,2610,4085,4665,3750,3965,4255,2860,2285,4325,4625];
+const DX = 1170 / 29, H = 287.028;
+const px = i => i * DX, py = v => H - v * 0.061;
+const line = arr => arr.map((v, i) => (i ? 'L' : 'M') + px(i).toFixed(2) + ' ' + py(v).toFixed(2)).join(' ');
+const fmt = n => n.toLocaleString('en-US');
+const PLOT_X = 88 + 40 + 24 + 54, PLOT_Y = 32 + 48 + 30 + 44 + 30 + 31 + 24 + 158 + 24 + 24 + 57 + 32 + 28;
+const HOVER_SCROLL = 150, MAX_SCROLL = 503;
+const KPIS = [
+  ['Active users', '82,450', '+8.2%', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c.6-3.8 3.4-6 7-6s6.4 2.2 7 6M16 3.3a4 4 0 0 1 0 7.4M18.5 15.2c1.8.9 3 2.8 3.5 5.8', 0],
+  ['Page views', '214,680', '+11.0%', 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 0],
+  ['Sessions', '105,320', '+6.5%', 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4l2 1.5M10 2h4', 0],
+  ['Bounce rate', '39.8%', '−2.4 pp', 'M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M3 12h12M11 8l4 4-4 4', 1],
+];
+const SOURCES = [['Organic search','44,234','42%'],['Direct','27,383','26%'],['Paid search','17,904','17%'],['Social','10,532','10%'],['Referral','5,267','5%']];
+class Component extends DCLogic {
+  state = { scale: 1, scroll: 0, cx: 1100, cy: 760, cv: 0, dur: '.8s', hov: false, idx: 0 };
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 1440 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && this._wake) { this._wake(); this._wake = null; } }, { threshold: .25 });
+    this.wrap && this.io.observe(this.wrap);
+    this.loop();
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  wait = ms => new Promise(r => setTimeout(r, ms));
+  sy(y) { return y - this.state.scroll; }
+  glide(x1, y1, ms) {
+    const x0 = this.state.cx, y0 = this.state.cy, t0 = performance.now();
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    this.setState({ dur: '0s' });
+    return new Promise(res => {
+      const step = now => {
+        if (!this.alive) return res();
+        const t = Math.min(1, (now - t0) / ms), e = ease(t);
+        const cx = x0 + (x1 - x0) * e, cy = y0 + (y1 - y0) * e + Math.sin(t * Math.PI) * 6;
+        const inPlot = cx >= PLOT_X - 8 && cx <= PLOT_X + 1170 + 8 && cy >= this.sy(PLOT_Y - 18) && cy <= this.sy(PLOT_Y + H);
+        const idx = Math.max(0, Math.min(29, Math.round((cx - PLOT_X) / DX)));
+        this.setState({ cx, cy, hov: inPlot, idx: inPlot ? idx : this.state.idx });
+        t < 1 ? requestAnimationFrame(step) : res();
+      };
+      requestAnimationFrame(step);
+    });
+  }
+  async loop() {
+    while (this.alive) {
+      if (!this.vis) await new Promise(r => { this._wake = r; });
+      if (!this.alive) return;
+      this.setState({ scroll: 0, cx: 1100, cy: 760, cv: 0, dur: '0s', hov: false, idx: 0 });
+      await this.wait(600);
+      this.setState({ scroll: HOVER_SCROLL }); await this.wait(1200);
+      this.setState({ cv: 1 });
+      const y = this.sy(PLOT_Y + 130);
+      await this.glide(PLOT_X + px(8), y + 10, 800); await this.wait(700);
+      await this.glide(PLOT_X + px(22), y - 10, 800); await this.wait(700);
+      await this.glide(PLOT_X + 1170 + 60, this.sy(PLOT_Y + H + 110), 600);
+      await this.wait(300);
+      this.setState({ cv: 0 }); await this.wait(400);
+      this.setState({ scroll: MAX_SCROLL }); await this.wait(3400);
+      this.setState({ scroll: 0 }); await this.wait(2200);
+    }
+  }
+  renderVals() {
+    const s = this.state, i = s.idx, c = CUR[i], p = PREV[i], grow = this._grown = this._grown || s.scroll >= MAX_SCROLL - 40;
+    const x = px(i), yc = py(c), yp = py(p);
+    const chg = (c - p) / p * 100;
+    const flip = x > 900, tx = flip ? x - 186 - 16 : x + 16, ty = Math.max(-20, Math.min(170, Math.min(yc, yp) - 50));
+    return {
+      wrapRef: this.wrapRef, scale: s.scale,
+      pageTf: 'translateY(' + (-s.scroll) + 'px)',
+      kpis: KPIS.map(([label, value, delta, icon, down]) => ({ label, value, delta, icon, rot: down ? 'rotate(90deg)' : 'none' })),
+      yTicks: ['5,000', '4,000', '3,000', '2,000', '1,000', '0'],
+      curD: line(CUR), prevD: line(PREV), areaD: line(CUR) + ' L1170 ' + H + ' L0 ' + H + ' Z',
+      hovOp: s.hov ? 1 : 0,
+      xhTf: 'translateX(' + x + 'px)',
+      curTfM: 'translate(' + x + 'px,' + yc + 'px)', prevTf: 'translate(' + x + 'px,' + yp + 'px)',
+      tipTf: 'translate(' + tx + 'px,' + ty + 'px)',
+      tipDate: String(i + 1).padStart(2, '0') + ' Nov 2026', tipCur: fmt(c), tipPrev: fmt(p),
+      tipChg: (chg >= 0 ? '+' : '−') + Math.abs(chg).toFixed(1) + '%', tipChgC: chg >= 0 ? 'rgb(205,240,113)' : 'rgb(255,176,166)',
+      sources: SOURCES.map(([name, n, pct], k) => ({ name, n, p: pct, w: grow ? pct : '0%', d: (.8 + k * .15) + 's' })), g0: grow ? '452.2 647.2' : '0 647.2', g1: grow ? '149.3 647.2' : '0 647.2', g2: grow ? '25.4 647.2' : '0 647.2',
+      curTf: 'translate(' + s.cx + 'px,' + s.cy + 'px)', curOp: s.cv, curDur: s.dur,
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:rgb(31,41,37)}a:hover{color:rgb(40,118,93)}</style>
+</helmet>
+<div ref="{{ wrapRef }}" style="position:relative;width:100%;aspect-ratio:1440/870;overflow:hidden;background:rgb(243,245,247);user-select:none">
+  <div ref="{{ stageRef }}" style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:scale({{ scale }});font-family:'Satoshi',system-ui,sans-serif;font-weight:500;color:rgb(31,41,37);display:flex;overflow:hidden">
+
+    <aside style="flex:none;width:{{ sideW }};height:870px;box-sizing:border-box;padding:24px 20px;background:rgb(31,41,37);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:width .45s cubic-bezier(.65,0,.35,1)">
+      <div style="display:flex;flex-direction:column;gap:40px">
+        <div style="height:38px;display:flex;align-items:center;gap:16px;padding-left:{{ logoPad }};transition:padding .45s cubic-bezier(.65,0,.35,1)">
+          <svg viewBox="0 0 38 38" style="flex:none;width:38px;height:38px"><path d="M34.494 30C36.702 26.896 38 23.099 38 19 38 8.507 29.493 0 19 0v8c6.075 0 11 4.925 11 11 0 3.862-1.99 7.258-5 9.221V30h9.494z" fill="rgb(205,240,113)"></path><path d="M3.506 8C1.298 11.104 0 14.901 0 19c0 10.493 8.507 19 19 19v-8C12.925 30 8 25.075 8 19c0-3.862 1.99-7.258 5-9.221V8H3.506z" fill="#fff"></path></svg>
+          <span style="font-size:16px;line-height:24px;color:#fff;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">CRO Workspace</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;background:rgb(205,240,113);display:flex;align-items:center;gap:16px;color:rgb(31,41,37)">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"></rect></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">Projects</span>
+          </div>
+          <div data-t="nav1" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ nav1.bg }};color:{{ nav1.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 20v-7M12 20V4M19 20v-11"></path></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">Analytics</span>
+          </div>
+          <div data-t="nav2" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ nav2.bg }};color:{{ nav2.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14.8c1.9.8 3.1 2.6 3.5 5.2"></path></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">Users</span>
+          </div>
+          <div data-t="nav3" style="height:48px;box-sizing:border-box;padding-left:12px;border-radius:8px;display:flex;align-items:center;gap:16px;transition:background .2s,color .2s;background:{{ nav3.bg }};color:{{ nav3.fg }}">
+            <svg viewBox="0 0 24 24" style="flex:none;width:24px;height:24px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span style="font-size:16px;line-height:24px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">Settings</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div data-t="toggle" style="height:32px;box-sizing:border-box;padding-left:{{ togPad }};border-radius:8px;display:flex;align-items:center;gap:12px;transition:padding .45s cubic-bezier(.65,0,.35,1),color .2s;color:{{ togFg }}">
+          <svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px;transition:transform .45s;transform:{{ togRot }}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="15" height="15" rx="2.5"></rect><path d="M12.5 2.5v15M6.8 7.7L9 10l-2.2 2.3"></path></svg>
+          <span style="font-size:14px;line-height:21px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s">Collapse sidebar</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,.1)"></div>
+        <div style="height:48px;display:flex;align-items:center;gap:16px">
+          <div style="flex:none;width:48px;height:48px;border-radius:50%;background:rgb(63,76,66);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgb(205,240,113)">IL</div>
+          <div style="display:flex;flex-direction:column;gap:2px;white-space:nowrap;opacity:{{ labOp }};transition:opacity .3s"><span style="font-size:16px;line-height:24px;color:#fff">CRO Manager</span><span style="font-size:14px;line-height:21px;color:rgb(144,156,147)">My account</span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main style="position:relative;flex:1;min-width:0;height:870px;box-sizing:border-box;padding:32px 40px;display:flex;flex-direction:column;gap:30px;overflow:hidden">
+      <div style="height:48px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:40px;line-height:48px">Projects</span>
+        <div style="display:flex;gap:16px;align-items:center">
+          <div data-t="new" style="height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ newBg }}"><svg viewBox="0 0 10 10" style="width:10px;height:10px"><path d="M5 .8v8.4M.8 5h8.4" stroke="rgb(31,41,37)" stroke-width="1.6" stroke-linecap="round"></path></svg>New Project</div>
+          <div data-t="qa" style="height:48px;box-sizing:border-box;padding:10px 16px;border-radius:8px;display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ qaBg }}">Quick access<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="1.5" width="13" height="13" rx="2"></rect><path d="M10.5 1.5v13M7 6L5 8l2 2"></path></svg></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="height:31px;display:flex;align-items:center;gap:12px"><span style="font-size:26px;line-height:31px">Favorite projects</span><span style="width:28px;height:28px;border-radius:4px;background:rgba(31,41,37,.05);display:flex;align-items:center;justify-content:center;font-size:14px;color:rgb(115,115,115)">{{ favCount }}</span></div>
+        <div style="display:flex;gap:16px">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="4"><div style="min-width:0;overflow:hidden;border-radius:16px;transition:flex .55s cubic-bezier(.65,0,.35,1) .15s,margin .55s cubic-bezier(.65,0,.35,1) .15s,opacity .25s;flex:{{ c.flex }};margin-left:{{ c.ml }};opacity:{{ c.op }}"><div data-t="{{ c.key }}" style="min-width:0;height:261px;box-sizing:border-box;padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:16px;transition:background .2s,box-shadow .2s;background:{{ c.bg }};box-shadow:{{ c.sh }}">
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="height:28px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:20px;line-height:28px;color:rgb(45,45,45);white-space:nowrap">{{ c.name }}</span><svg data-t="{{ c.starKey }}" viewBox="0 0 24 24" style="flex:none;width:16px;height:16px;overflow:visible;transition:transform .15s;transform:{{ c.starTf }}"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ c.starFill }}" stroke="{{ c.starStroke }}" stroke-width="1.2" stroke-linejoin="round" style="transition:fill .2s,stroke .2s"></path></svg></div>
+              <span style="align-self:flex-start;height:24px;box-sizing:border-box;padding:2px 10px;border-radius:21px;background:rgb(229,239,234);font-size:14px;line-height:20px;color:rgb(40,118,93)">Active</span>
+            </div>
+            <div style="display:flex;gap:24px">
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:20px;color:rgb(107,112,110)">Win rate</span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em;color:rgb(45,45,45)">{{ c.rate }}</span><div style="height:4px;border-radius:4px;background:rgb(232,235,236);overflow:hidden"><div style="height:100%;border-radius:4px;background:rgb(31,41,37);width:{{ c.rate }}"></div></div></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;line-height:20px;color:rgb(107,112,110)">Experiments</span><span style="font-size:32px;line-height:40px;letter-spacing:-.02em;color:rgb(45,45,45)">{{ c.exp }}</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:1px;background:rgb(229,229,229)"></div>
+              <div style="display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap"><svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"></path></svg>{{ c.date }}</div>
+            </div>
+          </div></div></sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <span style="font-size:26px;line-height:31px">Project directory</span>
+        <div style="height:49px;display:flex;justify-content:space-between;align-items:stretch;gap:16px">
+          <div style="width:268px;box-sizing:border-box;padding:4px;border-radius:8px;background:rgb(232,235,236);display:flex">
+            <div style="width:130px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;display:flex;justify-content:space-between;font-size:14px;line-height:21px"><span>My projects</span><span style="color:rgb(115,115,115)">6</span></div>
+            <div style="width:130px;box-sizing:border-box;padding:10px 16px;display:flex;justify-content:space-between;font-size:14px;line-height:21px"><span style="opacity:.8">All projects</span><span style="color:rgb(115,115,115)">23</span></div>
+          </div>
+          <div style="display:flex;gap:16px">
+            <div style="width:280px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:16px;font-size:16px;line-height:24px;color:rgb(107,112,110);white-space:nowrap"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>Search projects...</div>
+            <div style="width:160px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;justify-content:space-between;font-size:16px;line-height:24px;white-space:nowrap">All statuses<svg viewBox="0 0 10 5" style="width:10px;height:5px;overflow:visible"><path d="M0 0l5 5 5-5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div>
+          </div>
+        </div>
+        <div style="border-radius:12px;box-shadow:inset 0 0 0 1px rgb(229,229,229);overflow:hidden;background:#fff">
+          <div style="height:49px;background:rgb(248,249,250);border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center;font-size:14px;line-height:20px;color:rgb(107,112,110);white-space:nowrap">
+            <div style="flex:1;min-width:0;padding:14px 24px;display:flex;align-items:center;gap:4px">Project<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(31,41,37)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13.5V2.5M5.5 5L8 2.5 10.5 5"></path></svg></div>
+            <div style="width:200px;box-sizing:border-box;padding:14px 24px">Status</div>
+            <div style="width:160px;box-sizing:border-box;padding:14px 24px;display:flex;align-items:center;gap:6px">Win rate<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+            <div style="width:160px;box-sizing:border-box;padding:14px 24px;display:flex;align-items:center;gap:6px">Experiments<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+            <div style="flex:1;min-width:0;padding:14px 24px;display:flex;align-items:center;gap:6px">Timeline<svg viewBox="0 0 16 16" style="width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2.5v11M3 11.5l2 2 2-2M11 13.5v-11M9 4.5l2-2 2 2"></path></svg></div>
+          </div>
+          <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5"><div data-t="{{ r.key }}" style="height:57px;box-sizing:border-box;border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center;white-space:nowrap;transition:background .2s;background:{{ r.bg }}">
+            <div style="flex:1;min-width:0;padding:16px 24px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px"><svg data-t="{{ r.starKey }}" viewBox="0 0 24 24" style="flex:none;width:16px;height:16px;overflow:visible;transition:transform .15s;transform:{{ r.starTf }}"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ r.starFill }}" stroke="{{ r.starStroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg>{{ r.name }}</div>
+            <div style="width:200px;box-sizing:border-box;padding:16px 24px;display:flex"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:{{ r.sBg }};color:{{ r.sFg }}">{{ r.status }}</span></div>
+            <div style="width:160px;box-sizing:border-box;padding:16px 24px;opacity:.8;font-size:14px;line-height:20px;letter-spacing:-.02em">{{ r.rate }}</div>
+            <div style="width:160px;box-sizing:border-box;padding:16px 24px;opacity:.8;font-size:14px;line-height:20px;letter-spacing:-.02em">{{ r.exp }}</div>
+            <div style="flex:1;min-width:0;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ r.date }}<svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div>
+          </div></sc-for>
+        </div>
+      </div>
+      <div style="position:absolute;inset:0;background:rgba(0,0,0,.08);pointer-events:none;transition:opacity .35s;opacity:{{ dimOp }}"></div>
+    </main>
+
+    <div style="position:absolute;right:0;top:0;width:430px;height:870px;box-sizing:border-box;padding:24px 20px;background:#fff;border-left:1px solid rgb(229,229,229);box-shadow:-14px 0 26.4px rgba(8,10,48,.04);display:flex;flex-direction:column;gap:24px;overflow:hidden;transition:transform .5s cubic-bezier(.65,0,.35,1);transform:{{ panelTf }}">
+      <div style="height:32px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:24px;line-height:32px">Quick access</span><div data-t="close" style="width:32px;height:32px;margin-right:-4px;border-radius:6px;display:flex;align-items:center;justify-content:center;transition:background .2s;background:{{ closeBg }}"><svg viewBox="0 0 12 12" style="width:12px;height:12px"><path d="M0 0l12 12M12 0L0 12" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="position:relative;height:52px;box-sizing:border-box;padding:4px;border-radius:8px;background:rgb(243,245,247);display:flex">
+          <div style="position:absolute;left:4px;top:4px;bottom:4px;width:calc(50% - 4px);border-radius:8px;background:#fff;transition:transform .35s cubic-bezier(.65,0,.35,1);transform:{{ tabTf }}"></div>
+          <div data-t="tabP" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;transition:opacity .2s;opacity:{{ tabPOp }}">Projects</div>
+          <div data-t="tabR" style="position:relative;flex:1;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:24px;transition:opacity .2s;opacity:{{ tabROp }}">Recently viewed</div>
+        </div>
+        <div style="height:46px;box-sizing:border-box;padding:10px 16px;border-radius:8px;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;color:rgb(107,112,110)"><svg viewBox="0 0 20 20" style="flex:none;width:20px;height:20px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>{{ searchPh }}</div>
+      </div>
+      <div style="position:relative;flex:1;min-height:0;display:flex;gap:8px">
+        <div style="position:relative;flex:1;min-width:0">
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;transition:opacity .3s;opacity:{{ listPOp }}">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;justify-content:space-between;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">My projects</span><span style="font-size:12px;line-height:18px;color:rgb(115,115,115)">6</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ qMine }}" as="q" hint-placeholder-count="6"><div data-t="{{ q.key }}" style="height:56px;box-sizing:border-box;padding:16px;border-radius:6px;display:flex;align-items:center;gap:12px;transition:background .2s;background:{{ q.bg }}"><svg viewBox="0 0 24 24" style="flex:none;width:16px;height:16px"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="{{ q.starFill }}" stroke="{{ q.starStroke }}" stroke-width="1.2" stroke-linejoin="round"></path></svg><span style="flex:1;min-width:0;font-size:16px;line-height:24px;white-space:nowrap">{{ q.name }}</span><div style="width:124px;display:flex;justify-content:space-between;align-items:center"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:{{ q.sBg }};color:{{ q.sFg }}">{{ q.status }}</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div></div></sc-for>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;justify-content:space-between;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">Other projects</span><span style="font-size:12px;line-height:18px;color:rgb(115,115,115)">17</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ qOther }}" as="q" hint-placeholder-count="5"><div style="height:56px;box-sizing:border-box;padding:16px;display:flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" style="flex:none;width:16px;height:16px"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95z" fill="none" stroke="rgb(144,156,147)" stroke-width="1.2" stroke-linejoin="round"></path></svg><span style="flex:1;min-width:0;font-size:16px;line-height:24px;white-space:nowrap">{{ q }}</span><div style="width:124px;display:flex;justify-content:space-between;align-items:center"><span style="height:20px;box-sizing:border-box;padding:2px 8px;border-radius:21px;font-size:12px;line-height:16px;background:rgb(229,239,234);color:rgb(40,118,93)">Active</span><svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></div></div></sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;transition:opacity .3s;opacity:{{ listROp }}">
+            <sc-for list="{{ recent }}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:10px">
+              <div style="height:40px;box-sizing:border-box;padding:8px 16px;border-radius:6px;background:rgb(243,245,247);display:flex;align-items:center"><span style="opacity:.8;font-size:16px;line-height:24px">{{ g.label }}</span></div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ g.items }}" as="e" hint-placeholder-count="2"><div data-t="{{ e.key }}" style="box-sizing:border-box;padding:12px 16px;border-radius:6px;display:flex;align-items:center;gap:16px;transition:background .2s;background:{{ e.bg }}">
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                    <div style="height:20px;display:flex;align-items:center;gap:10px"><span style="width:12px;height:12px;border-radius:3px;background:{{ e.c }}"></span><span style="display:flex;align-items:center;gap:6px;font-size:14px;line-height:20px;color:rgb(107,112,110);white-space:nowrap">{{ e.id }}<span style="width:3px;height:3px;border-radius:50%;background:rgb(107,112,110)"></span>{{ e.proj }}</span></div>
+                    <span style="font-size:16px;line-height:24px;text-wrap:pretty">{{ e.title }}</span>
+                  </div>
+                  <svg viewBox="0 0 5 10" style="flex:none;width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg>
+                </div></sc-for>
+              </div>
+            </div></sc-for>
+          </div>
+        </div>
+        <div style="flex:none;width:5px;height:264px;border-radius:100px;background:rgb(232,235,236)"></div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;top:0;z-index:10;pointer-events:none;transition:transform .7s cubic-bezier(.45,0,.2,1),opacity .3s;transform:{{ curTf }};opacity:{{ curOp }}">
+      <svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transition:transform .12s;transform:{{ curPress }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:580}}">
+const CARDS = [['Bloom & Co.','64%','128','08 Mar 2022 — Present'],['Evergreen','42%','98','12 Jan 2021 — Present'],['Northstar','58%','76','20 Sep 2023 — Present'],['Visionwork','51%','112','10 Feb 2022 — Present']];
+const ROWS = [['Bloom & Co.',1,'Active','64%','128','08 Mar 2022 — Present'],['Evergreen',1,'Active','42%','98','12 Jan 2021 — Present'],['Forma Studio',0,'Paused','36%','24','15 Jun 2024 — Present'],['Northstar',1,'Active','58%','76','20 Sep 2023 — Present'],['Visionwork',1,'Active','51%','112','10 Feb 2022 — Present']];
+const MINE = [['Bloom & Co.',1,'Active'],['Evergreen',1,'Active'],['Northstar',1,'Active'],['Visionwork',1,'Active'],['Forma Studio',0,'Paused'],['The Good Collective',0,'Completed']];
+const OTHER = ['Atlas Studio','Brightline','Meridian','Oak & Stone','Orbit'];
+const LG = 'rgb(84,185,138)', DG = 'rgb(40,118,93)', DK = 'rgb(48,59,64)';
+const RECENT = [['Today',[['BC-128','Bloom & Co.','Homepage hero messaging optimization',LG],['EVG-098','Evergreen','Adding customer reviews above the fold',DG],['NS-076','Northstar','Reducing friction in the checkout process by simplifying form fields',LG]]],['Yesterday',[['VW-112','Visionwork','Simplified mobile navigation structure',DK],['BC-127','Bloom & Co.','Adding sticky collection page filtering',LG]]],['Last 7 days',[['FS-024','Forma Studio','Improving product page primary CTA visibility',DG]]]];
+const pill = s => s === 'Active' ? ['rgb(229,239,234)', 'rgb(40,118,93)'] : ['rgb(240,240,240)', 'rgb(107,112,110)'];
+const star = f => f ? ['rgb(31,41,37)', 'rgb(31,41,37)'] : ['none', 'rgb(144,156,147)'];
+class Component extends DCLogic {
+  state = { scale: 1, side: false, qa: false, tab: 'p', unfav: false, gone: false, hover: null, cx: 900, cy: 700, cv: 0, press: false };
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  stageRef = el => { this.stage = el; };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 1440 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && this._wake) { this._wake(); this._wake = null; } }, { threshold: .25 });
+    this.wrap && this.io.observe(this.wrap);
+    this.loop();
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  wait = ms => new Promise(r => setTimeout(r, ms));
+  pos(t) {
+    const el = this.stage && this.stage.querySelector('[data-t="' + t + '"]');
+    if (!el) return [700, 500];
+    const s = this.stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = this.state.scale || 1;
+    return [((r.left + r.width / 2) - s.left) / k - 2, ((r.top + r.height / 2) - s.top) / k - 2];
+  }
+  async moveTo(t, ms = 750, dx = 0) {
+    const [x, y] = this.pos(t);
+    this.setState({ cx: x + dx, cy: y, cv: 1, hover: null });
+    await this.wait(ms);
+    this.setState({ hover: t });
+  }
+  async click() { this.setState({ press: true }); await this.wait(130); this.setState({ press: false }); await this.wait(90); }
+  async loop() {
+    while (this.alive) {
+      if (!this.vis) await new Promise(r => { this._wake = r; });
+      if (!this.alive) return;
+      this.setState({ side: false, qa: false, tab: 'p', unfav: false, gone: false, hover: null, cx: 900, cy: 700, cv: 0 });
+      await this.wait(900);
+      await this.moveTo('star1', 900); await this.wait(600); await this.click(); this.setState({ unfav: true }); await this.wait(450);
+      this.setState({ gone: true, hover: null }); await this.wait(1100);
+      await this.moveTo('toggle', 950); await this.wait(250); await this.click(); this.setState({ side: true }); await this.wait(1300);
+      await this.moveTo('toggle', 600, -40); await this.wait(250); await this.click(); this.setState({ side: false, hover: null }); await this.wait(900);
+      await this.moveTo('qa', 1000); await this.wait(350); await this.click(); this.setState({ qa: true, hover: null }); await this.wait(900);
+      await this.moveTo('qp0', 750, -60); await this.wait(900);
+      await this.moveTo('tabR', 750); await this.wait(200); await this.click(); this.setState({ tab: 'r', hover: null }); await this.wait(900);
+      await this.moveTo('qr0', 700, -60); await this.wait(900);
+      await this.moveTo('close', 850); await this.wait(250); await this.click(); this.setState({ qa: false, hover: null }); await this.wait(800);
+      await this.moveTo('rstar1', 950); await this.wait(500); await this.click(); this.setState({ unfav: false, gone: false }); await this.wait(1400);
+      this.setState({ cv: 0 }); await this.wait(700);
+    }
+  }
+  renderVals() {
+    const s = this.state, h = s.hover;
+    const nav = k => ({ bg: h === k ? 'rgba(255,255,255,.07)' : 'transparent', fg: h === k ? '#fff' : 'rgb(144,156,147)' });
+    let qi = 0;
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, scale: s.scale,
+      sideW: s.side ? '230px' : '88px', labOp: s.side ? 1 : 0, logoPad: s.side ? '0px' : '5px', togPad: s.side ? '0px' : '14px',
+      togRot: s.side ? 'rotate(180deg)' : 'none', togFg: h === 'toggle' ? '#fff' : 'rgb(144,156,147)',
+      nav1: nav('nav1'), nav2: nav('nav2'), nav3: nav('nav3'),
+      newBg: h === 'new' ? 'rgb(188,228,92)' : 'rgb(205,240,113)', qaBg: h === 'qa' ? 'rgb(213,220,217)' : 'rgb(225,230,228)',
+      favCount: s.gone ? 3 : 4,
+      cards: CARDS.map(([name, rate, exp, date], i) => { const on = h === 'card' + i || h === 'star' + i, off = i === 1 && s.gone, uf = i === 1 && s.unfav; return { key: 'card' + i, starKey: 'star' + i, flex: off ? '0 0 0px' : '1 1 0px', ml: off ? '-16px' : '0px', op: off ? 0 : 1, starFill: uf ? 'none' : 'rgb(31,41,37)', starStroke: uf ? 'rgb(144,156,147)' : 'rgb(31,41,37)', starTf: h === 'star' + i ? 'scale(1.15)' : 'none', name, rate, exp, date, bg: on ? 'rgb(252,253,251)' : '#fff', sh: on ? 'inset 0 0 0 1px rgb(191,197,200)' : 'inset 0 0 0 1px transparent' }; }),
+      rows: ROWS.map(([name, fav, status, rate, exp, date], i) => { const [sBg, sFg] = pill(status), [starFill, starStroke] = star(fav && !(i === 1 && s.unfav)); return { key: 'row' + i, starKey: 'rstar' + i, starTf: h === 'rstar' + i ? 'scale(1.15)' : 'none', name, status, rate, exp, date, sBg, sFg, starFill, starStroke, bg: h === 'row' + i ? 'rgb(248,249,250)' : '#fff' }; }),
+      dimOp: s.qa ? 1 : 0, panelTf: s.qa ? 'none' : 'translateX(calc(100% + 30px))',
+      closeBg: h === 'close' ? 'rgb(243,245,247)' : 'transparent',
+      tabTf: s.tab === 'r' ? 'translateX(100%)' : 'none', tabPOp: s.tab === 'p' ? 1 : .8, tabROp: s.tab === 'r' ? 1 : .8,
+      searchPh: s.tab === 'r' ? 'Search experiments...' : 'Search projects...',
+      listPOp: s.tab === 'p' ? 1 : 0, listROp: s.tab === 'r' ? 1 : 0,
+      qMine: MINE.map(([name, fav, status], i) => { const [sBg, sFg] = pill(status), [starFill, starStroke] = star(fav && !(i === 1 && s.unfav)); return { key: 'qp' + i, name, status, sBg, sFg, starFill, starStroke, bg: h === 'qp' + i ? 'rgb(248,249,250)' : 'transparent' }; }),
+      qOther: OTHER,
+      recent: RECENT.map(([label, items]) => ({ label, items: items.map(([id, proj, title, c]) => { const key = 'qr' + (qi++); return { key, id, proj, title, c, bg: h === key ? 'rgb(248,249,250)' : 'transparent' }; }) })),
+      curTf: 'translate(' + s.cx + 'px,' + s.cy + 'px)', curOp: s.cv, curPress: s.press ? 'scale(.82)' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

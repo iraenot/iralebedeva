@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}a{color:rgb(31,41,37)}a:hover{color:rgb(40,118,93)}</style>
+</helmet>
+<div ref="{{ wrapRef }}" style="position:relative;width:100%;aspect-ratio:1440/870;overflow:hidden;background:rgb(243,245,247);user-select:none">
+  <div ref="{{ stageRef }}" style="position:absolute;left:0;top:0;width:1440px;height:870px;transform-origin:0 0;transform:scale({{ scale }});font-family:'Satoshi',system-ui,sans-serif;font-weight:500;color:rgb(31,41,37);overflow:hidden">
+    <img src="images/cro-report-overview.png" alt="" style="position:absolute;left:0;top:0;width:1440px;height:870px;object-fit:cover;object-position:top left">
+    <div data-t="export" style="position:absolute;left:1066px;top:65px;width:159px;height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ expBg }}"><svg viewBox="0 0 18 18" style="flex:none;width:18px;height:18px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.5 8L9 11.5 12.5 8M2.5 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1.5"></path></svg>Export report</div>
+
+    <div style="position:absolute;inset:0;background:rgba(0,0,0,.2);transition:opacity .35s;opacity:{{ dimOp }}"></div>
+    <div style="position:absolute;left:88px;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none">
+      <div style="position:relative;width:480px;box-sizing:border-box;padding:28px;border-radius:16px;background:#fff;display:flex;flex-direction:column;gap:24px;transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1);opacity:{{ modalOp }};transform:{{ modalTf }}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:20px;line-height:28px">Export report</span><span style="font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap">Choose the date range to include in your report.</span></div>
+          <svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px;margin-top:6px"><path d="M4 4l8 8M12 4l-8 8" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"></path></svg>
+        </div>
+        <div style="height:1px;background:rgb(229,229,229)"></div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <span style="font-size:16px;line-height:24px">Date range</span>
+          <div style="display:flex;flex-direction:column;gap:20px">
+            <div data-t="rFull" style="display:flex;gap:12px;align-items:flex-start">
+              <div style="flex:none;width:18px;height:18px;margin-top:1px;box-sizing:border-box;border-radius:100px;display:flex;align-items:center;justify-content:center;transition:box-shadow .2s;box-shadow:inset 0 0 0 1.5px {{ fullRing }}"><div style="width:10px;height:10px;border-radius:50%;background:rgb(40,118,93);transition:transform .2s;transform:{{ fullDot }}"></div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:21px;white-space:nowrap"><span>Full experiment period</span><span style="color:rgb(107,112,110)">26 Oct — 19 Nov 2026</span></div>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div data-t="rCustom" style="align-self:flex-start;display:flex;gap:12px;align-items:flex-start">
+                <div style="flex:none;width:18px;height:18px;margin-top:1px;box-sizing:border-box;border-radius:100px;display:flex;align-items:center;justify-content:center;transition:box-shadow .2s;box-shadow:inset 0 0 0 1.5px {{ custRing }}"><div style="width:10px;height:10px;border-radius:50%;background:rgb(40,118,93);transition:transform .2s;transform:{{ custDot }}"></div></div>
+                <span style="font-size:14px;line-height:21px;white-space:nowrap">Custom date range</span>
+              </div>
+              <div style="display:grid;transition:grid-template-rows .4s cubic-bezier(.65,0,.35,1),opacity .3s;grid-template-rows:{{ fieldsRows }};opacity:{{ fieldsOp }}">
+                <div style="min-height:0;overflow:hidden">
+                  <div style="padding-top:12px;display:flex;gap:12px">
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                      <span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">Start date</span>
+                      <div data-t="fStart" style="height:43px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;display:flex;justify-content:space-between;align-items:center;transition:box-shadow .2s;box-shadow:inset 0 0 0 1px {{ startBd }}"><span style="font-size:14px;line-height:21px;white-space:nowrap;color:{{ startFg }}">{{ startTxt }}</span><svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"></path></svg></div>
+                    </div>
+                    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+                      <span style="font-size:14px;line-height:21px;color:rgb(107,112,110)">End date</span>
+                      <div data-t="fEnd" style="height:43px;box-sizing:border-box;padding:10px 16px;border-radius:8px;background:#fff;display:flex;justify-content:space-between;align-items:center;transition:box-shadow .2s;box-shadow:inset 0 0 0 1px {{ endBd }}"><span style="font-size:14px;line-height:21px;white-space:nowrap;color:{{ endFg }}">{{ endTxt }}</span><svg viewBox="0 0 16 16" style="flex:none;width:16px;height:16px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.1" stroke-linecap="round"><rect x="2" y="3" width="12" height="11" rx="1.5"></rect><path d="M2 6.5h12M5.5 1.8v2.4M10.5 1.8v2.4"></path></svg></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="height:1px;background:rgb(229,229,229)"></div>
+        <div style="height:48px;display:flex;justify-content:flex-end;align-items:center;gap:16px">
+          <div style="height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;background:rgb(225,230,228);display:flex;align-items:center;font-size:16px;line-height:24px">Cancel</div>
+          <div data-t="mExport" style="height:48px;box-sizing:border-box;padding:12px 16px;border-radius:8px;display:flex;align-items:center;gap:12px;font-size:16px;line-height:24px;white-space:nowrap;transition:background .2s;background:{{ mExpBg }}"><svg viewBox="0 0 18 18" style="flex:none;width:18px;height:18px" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5v9M5.5 8L9 11.5 12.5 8M2.5 12.5v1.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5v-1.5"></path></svg>{{ mExpTxt }}</div>
+        </div>
+
+        <div style="position:absolute;left:28px;top:{{ calTop }};z-index:2;width:262px;box-sizing:border-box;padding:12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgb(229,229,229),0 12px 28px rgba(31,41,37,.12);display:flex;flex-direction:column;gap:10px;transform-origin:top left;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1);opacity:{{ calOp }};transform:{{ calTf }}">
+          <div style="height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 4px">
+            <svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M5 0L0 5l5 5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg>
+            <span style="font-size:14px;line-height:21px">November 2026</span>
+            <svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5"></path></svg>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(7,34px);font-size:12px;line-height:18px;color:rgb(107,112,110);text-align:center"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+          <div style="display:grid;grid-template-columns:repeat(7,34px);grid-auto-rows:30px;row-gap:2px">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="36"><div style="display:flex;align-items:center;justify-content:center;transition:background .2s;background:{{ d.band }};border-radius:{{ d.bandR }}"><div data-t="{{ d.key }}" style="width:30px;height:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;transition:background .2s,color .2s;background:{{ d.bg }};color:{{ d.fg }}">{{ d.n }}</div></div></sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;top:0;z-index:10;pointer-events:none;transition:transform .7s cubic-bezier(.45,0,.2,1),opacity .3s;transform:{{ curTf }};opacity:{{ curOp }}">
+      <svg viewBox="0 0 20 24" style="display:block;width:22px;height:26px;transform-origin:2px 2px;transition:transform .12s;transform:{{ curPress }};filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))"><path d="M1 1v18.5l5-4.6 3.3 7.4 3-1.3-3.3-7.3H16z" fill="#111" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:960,&quot;height&quot;:580}}">
+const DG = 'rgb(40,118,93)', GR = 'rgb(107,112,110)', BD = 'rgb(212,212,212)';
+const fmt = n => String(n).padStart(2, '0') + ' Nov 2026';
+class Component extends DCLogic {
+  state = { scale: 1, open: false, mode: 'full', cal: false, start: null, end: null, done: false, hover: null, cx: 1300, cy: 500, cv: 0, press: false, sent: false };
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  stageRef = el => { this.stage = el; };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 1440 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && this._wake) { this._wake(); this._wake = null; } }, { threshold: .25 });
+    this.wrap && this.io.observe(this.wrap);
+    this.loop();
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); }
+  wait = ms => new Promise(r => setTimeout(r, ms));
+  pos(t) {
+    const el = this.stage && this.stage.querySelector('[data-t="' + t + '"]');
+    if (!el) return [700, 500];
+    const s = this.stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = this.state.scale || 1;
+    return [((r.left + r.width / 2) - s.left) / k - 2, ((r.top + r.height / 2) - s.top) / k - 2];
+  }
+  async moveTo(t, ms = 750, dx = 0) {
+    const [x, y] = this.pos(t);
+    this.setState({ cx: x + dx, cy: y, cv: 1, hover: null });
+    await this.wait(ms);
+    this.setState({ hover: t });
+  }
+  async click() { this.setState({ press: true }); await this.wait(130); this.setState({ press: false }); await this.wait(90); }
+  async loop() {
+    while (this.alive) {
+      if (!this.vis) await new Promise(r => { this._wake = r; });
+      if (!this.alive) return;
+      this.setState({ open: false, mode: 'full', cal: false, start: null, end: null, done: false, sent: false, hover: null, cx: 1300, cy: 420, cv: 0 });
+      await this.wait(900);
+      await this.moveTo('export', 950); await this.wait(450); await this.click(); this.setState({ open: true, hover: null }); await this.wait(1300);
+      await this.moveTo('rCustom', 850, -50); await this.wait(350); await this.click(); this.setState({ mode: 'custom' }); await this.wait(1100);
+      await this.moveTo('fStart', 750, -40); await this.wait(300); await this.click(); this.setState({ cal: true, hover: null }); await this.wait(900);
+      await this.moveTo('d1', 700); await this.wait(300); await this.click(); this.setState({ start: 1 }); await this.wait(600);
+      await this.moveTo('d8', 450); await this.wait(150);
+      await this.moveTo('d15', 550); await this.wait(350); await this.click(); this.setState({ end: 15 }); await this.wait(550);
+      this.setState({ cal: false, done: true, hover: null }); await this.wait(1100);
+      await this.moveTo('mExport', 900); await this.wait(400); await this.click(); this.setState({ sent: true }); await this.wait(900);
+      this.setState({ open: false, hover: null }); await this.wait(900);
+      this.setState({ cv: 0 }); await this.wait(800);
+    }
+  }
+  renderVals() {
+    const s = this.state, h = s.hover, custom = s.mode === 'custom';
+    const days = [];
+    for (let i = 0; i < 6; i++) days.push({ key: 'x' + i, n: '', bg: 'transparent', fg: 'transparent', band: 'transparent', bandR: '0' });
+    for (let n = 1; n <= 30; n++) {
+      const dis = n > 19, isS = s.start === n, isE = s.end === n;
+      const hovEnd = s.start && !s.end && h && h[0] === 'd' ? +h.slice(1) : null;
+      const lo = s.start, hi = s.end || hovEnd;
+      const inR = lo && hi && n >= lo && n <= hi;
+      const sel = isS || isE;
+      days.push({
+        key: 'd' + n, n,
+        bg: sel ? 'rgb(31,41,37)' : (h === 'd' + n && !dis ? 'rgb(232,235,236)' : 'transparent'),
+        fg: sel ? '#fff' : dis ? 'rgb(196,199,198)' : 'rgb(31,41,37)',
+        band: inR && lo !== hi ? 'rgb(232,235,236)' : 'transparent',
+        bandR: n === lo ? '6px 0 0 6px' : n === hi ? '0 6px 6px 0' : '0',
+      });
+    }
+    const startTxt = s.start ? fmt(s.start) : '26 Oct 2026';
+    const endTxt = s.end ? fmt(s.end) : s.start ? 'Select date' : '19 Nov 2026';
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, scale: s.scale,
+      expBg: h === 'export' ? 'rgb(188,228,92)' : 'rgb(205,240,113)',
+      dimOp: s.open ? 1 : 0, modalOp: s.open ? 1 : 0, modalTf: s.open ? 'none' : 'translateY(12px) scale(.98)',
+      fullRing: custom ? GR : DG, fullDot: custom ? 'scale(0)' : 'scale(1)',
+      custRing: custom ? DG : GR, custDot: custom ? 'scale(1)' : 'scale(0)',
+      fieldsRows: custom ? '1fr' : '0fr', fieldsOp: custom ? 1 : 0,
+      startBd: s.cal && !s.start ? DG : BD, endBd: s.cal && s.start ? DG : BD,
+      startTxt, endTxt,
+      startFg: 'rgb(31,41,37)', endFg: s.start && !s.end ? GR : 'rgb(31,41,37)',
+      calTop: '361px', calOp: s.cal ? 1 : 0, calTf: s.cal ? 'none' : 'translateY(-6px) scale(.97)',
+      days,
+      mExpBg: h === 'mExport' ? 'rgb(188,228,92)' : 'rgb(205,240,113)',
+      mExpTxt: s.sent ? 'Exporting…' : 'Export report',
+      curTf: 'translate(' + s.cx + 'px,' + s.cy + 'px)', curOp: s.cv, curPress: s.press ? 'scale(.82)' : 'none',
+    };
+  }
+}
+</script>
+</body>
+</html>

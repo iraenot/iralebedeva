@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet"></helmet>
+<div style="border-radius:12px;background-color:#252A35;background-image:conic-gradient(at 1.5px 1.5px,transparent 75%,rgba(242,243,245,.055) 0);background-size:10px 10px;color:#F2F3F5;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid rgba(242,243,245,.1)"><span style="display:flex;align-items:center;gap:14px;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:rgba(242,243,245,.6)"><span aria-hidden="true" style="display:flex;gap:5px"><span style="width:7px;height:7px;background:rgba(242,243,245,.25)"></span><span style="width:7px;height:7px;background:rgba(242,243,245,.25)"></span><span style="width:7px;height:7px;background:{{ lt }}"></span></span>{{ file }}</span><sc-if value="{{ hasBadge }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:8px;font-family:'Geist',system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:{{ lt }}"><svg width="11" height="11" viewBox="0 0 6.75 6.75" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="{{ star }}" fill="{{ lt }}"></path></svg>{{ badge }}</span></sc-if></div>
+  <sc-if value="{{ isQuote }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex;gap:clamp(16px,2.4vw,24px);padding:clamp(28px,4vw,40px) clamp(22px,4vw,44px) clamp(30px,4.5vw,46px)"><svg width="40" height="32" viewBox="0 0 10 8" shape-rendering="crispEdges" aria-hidden="true" style="display:block;flex:none"><path d="{{ quote }}" fill="{{ lt }}"></path></svg><span style="display:block;max-width:900px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(24px,2.7vw,34px);line-height:1.15;letter-spacing:-.02em;text-wrap:pretty">{{ text }}</span></div>
+  </sc-if>
+  <sc-if value="{{ isResults }}" hint-placeholder-val="{{ true }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:28px;padding:clamp(22px,2.8vw,28px) clamp(20px,2.8vw,28px) clamp(24px,3vw,30px)">
+      <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4"><div style="display:flex;flex-direction:column;gap:12px"><sc-if value="{{ big }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(36px,3.4vw,42px);line-height:1;letter-spacing:-.04em">{{ m.value }}</span></sc-if><sc-if value="{{ compact }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:baseline;gap:12px;font-family:'Funnel Display',system-ui,sans-serif;font-weight:300;font-size:clamp(20px,1.9vw,24px);line-height:1.2;letter-spacing:-.02em"><span aria-hidden="true" style="flex:none;width:7px;height:7px;background:{{ lt }};transform:translateY(-3px)"></span>{{ m.value }}</span></sc-if><sc-if value="{{ bars }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:180px"><sc-for list="{{ m.cells }}" as="c" hint-placeholder-count="10"><span style="height:8px;background:{{ c }}"></span></sc-for></span></sc-if><span style="font-family:'Funnel Sans',system-ui,sans-serif;font-size:13.5px;line-height:1.4;color:rgba(242,243,245,.72)">{{ m.label }}</span></div></sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;860px&quot;,&quot;height&quot;:&quot;200px&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;results&quot;,&quot;quote&quot;],&quot;default&quot;:&quot;results&quot;,&quot;tsType&quot;:&quot;'results'|'quote'&quot;},&quot;title&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Experiment results&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;badge&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Winning variant&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;text&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;metrics&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;{value: string, label: string}[]&quot;},&quot;compact&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;bars&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lavender&quot;,&quot;blue&quot;,&quot;olive&quot;],&quot;default&quot;:&quot;lavender&quot;,&quot;tsType&quot;:&quot;'lavender'|'blue'|'olive'|'lime'&quot;}}">
+const LT = { lavender: '#A0B6EF', blue: '#5EAAD3', olive: '#C9CFA6', lime: '#CDF071' };
+const px = pts => pts.map(([x, y]) => `M${x} ${y}h.75v.75h-.75z`).join('');
+const p1 = pts => pts.map(([x, y]) => `M${x} ${y}h1v1h-1z`).join('');
+const STAR = px([[3,0],[3,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[1,3],[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[4,4],[1,5],[2,5],[4,5],[5,5],[1,6],[5,6]]);
+const QUOTE = p1([[1,0],[2,0],[0,1],[1,1],[0,2],[1,2],[2,2],[3,2],[0,3],[1,3],[2,3],[3,3],[0,4],[1,4],[2,4],[3,4],[6,0],[7,0],[5,1],[6,1],[5,2],[6,2],[7,2],[8,2],[5,3],[6,3],[7,3],[8,3],[5,4],[6,4],[7,4],[8,4]]);
+const DEFM = [{ value: '+197%', label: 'Mobile Contact Us clicks' }, { value: '+117%', label: 'Desktop Job Search clicks' }, { value: '+63%', label: 'Mobile contact page visits' }];
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props, lt = LT[p.accent] || LT.lavender, v = p.variant ?? 'results';
+    return {
+      lt, compact: p.compact === true || p.compact === 'true', big: !(p.compact === true || p.compact === 'true'), bars: p.bars !== false && p.bars !== 'false', star: STAR, quote: QUOTE, isQuote: v === 'quote', isResults: v === 'results',
+      title: p.title ?? (v === 'quote' ? 'My biggest takeaway' : 'Experiment results'), file: String(p.title ?? (v === 'quote' ? 'My biggest takeaway' : 'Experiment results')).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.txt',
+      badge: p.badge ?? (v === 'results' ? 'Winning variant' : ''), hasBadge: !!(p.badge ?? (v === 'results')),
+      text: p.text ?? 'Effective UX design requires curiosity, a willingness to challenge assumptions, and the ability to refine solutions based on measurable outcomes.',
+      metrics: (typeof p.metrics === 'string' ? p.metrics.split('|').map(r => { const i = r.indexOf('='); return { value: r.slice(0, i).trim(), label: r.slice(i + 1).trim() }; }) : (p.metrics ?? DEFM)).map(m => { const n = parseInt(String(m.value).replace(/\D/g, '')) || 0, f = Math.max(1, Math.min(10, Math.round(n / 20))); return { ...m, cells: Array.from({ length: 10 }, (_, k) => k < f ? lt : 'rgba(242,243,245,.08)') }; }),
+    };
+  }
+}
+</script>
+</body>
+</html>
