@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Novapetal mobile menu demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&amp;family=Jost:wght@400&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div ref="{{ wrapRef }}" role="img" aria-label="Animated demo of the redesigned Novapetal mobile menu: opening the menu, expanding Shop and Occasions, scrolling, and browsing bestsellers" style="position:relative;width:100%;aspect-ratio:390/759;overflow:hidden;background:#fff;user-select:none">
+  <div ref="{{ stageRef }}" style="position:absolute;left:0;top:0;width:390px;height:759px;transform-origin:0 0;transform:scale({{ scale }});font-family:'Literata',Georgia,serif;color:#231f20;overflow:hidden;pointer-events:none;background:#fff">
+
+    <div style="position:absolute;left:0;top:54px;width:390px;transition:transform {{ pgDur }} cubic-bezier(.33,.7,.25,1);transform:translateY({{ pgY }})"><img src="assets/novapetal/menu-demo/home-m.jpg" alt="" width="780" height="2532" draggable="false" style="display:block;width:390px;height:auto"></div>
+
+    <div style="position:absolute;left:0;top:54px;right:0;bottom:0;background:rgba(0,0,0,.5);transition:opacity .4s;opacity:{{ ovOp }}"></div>
+
+    <div style="position:absolute;left:0;top:54px;width:350px;bottom:0;background:#fff;overflow:hidden;transition:transform .45s cubic-bezier(.33,.7,.25,1);transform:translateX({{ drX }})">
+      <div style="min-height:705px;display:flex;flex-direction:column;transition:transform {{ dsDur }} cubic-bezier(.33,.7,.25,1);transform:translateY({{ dsY }})">
+
+        <div data-t="shop" style="position:relative;margin:0 20px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid {{ shopBd }};transition:border-color .3s">
+          <span style="position:absolute;left:-20px;right:-20px;top:0;bottom:0;background:{{ shopBg }};transition:background .25s"></span>
+          <span style="position:relative;font-size:14px;line-height:24px;text-transform:uppercase;font-weight:{{ shopW }};color:{{ shopC }}">Shop</span>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="position:relative;transition:transform .35s;transform:rotate({{ shopRot }})"><path d="M1 3.5l4 4 4-4" fill="none" stroke="{{ shopC }}" stroke-width="1.1"></path></svg>
+        </div>
+
+        <div style="height:{{ shopH }};overflow:hidden;transition:height .45s cubic-bezier(.33,.7,.25,1)">
+          <div style="margin:0 20px 0 44px">
+
+            <div data-t="occ" style="position:relative;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid {{ occBd }};transition:border-color .3s">
+              <span style="position:absolute;left:-44px;right:-20px;top:0;bottom:0;background:{{ occBg }};transition:background .25s"></span>
+              <span style="position:relative;font-size:14px;line-height:24px;text-transform:uppercase;font-weight:{{ occW }};color:{{ occC }}">Occasions</span>
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="position:relative;transition:transform .35s;transform:rotate({{ occRot }})"><path d="M1 3.5l4 4 4-4" fill="none" stroke="{{ occC }}" stroke-width="1.1"></path></svg>
+            </div>
+            <div style="height:{{ occH }};overflow:hidden;transition:height .45s cubic-bezier(.33,.7,.25,1);margin:0 -20px 0 -44px;padding:0 20px 0 44px">
+              <div style="padding-left:16px">
+                <div style="height:48px;box-sizing:border-box;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(0,0,0,.12);font-size:14px;line-height:24px;font-weight:500;color:#686a46">Shop all occasions<svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5h9.5M6.5 1l4 4-4 4" fill="none" stroke="#686a46" stroke-width="1.1"></path></svg></div>
+                <sc-for list="{{ occList }}" as="o" hint-placeholder-count="7"><div data-t="{{ o.k }}" style="position:relative;height:48px;box-sizing:border-box;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.12);font-size:14px;line-height:24px"><span style="position:absolute;left:-60px;right:-20px;top:0;bottom:0;background:{{ o.bg }};transition:background .25s"></span><span style="position:relative">{{ o.t }}</span></div></sc-for>
+              </div>
+            </div>
+
+            <sc-for list="{{ midRows }}" as="m" hint-placeholder-count="3"><div style="height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid {{ m.bd }}"><span style="font-size:14px;line-height:24px;text-transform:uppercase">{{ m.t }}</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5l4 4 4-4" fill="none" stroke="#1c1c1c" stroke-width="1.1"></path></svg></div></sc-for>
+
+            <div style="position:relative">
+              <span style="position:absolute;left:-44px;right:-20px;top:0;bottom:0;background:#f5f5ed"></span>
+              <div data-t="best" style="position:relative;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+                <span style="position:absolute;left:-44px;right:-20px;top:0;bottom:0;background:{{ bestBg }};transition:background .25s"></span>
+                <span style="position:relative;font-size:14px;line-height:24px;text-transform:uppercase;font-weight:500;color:#686a46">Bestsellers</span>
+                <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="position:relative;transition:transform .35s;transform:rotate({{ bestRot }})"><path d="M1 3.5l4 4 4-4" fill="none" stroke="#686a46" stroke-width="1.1"></path></svg>
+              </div>
+              <div style="position:relative;height:{{ bestH }};overflow:hidden;transition:height .45s cubic-bezier(.33,.7,.25,1);margin-right:-20px">
+                <div data-t="track" style="display:flex;align-items:flex-start;gap:12px;padding:4px 0 20px;transition:transform {{ bxDur }} cubic-bezier(.33,.7,.25,1);transform:translateX({{ bestX }})">
+                  <sc-for list="{{ products }}" as="p" hint-placeholder-count="4"><div style="flex:none;width:128px;display:flex;flex-direction:column;gap:8px"><img src="{{ p.src }}" alt="" draggable="false" style="display:block;width:128px;height:170px;object-fit:cover;background:#ebebdf"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;line-height:18px;color:#1c1c1c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ p.t }}</span><span style="font-family:'Jost',system-ui,sans-serif;font-size:11px;line-height:16px;color:#666;text-transform:uppercase">From $199.00</span></div></div></sc-for>
+                  <div style="flex:none;width:128px;height:170px;box-sizing:border-box;border:1px solid #686a46;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:13px;line-height:18px;color:#686a46;text-align:center">View all<br>bestsellers<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M1 6h13M9 1l5 5-5 5" fill="none" stroke="#686a46" stroke-width="1.1"></path></svg></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <sc-for list="{{ topRows }}" as="r" hint-placeholder-count="3"><div style="margin:0 20px;height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,.12)"><span style="font-size:14px;line-height:24px;text-transform:uppercase">{{ r.t }}</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3.5l4 4 4-4" fill="none" stroke="#1c1c1c" stroke-width="1.1"></path></svg></div></sc-for>
+
+        <div style="margin:auto 20px 0;display:flex;flex-direction:column;gap:16px;padding:40px 0 24px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:23px">
+            <span style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5l2.6 4.2-1.9 2a12.5 12.5 0 0 0 7 7l2-1.9 4.2 2.6-1 3.1c-.3.8-1.1 1.3-2 1.2C10.4 21 3 13.6 2.3 6.5c-.1-.9.4-1.7 1.2-2z" fill="none" stroke="#231f20" stroke-width="1.2" stroke-linejoin="round"></path></svg>480-352-5716</span>
+            <span style="display:flex;align-items:center;gap:8px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="#1c1c1c" stroke-width="1.4"></circle><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6" fill="none" stroke="#1c1c1c" stroke-width="1.4"></path></svg>My Account</span>
+          </div>
+          <div style="height:46px;display:flex;align-items:center;justify-content:center;background:#686a46;color:#fff;font-size:14px;text-transform:uppercase">Log in</div>
+          <div style="height:46px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #686a46;color:#2a2915;font-size:14px;text-transform:uppercase">Register</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="position:absolute;left:0;top:0;width:390px;height:54px;box-sizing:border-box;background:#fff;border-bottom:1px solid #dddbd6">
+      <span data-t="burger" style="position:absolute;left:12px;top:9px;width:36px;height:36px;display:flex;align-items:center;justify-content:center">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="position:absolute;transition:opacity .25s,transform .35s;opacity:{{ burgOp }};transform:rotate({{ burgRot }})"><path d="M2 5h18M2 11h18M2 17h18" fill="none" stroke="#1c1c1c" stroke-width="1.5"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="position:absolute;transition:opacity .25s,transform .35s;opacity:{{ closeOp }};transform:rotate({{ closeRot }})"><path d="M4 4l14 14M18 4L4 18" fill="none" stroke="#1c1c1c" stroke-width="1.5"></path></svg>
+      </span>
+      <img src="assets/novapetal/collection/logo.png" alt="" width="330" height="70" style="position:absolute;left:145px;top:16px;width:100px;height:auto">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="position:absolute;left:310px;top:16px"><circle cx="9.5" cy="9.5" r="6.5" fill="none" stroke="#1c1c1c" stroke-width="1.4"></circle><path d="M14.5 14.5l5 5" stroke="#1c1c1c" stroke-width="1.4"></path></svg>
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" style="position:absolute;left:348px;top:15px"><path d="M4 8h14l-1 11H5z" fill="none" stroke="#1c1c1c" stroke-width="1.4" stroke-linejoin="round"></path><path d="M8 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="#1c1c1c" stroke-width="1.4"></path><circle cx="18.5" cy="3.5" r="3" fill="#1c1c1c"></circle></svg>
+    </div>
+
+    <span style="position:absolute;left:0;top:0;transition:transform {{ fDur }} cubic-bezier(.45,0,.25,1),opacity .3s;transform:translate({{ fx }},{{ fy }});opacity:{{ fOp }}">
+      <span style="position:absolute;left:-21px;top:-21px;width:42px;height:42px;box-sizing:border-box;border-radius:50%;background:rgba(37,42,53,.22);border:2px solid rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .14s;transform:scale({{ fScale }})"></span>
+    </span>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":759}}'>
+const OCC = ['Anniversary', 'Birthday', 'Love & Romance', 'New Baby', 'Get Well', 'Sympathy', 'Just Because'];
+const PRODUCTS = [
+  ['assets/novapetal/collection/p1.jpg', 'Blushing Romance Hat Box Arrangement'],
+  ['assets/novapetal/collection/p2.jpg', 'Urban Bloom'],
+  ['assets/novapetal/collection/p3.jpg', 'Apulia'],
+  ['assets/novapetal/collection/p4.jpg', 'Orchid Luxe Bloom'],
+];
+const OLIVE = '#686a46', TAP = 'rgba(104,106,70,.12)', BEST = '#f5f5ed';
+const START = { open: true, shop: false, sub: null, pgY: 0, pgDur: '1.1s', dsY: 0, dsDur: '.9s', bestX: 0, bxDur: '.9s', fx: 230, fy: 600, fDur: '0s', fOp: 0, press: false, tap: null };
+class Component extends DCLogic {
+  state = { scale: 1, ...START };
+  wrapRef = el => { if (el === this.wrap) return; if (this.wrap) { this.ro && this.ro.unobserve(this.wrap); this.io && this.io.unobserve(this.wrap); } this.wrap = el; if (el) { this.ro && this.ro.observe(el); this.io && this.io.observe(el); this._fit && this._fit(); } };
+  stageRef = el => { this.stage = el; };
+  componentDidMount() {
+    this.alive = true;
+    const fit = this._fit = () => { const w = this.wrap && this.wrap.clientWidth; if (w) this.setState({ scale: w / 390 }); };
+    this.ro = new ResizeObserver(fit); this.wrap && this.ro.observe(this.wrap); fit();
+    this.vis = false;
+    this.io = new IntersectionObserver(es => { this.vis = es[0].isIntersecting; if (this.vis && this._wake) { const w = this._wake; this._wake = null; w(); } }, { threshold: .3 });
+    this.wrap && this.io.observe(this.wrap);
+    this.loop();
+  }
+  componentWillUnmount() { this.alive = false; this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); if (this._wake) this._wake(); }
+  sleep = ms => new Promise(r => setTimeout(r, ms));
+  async wait(ms) {
+    let left = ms;
+    while (left > 0 && this.alive) {
+      if (!this.vis) await new Promise(r => { this._wake = r; });
+      const d = Math.min(left, 100); await this.sleep(d); left -= d;
+    }
+  }
+  pos(t) {
+    const el = this.stage && this.stage.querySelector('[data-t="' + t + '"]');
+    if (!el) return [200, 300];
+    const s = this.stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = this.state.scale || 1;
+    return [(r.left - s.left) / k + Math.min(110, r.width / k / 2), (r.top + r.height / 2 - s.top) / k];
+  }
+  async moveTo(t, ms = 700) {
+    const [x, y] = this.pos(t);
+    this.setState({ fx: x, fy: y, fDur: ms + 'ms', fOp: 1 });
+    await this.wait(ms + 120);
+  }
+  async tap(key) {
+    this.setState({ press: true, tap: key }); await this.wait(150);
+    this.setState({ press: false }); await this.wait(120);
+  }
+  async swipe(x, y0, y1, ms, patch) {
+    this.setState({ fx: x, fy: y0, fDur: '500ms', fOp: 1 }); await this.wait(560);
+    this.setState({ press: true }); await this.wait(120);
+    this.setState({ fy: y1, fDur: ms + 'ms', ...patch }); await this.wait(ms);
+    this.setState({ press: false }); await this.wait(200);
+  }
+  async swipeX(y, x0, x1, ms, patch) {
+    this.setState({ fx: x0, fy: y, fDur: '500ms', fOp: 1 }); await this.wait(560);
+    this.setState({ press: true }); await this.wait(120);
+    this.setState({ fx: x1, fDur: ms + 'ms', ...patch }); await this.wait(ms);
+    this.setState({ press: false }); await this.wait(200);
+  }
+  async loop() {
+    this.setState({ ...START });
+    while (this.alive) {
+      await this.wait(1400);
+      await this.moveTo('shop', 800); await this.tap('shop'); this.setState({ shop: true, tap: null }); await this.wait(900);
+      await this.moveTo('occ', 600); await this.tap('occ'); this.setState({ sub: 'occ', tap: null }); await this.wait(1100);
+      await this.moveTo('o1', 650); await this.wait(350);
+      await this.swipe(200, 620, 360, 900, { dsY: '-250px', dsDur: '.9s' }); await this.wait(400);
+      await this.moveTo('best', 650); await this.tap('best'); this.setState({ sub: 'best', dsY: '-110px', dsDur: '.45s', tap: null }); await this.wait(1200);
+      const [, ty] = this.pos('track');
+      await this.swipeX(ty, 320, 120, 900, { bestX: '-220px', bxDur: '.9s' }); await this.wait(900);
+      await this.swipeX(ty, 120, 300, 800, { bestX: '0px', bxDur: '.8s' }); await this.wait(500);
+      await this.swipe(200, 300, 560, 800, { dsY: '0px', dsDur: '.8s' }); await this.wait(400);
+      await this.moveTo('shop', 650); await this.tap('shop'); this.setState({ shop: false, sub: null, tap: null }); await this.wait(700);
+      this.setState({ fOp: 0 }); await this.wait(600);
+    }
+  }
+  renderVals() {
+    const s = this.state, occOn = s.sub === 'occ', bestOn = s.sub === 'best';
+    const bg = k => s.tap === k ? TAP : 'transparent';
+    const occH = occOn ? 48 * (OCC.length + 1) : 0, bestH = bestOn ? 276 : 0;
+    return {
+      wrapRef: this.wrapRef, stageRef: this.stageRef, scale: s.scale,
+      pgY: s.pgY, pgDur: s.pgDur, dsY: s.dsY, dsDur: s.dsDur,
+      ovOp: s.open ? 1 : 0, drX: s.open ? '0px' : '-352px',
+      shopH: s.shop ? (56 * 5 + occH + bestH) + 'px' : '0px',
+      shopBd: s.shop ? OLIVE : 'rgba(0,0,0,.12)', shopC: s.shop ? OLIVE : '#231f20', shopW: s.shop ? 500 : 400, shopRot: s.shop ? '180deg' : '0deg', shopBg: bg('shop'),
+      occBd: occOn ? OLIVE : 'rgba(0,0,0,.12)', occC: occOn ? OLIVE : '#231f20', occW: occOn ? 500 : 400, occRot: occOn ? '180deg' : '0deg', occBg: bg('occ'), occH: occH + 'px',
+      occList: OCC.map((t, i) => ({ t, k: 'o' + i, bg: bg('o' + i) })),
+      midRows: [{ t: 'Seasonal', bd: 'rgba(0,0,0,.12)' }, { t: 'Flower types', bd: 'rgba(0,0,0,.12)' }, { t: 'Price range', bd: 'transparent' }],
+      bestBg: s.tap === 'best' ? '#ebebdd' : BEST, bestRot: bestOn ? '180deg' : '0deg', bestH: bestH + 'px', bestX: s.bestX, bxDur: s.bxDur,
+      products: PRODUCTS.map(([src, t]) => ({ src, t })),
+      topRows: [{ t: 'Weddings + events' }, { t: 'About us' }, { t: 'Contact us' }],
+      burgOp: s.open ? 0 : 1, burgRot: s.open ? '90deg' : '0deg', closeOp: s.open ? 1 : 0, closeRot: s.open ? '0deg' : '-90deg',
+      fx: s.fx + 'px', fy: s.fy + 'px', fDur: s.fDur, fOp: s.fOp, fScale: s.press ? 0.78 : 1,
+    };
+  }
+}
+</script>
+</body>
+</html>
