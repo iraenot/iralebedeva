@@ -16,6 +16,12 @@
     <img src="images/cro-experiments-overview.png" alt="" style="position:absolute;left:0;top:0;width:1440px;height:870px">
 
     <div style="position:absolute;left:960px;top:326px;width:480px;height:62px;background:rgb(243,245,247)"></div>
+    <div style="position:absolute;left:120px;top:322px;width:470px;height:70px;background:rgb(243,245,247)"></div>
+    <div style="position:absolute;left:128px;top:335px;height:44px;box-sizing:border-box;padding:4px;border-radius:8px;background:rgb(232,235,236);display:flex">
+      <span style="height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;background:#fff;box-shadow:0 1px 2px rgba(31,41,37,.06);display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap;color:rgb(31,41,37)">All experiments<span style="color:rgb(107,112,110)">128</span></span>
+      <span style="height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap;color:rgb(71,80,77)">Running<span style="color:rgb(107,112,110)">2</span></span>
+      <span style="height:36px;box-sizing:border-box;padding:0 16px;border-radius:6px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap;color:rgb(71,80,77)">Completed<span style="color:rgb(107,112,110)">126</span></span>
+    </div>
     <div style="position:absolute;right:40px;top:335px;height:44px;display:flex;gap:16px">
       <div style="width:280px;box-sizing:border-box;padding:0 16px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px rgb(212,212,212);display:flex;align-items:center;gap:12px;font-size:14px;line-height:21px;color:rgb(107,112,110)"><svg viewBox="0 0 20 20" style="flex:none;width:18px;height:18px" fill="none" stroke="rgb(107,112,110)" stroke-width="1.5" stroke-linecap="round"><circle cx="9.2" cy="9.2" r="6.7"></circle><path d="M14 14l3.5 3.5"></path></svg>Search experiments...</div>
       <div data-t="filters" style="width:{{ fW }};box-sizing:border-box;padding:0 16px;border-radius:8px;overflow:hidden;display:flex;align-items:center;gap:8px;font-size:14px;line-height:21px;white-space:nowrap;transition:width .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s,box-shadow .2s;background:{{ fBg }};color:{{ fFg }};box-shadow:{{ fSh }}">
@@ -57,7 +63,7 @@
       </div>
       <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8"><div style="overflow:hidden;transition:height .4s cubic-bezier(.4,0,.2,1),opacity .3s;height:{{ r.h }};opacity:{{ r.op }}"><div style="height:57px;box-sizing:border-box;margin:0 1px;border-bottom:1px solid rgb(229,229,229);display:flex;align-items:center">
         <span style="width:120px;box-sizing:border-box;padding:0 24px;font-size:14px;line-height:21px;color:rgb(107,112,110)">{{ r.id }}</span>
-        <span style="flex:1;min-width:0;box-sizing:border-box;padding:0 24px;font-size:16px;line-height:24px;white-space:nowrap">{{ r.name }}</span>
+        <span style="flex:1;min-width:0;box-sizing:border-box;padding:0 24px;font-size:14px;line-height:21px;white-space:nowrap">{{ r.name }}</span>
         <span style="width:200px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:10px;font-size:14px;line-height:21px;white-space:nowrap"><span style="flex:none;width:12px;height:12px;border-radius:3px;background:{{ r.c }}"></span>{{ r.st }}</span>
         <span style="width:320px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:21px;color:rgb(107,112,110);white-space:nowrap">{{ r.date }}<svg viewBox="0 0 5 10" style="width:5px;height:10px;overflow:visible"><path d="M0 0l5 5-5 5" fill="none" stroke="rgb(31,41,37)" stroke-width="1.5"></path></svg></span>
       </div></div></sc-for>
